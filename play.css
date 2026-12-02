@@ -1,0 +1,1899 @@
+/* ============================================================================
+ *  四面楚歌 · 苏维埃的黎明 —— 对局页样式 0.3.22
+ *  0.3.8：顶栏改 5 列（新增 #topbar 第 4 列放工具组 牌堆/撤销）；第二行只留回合信息 +
+ *    上下文动作分组且左对齐，右列空出留给日志；标记分组只渲染当前可用的按钮。
+ *  0.3.7：顶栏改 4 列（新增 #stagebar 第 3 列），「下一阶段」固定在阶段条右侧。
+ *  0.3.6：顶栏改 grid 两行三列、图标回归平台原生；菜单补分组与真实功能；
+ *  行动条按功能分组；日志做回合/阶段横条 + 事件类型色条；新增信息弹窗。
+ *  0.3.4：行动条从 footer 移到 header（两行细工具条）；菜单改平台 cog.svg 图标；
+ *  日志按回合分色；牌堆查看改按卡号排序的正面卡网格。
+ *
+ *  0.3.22：手机端「铺满」开关样式（#topbar .tb-fit，仅 ≤820px 显示；桌面端隐藏）。
+ *  0.3.21：手机端重做（顶栏压到 3 行 ≈100px、动作条按需换行不横滑、日志改底部浮层抽屉
+ *    默认收起）；待决弹窗加当前事件卡；终局弹窗加对应方海报位；回放模式布局。
+ *  0.3.20：仅清理注释中的内部路径与素材来源字样，样式无变更。
+ *  0.3.19：终局结算弹窗（得分/等级/逐项明细）、菜单「表格参考」表格样式、手机端三段式顶栏 +
+ *    底部日志抽屉 + 触屏尺寸；平台 aside/main 的 grid 位置在 ≤820px 由本文件接管。
+ *
+ *  依 RTT-POG-UI 规范重做：POG 是「平台原生桌面软件风」，
+ *  灰白工具壳 + 画面全让给版图。只覆写平台配色，不碰 body grid。
+ *  证据：POG 原版 play.css（gainsboro 顶栏 / whitesmoke 日志 /
+ *  slategray 地图底板 / thistle 回合条 / tan 对话框头 / 立体直角按钮）。
+ *  0.3.2 及以前的「深色作战桌 + 羊皮纸 + 赤色渐变圆角按钮」整体作废。
+ * ========================================================================== */
+:root{
+	--pane:gainsboro;
+	--paper:whitesmoke;
+	--board-bg:slategray;
+	--turn:thistle;
+	--dialog-head:tan;
+	--dialog-body:floralwhite;
+	--warn:wheat;
+	--ink:#1a1a1a;
+	--line:#000;
+	--sidew:212px;   /* 平台 aside 固定宽（仅供窄屏/对齐参考，0.3.4 已无底部动作条） */
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;overflow:hidden;background:var(--board-bg);color:var(--ink);
+	font-family:var(--font-widget),"Microsoft YaHei","PingFang SC",sans-serif;font-size:12px}
+
+/* ---- 顶栏（0.3.17 重排）：grid 两行四列。
+ *   第一行 = 菜单图标 / 阶段名 / 数据带(#infobar，1fr，内容左对齐紧跟阶段名) / 工具组(牌堆·撤销，贴右)；
+ *   第二行 = 下一阶段 + 上下文动作分组（连续纯动作条）。
+ *   1fr 给 #infobar 是为了让数据带吃满中段，工具组才能被推到最右端。---- */
+header{background-color:var(--pane);border-bottom:1px solid var(--line);
+	display:grid;grid-template-columns:auto auto 1fr auto;grid-template-rows:auto auto;
+	align-items:center;gap:0 8px;padding:0 8px;position:relative;z-index:600}
+/* 平台 header.your_turn 是刺眼的纯橙；POG 自己也覆写它。本作用 wheat 柔和提示。 */
+header.your_turn{background-color:var(--warn)}
+#toolbar{grid-column:1;grid-row:1;float:none;display:flex;align-items:center;gap:0;min-width:0}
+/* 0.3.4 给 summary 自绘的 26px 立体方框与平台注入图标风格不一致（用户反馈），
+ * 0.3.6 去掉：图标尺寸 / hover / open 态全部沿用 common/client.css。 */
+#toolbar > details > summary{cursor:pointer;list-style:none;display:block;
+	background:transparent;border:0;outline:0;padding:0;margin:0}
+#toolbar > details > summary::-webkit-details-marker{display:none}
+/* 平台注入的 3 个图标按钮（日志 / 放大 / 聊天）不再压缩，与齿轮同高 */
+#toolbar details menu{position:fixed;top:48px;left:8px;width:max-content;min-width:200px;
+	max-height:calc(100vh - 60px);overflow:auto;background-color:#fff;color:var(--ink);
+	border:1px solid var(--line);padding:0;box-shadow:0 4px 8px rgba(0,0,0,.5);z-index:700}
+/* 平台 client.css 已定义 menu li / hover 反色 / separator / checked 的 ✓，这里只补密度 */
+#toolbar details menu li.menu_item{padding:4px 10px;font-size:11.5px;line-height:1.4}
+#toolbar details menu li.title{background-color:var(--pane);font-weight:700;font-size:11px;color:#333}
+#toolbar details menu li.title:hover{background-color:var(--pane);color:#333}
+#toolbar details menu li.separator{border-top:1px solid var(--line);padding:0}
+#toolbar details menu li a{color:inherit;text-decoration:none}
+/* #prompt 由平台 update_header() 写入 view.prompt（阶段名），是唯一的阶段显示处 */
+#prompt{grid-column:2;grid-row:1;min-width:0;max-width:min(520px,38vw);margin:0;padding:0 8px;
+	white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+	font-size:18px;line-height:22px;font-weight:700;color:var(--ink);
+	white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* 0.3.14：信息条改「数据格」——标签 10.5px 灰、数值 15px 黑，行动点 2px 框 + 19px 数值。
+ *   用户反馈「顶栏如行动点等数据不明显」：原先是同一灰度的 11.5px 小字，扫视找不到重点。
+ *   保持 POG 原生桌面风：直角 + 1px 黑框 + 纯白填充，不加圆角 / 渐变 / 阴影。 */
+/* 0.3.16：状态簇改贴左侧、紧跟阶段名。用户反馈「信息放右边不方便，视线和按钮重点都在左边」——
+ * 右对齐时要横跨整屏去读数，改成阶段名右侧竖线隔开的连续数据带，视线不外移。 */
+#infobar{grid-column:3;grid-row:1;display:flex;align-items:center;justify-content:flex-start;
+	gap:6px;flex-wrap:wrap;min-width:0;padding:0 10px;color:var(--ink);
+	border-left:1px solid #999;
+	white-space:normal}
+/* 2026-11-22 用户：滚动条没用就去掉——KPI 放不下改为换行，不产生滚动条 */
+#infobar .kpi{display:inline-flex;align-items:center;gap:4px;height:26px;padding:0 7px;
+	border:1px solid var(--line);background:#fff;line-height:1}
+#infobar .kpi i{font-style:normal;font-size:10.5px;color:#666}
+#infobar .kpi b{font-size:15px;font-weight:700;font-variant-numeric:tabular-nums;color:#111}
+#infobar .kpi u{text-decoration:none;font-size:10.5px;color:#666;margin-left:2px}
+/* 行动点：本回合能打几次的决定性数字——反白数据块（黑底白字），与灰底按钮明显区分 */
+#infobar .kpi.ap{border-width:2px;padding:0 10px;background:var(--ink)}
+#infobar .kpi.ap i{color:#e8e8e8}
+#infobar .kpi.ap b{font-size:19px;color:#fff}
+/* 2026-11-30 OS 预备行动：黑底 AP 块内用浅底小标显示预备数，与普通 AP 一眼可分 */
+#infobar .kpi.ap b.os-reserve{font-size:10.5px;font-weight:400;color:#111;background:#fff;border:1px solid #000;padding:0 3px;margin-left:4px}
+#infobar .kpi.decks b{font-size:11.5px;font-weight:400;color:#333}
+#infobar .kpi.bad{border-color:#a32d2d}
+#infobar .kpi.bad b,#infobar .kpi.bad i{color:#a32d2d}
+/* 0.3.11：下一阶段移到第二行，与各组按钮同排（最左） */
+#stagebar{grid-column:1;grid-row:2;display:flex;align-items:center;gap:4px;white-space:nowrap}
+#stagebar button{font-size:12px;font-weight:700;padding:2px 12px;line-height:20px}
+#stagebar button:disabled{opacity:.55}
+/* 0.3.17：工具组（牌堆查看 / 撤销）从第二行移到第一行最右端——它们是工具不是动作，
+ * 贴右端既填补了第一行数据带之后的空白，又让第二行成为纯动作条（下一阶段 + 各动作组连续排布）。
+ * 这两枚不在每次决策的视线路径上，放远端不碍事；动作按钮仍全部留在左侧。 */
+#topbar{grid-column:4;grid-row:1;justify-self:end;display:flex;align-items:center;gap:6px;
+	white-space:nowrap;border-left:1px solid #999;padding-left:8px}
+/* 与第一行数据格同为 26px 高，避免同一行两种行高参差 */
+#topbar button{font-size:12px;font-weight:700;height:26px;padding:0 10px;line-height:24px}
+#topbar button:disabled{opacity:.55}
+/* 0.7.12：「功能」按钮回 #toolbar（放大镜右边），尺寸/底色/hover 全用平台
+ *   #toolbar button 原值；0.7.11 挂 #topbar 的规则已删除（那是未定稿方案，且 #topbar
+ *   会被 bind() 清空导致按钮消失）。 */
+header #actions{grid-column:4;grid-row:1;float:none;min-width:0;min-height:0;padding:0;gap:4px}
+header #actionbar ~ #prompt{display:none}
+/* 0.3.17：第二行 = 下一阶段 + 各动作组。工具组移走后回收第 2 列，
+ * 动作组紧接「下一阶段」左对齐，整行成为连续的纯动作条。 */
+#actionbar{grid-column:2/5;grid-row:2;display:flex;align-items:center;gap:10px;
+	flex-wrap:wrap;min-height:30px;padding:2px 0 3px;border-top:1px solid var(--line)}
+/* 0.10.8：SD 行动条「进攻目标」下拉 —— 平台原生桌面风，直角 / 1px 黑边 / 无渐变圆角投影 */
+#sdTargetSel{font:inherit;font-size:12px;line-height:1;height:26px;max-width:196px;
+	padding:0 4px;border:1px solid #000;border-radius:0;background:gainsboro;color:#000;
+	box-shadow:none;text-shadow:none}
+#sdTargetSel:disabled{opacity:.55}
+@media (max-width:820px){#sdTargetSel{max-width:132px;font-size:11px;height:24px}}
+
+/* 会话 3 · 共享版图文字提示（纯机制：固定提示框 + 挂在 #map 内的热区层）。
+   热区坐标由各剧本实测后回填 SOS_TIP.ZONES；未回填前开关默认关、不挂热区。 */
+.sos-tip{position:fixed;z-index:9999;max-width:280px;padding:3px 7px;background:var(--paper);
+	border:1px solid var(--line);color:var(--ink);font-size:12.5px;line-height:1.45;pointer-events:none}
+.sos-zones{position:absolute;inset:0;pointer-events:none}
+.sos-zone{position:absolute;pointer-events:auto;border:1px dashed transparent}
+.sos-zone:hover{border-color:#0005;background:#fff1}
+/* 牌表总览表格（SD / WMTE 共用；直角 1px 边框，沿用平台桌面风） */
+.sd-decktable,.wmte-decktable{border-collapse:collapse;width:100%;font-size:11.5px;line-height:1.5}
+.sd-decktable th,.sd-decktable td,.wmte-decktable th,.wmte-decktable td{
+	border:1px solid var(--line);padding:2px 6px;text-align:left;vertical-align:top}
+.sd-decktable th,.wmte-decktable th{background:var(--pane);white-space:nowrap}
+/* HE / WMTE 的 KPI 带回到 #infobar 后，允许收缩换行，避免窄屏被静默裁切 */
+/* 2026-11-22 用户：信息条滚动条没用就直接去掉——KPI 放不下换行，不用滚动 */
+body.he #heinfo,body.wmte #wmteinfo{display:flex;flex-wrap:wrap;gap:6px;overflow:visible;max-width:100%}
+
+/* ---- 地图：平台 grid 不动，只给纯色底板 ---- */
+main{position:relative;overflow:auto;background-color:var(--board-bg)}
+#map{position:relative;width:3300px;height:2551px;
+	background:var(--board-bg) center/100% 100% no-repeat;
+	box-shadow:0 0 0 1px var(--line);
+	user-select:none;transform-origin:0 0}
+/* 0.7.10：默认背景改中性色，消除 FJ 局首帧闪苏维埃版图；苏维埃黎明由 body.sd 显式挂回 */
+body.sd #map{background:url(art/board.jpg) center/100% 100% no-repeat}
+
+/* ---- 侧栏：白底，只放 玩家 / 回合信息 / 日志 ---- */
+aside{background-color:var(--paper);padding:0;overflow:hidden;
+	display:flex;flex-direction:column;border-left:1px solid var(--line)}
+#roles{flex:0 0 auto}
+#turn_info{flex:0 0 auto;font-size:11px;line-height:1.5;color:var(--ink);
+	padding:5px 8px;border-bottom:1px solid var(--line);background-color:var(--turn)}
+#turn_info b{color:var(--ink)}
+#turn_info .k{color:#555}
+/* ---- 日志（执行卡4）：统一 10 类 data-kind 单一浅色色板 ----
+ * 只按 #log [data-kind] 上色；旧 log-* / fj-log-* / os-log-* / w-log-* 类名
+ * 仍由 makeLogNode 挂在 DOM 上作兼容别名，但不再带样式（body.fj / body.os /
+ * body.wmte 三套旧日志配色已整段移除，避免半套叠加）。10 类色值 2026-11-30 用户复核通过，
+ * 清单见 ROOT\日志色板-关键词表-待复核.md。 */
+#log{flex:1 1 auto;min-height:80px;overflow:auto;font-size:11.5px;line-height:1.5;
+	color:var(--ink);padding:4px 6px;white-space:pre-wrap;background-color:var(--paper)}
+#log > div{position:relative;min-height:17px;padding:2px 4px 2px 14px;
+	border-bottom:1px solid #e6e6e6}
+#log > div:last-child{border-bottom:0}
+#log > div::before{content:"";position:absolute;left:2px;top:3px;bottom:3px;
+	width:4px;background:transparent}
+/* 兜底 other 必须有底色，绝不无色（修 FJ 旧兜底无色 / SD 旧无色行） */
+#log [data-kind]{background-color:#f7f7f7;color:var(--ink)}
+#log [data-kind="other"]::before{background-color:#8a8a8a}
+/* 回合 / 阶段：横条（浅底深字，竖条让位） */
+#log [data-kind="turn"]{margin:6px 0 2px;padding:3px 6px;text-align:center;
+	font-size:12px;font-weight:700;letter-spacing:.02em;
+	border-top:2px solid var(--line);border-bottom:2px solid var(--line);
+	background-color:#ece3f2}
+#log [data-kind="turn"]::before{display:none}
+#log [data-kind="turn"] .lt{display:inline-block;margin-right:8px;padding:0 6px;
+	font-size:11px;background-color:#fff;border:1px solid var(--line)}
+#log [data-kind="phase"]{margin:4px 0 2px;padding:2px 6px;text-align:center;
+	font-weight:700;color:var(--ink);background-color:#efefef;
+	border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+#log [data-kind="phase"]::before{display:none}
+/* 2026-11-18 反馈：HE 的「事件结算阶段」在 212px 侧栏里被「居中 + 加粗 + 满宽灰底」
+   撑成一条标题横条，看着比别的日志大一号。HE 内压成普通行：左对齐、不加粗、无灰底，
+   只留一条淡竖线做分隔；中文卡名已在规则层前置（见 he-rules.js runEvent）。 */
+body.he #log [data-kind="phase"]{text-align:left;font-weight:400;font-size:11px;
+	color:#333;background:none;border:0;border-left:2px solid #b9b2a4;
+	margin:3px 0 1px;padding:1px 0 1px 5px}
+/* 终局：浅底深字（旧 OS/WMTE 的 #333 底白字已作废） */
+#log [data-kind="end"]{border-top:1px dashed #888;color:#333;font-style:italic;
+	background-color:#f2f2f2}
+#log [data-kind="end"]::before{background-color:#777}
+#log [data-kind="alert"]{background-color:#fff6d8;font-weight:700}
+#log [data-kind="alert"]::before{background-color:#b8860b}
+/* 事件 / 行动 / 战斗 / 战线 / 政治 / 标记：4px 竖条 + 淡底 */
+#log [data-kind="card"]{background-color:#f4f7fc}
+#log [data-kind="card"]::before{background-color:#4b6b9a}
+#log [data-kind="action"]{background-color:#fdf6f0}
+#log [data-kind="action"]::before{background-color:#c96a2b}
+#log [data-kind="combat"]{background-color:#fdf3f3}
+#log [data-kind="combat"]::before{background-color:#b04444}
+#log [data-kind="front"]{background-color:#f1f8f6}
+#log [data-kind="front"]::before{background-color:#2f7d6e}
+/* 0.12.35: SD 敌军推进按战线分色——同属 front 类，以 data-front 覆盖底色/竖条。
+ * 卡面 raw 一行多战线时取最早出现者打标；规则日志 moveFront 单战线精确。 */
+#log [data-front]{background-color:#eef4f7}
+#log [data-front]::before{background-color:#4a6a86}
+#log [data-front="EASTERN"]{background-color:#fdf1ee}
+#log [data-front="EASTERN"]::before{background-color:#b0442e}
+#log [data-front="SOUTHERN"]{background-color:#fdf4e8}
+#log [data-front="SOUTHERN"]::before{background-color:#c07a1e}
+#log [data-front="BALTIC"]{background-color:#eef5f1}
+#log [data-front="BALTIC"]::before{background-color:#2f7d5e}
+#log [data-front="POLAND"]{background-color:#f2eefb}
+#log [data-front="POLAND"]::before{background-color:#6a4fa8}
+#log [data-front="ALLIED"]{background-color:#eef1f9}
+#log [data-front="ALLIED"]::before{background-color:#3f5aa8}
+#log [data-front="FINLAND"]{background-color:#f9f0f5}
+#log [data-front="FINLAND"]::before{background-color:#a34f86}
+#log [data-kind="pol"]{background-color:#f7f3fb}
+#log [data-kind="pol"]::before{background-color:#7a5aa6}
+#log [data-kind="marker"]{background-color:#f1f7fa}
+#log [data-kind="marker"]::before{background-color:#3a7d9c}
+/* log-even 仍挂作兼容别名，单色板下不再叠淡紫底；撤销截尾靠 dataset.turn 继承 */
+
+/* ---- 合战（he-os-combined）：日志每行来自一侧子局 ----
+ * 2026-12-01 反馈「日志栏各阶段等标识没加、区分度不够」：
+ * 旧版合战日志没有自己的关键词表，整批行落到 SD 表（前缀 "[HE] " 打断了 ^ 锚点），
+ * 结果大量行是灰色 other、阶段行也没变成分隔条。现在 play.js 加了合战表 +
+ * 把 [HE]/[OS] 前缀换成侧标 chip：一眼分清谁打的、哪行是阶段/回合/战斗。 */
+#log .ls{display:inline-block;margin-right:5px;padding:0 4px;font-size:10px;line-height:1.5;
+	border:1px solid;background:#fff;font-weight:400;letter-spacing:0;vertical-align:1px}
+#log .ls.he{color:#5b3f86;border-color:#b9a7d0;background:#f2edf8}
+#log .ls.os{color:#1f5c74;border-color:#a7c6d3;background:#ecf5f9}
+/* 合战两侧各有自己的阶段，居中满宽横条读起来像全局标题 → 压成左对齐窄条（同 body.he 口径） */
+body.heos #log [data-kind="turn"]{text-align:left;font-size:11.5px;letter-spacing:0;
+	background-color:#efeaf4}
+body.heos #log [data-kind="phase"]{text-align:left;font-weight:400;font-size:11px;color:#333;
+	background:none;border:0;border-left:2px solid #b9b2a4;margin:3px 0 1px;padding:1px 4px 1px 5px}
+body.heos #log [data-kind="turn"] .ls,body.heos #log [data-kind="phase"] .ls{vertical-align:0}
+
+/* ---- 行动条（0.3.6）：左信息条 + 右按功能分组的按钮组 ---- */
+.statline{display:flex;gap:10px;flex-wrap:wrap;align-items:baseline;flex:0 1 auto;
+	font-size:11.5px;color:var(--ink);white-space:nowrap}
+.statline .turn{font-weight:700}
+.statline .turn b{font-size:13px}
+.statline .epoch{color:#444;font-weight:700}
+.statline .stat b{font-size:12px}
+.statline .stat i{font-style:normal;color:#555;font-size:10.5px}
+.statline .dim{color:#555}
+.statline .warn{color:#a32d2d;font-weight:700}
+
+/* 0.3.8：上下文动作分组左对齐，右侧空出留给日志栏（header 横跨整行，右列为 aside 日志） */
+.actrow{display:flex;align-items:center;justify-content:flex-start;flex:1 1 auto;flex-wrap:wrap}
+.actgroup{display:flex;gap:4px;align-items:center;flex-wrap:wrap;
+	padding:0 8px;border-left:1px solid #999}
+.actgroup:first-child{padding-left:0;border-left:0}
+.grp-label{font-size:10px;color:#555;letter-spacing:.06em;line-height:15px;
+	padding:0 3px;background-color:#e4e4e4;border:1px solid #bbb;white-space:nowrap}
+
+/* ---- 按钮：平台原生立体直角，无渐变 / 圆角 / 装饰投影 ---- */
+button{font:inherit;font-size:11.5px;padding:1px 8px;line-height:1.6;
+	background-color:var(--pane);color:var(--ink);cursor:pointer;
+	border:2px solid;border-color:white darkgray darkgray white;
+	outline:1px solid var(--line);border-radius:0}
+button:hover:not(:disabled){background-color:#fff}
+button:enabled:active:hover{border-color:darkgray white white darkgray}
+button.primary{font-weight:700;outline:2px solid var(--line)}
+button:disabled{color:gray;border-color:var(--pane);outline-color:gray;opacity:.7;cursor:not-allowed}
+button.ghost{background-color:#e8e8e8}
+button.ghost:hover:not(:disabled){background-color:#fff}
+button.danger{color:#a32d2d}
+
+/* ---- 待决 / 牌堆查看：白底 + tan 标题条 + 1px 黑边 ---- */
+.modal{position:fixed;inset:0;z-index:940;background:rgba(0,0,0,.5);
+	display:flex;align-items:center;justify-content:center;padding:20px}
+.modal[hidden]{display:none}
+.modal .mbox{background-color:var(--paper);border:1px solid var(--line);
+	max-width:560px;width:100%;padding:0;box-shadow:0 4px 8px rgba(0,0,0,.5)}
+.modal h3{margin:0;padding:4px 12px;font-size:13px;font-weight:700;color:var(--ink);
+	background-color:var(--dialog-head);border-bottom:1px solid var(--line)}
+.modal p{margin:0;padding:10px 12px;font-size:12.5px;line-height:1.6;color:var(--ink);
+	background-color:var(--dialog-body)}
+.modal #pendopts{display:flex;flex-direction:column;gap:6px;padding:10px 12px}
+.modal #pendopts button{text-align:left;white-space:normal;line-height:1.45;font-size:12px;padding:4px 10px}
+.modal #pendopts button:hover:not(:disabled){background-color:#fff}
+
+/* ---- 卡面放大 ---- */
+#zoom{position:fixed;inset:0;z-index:935;background:rgba(0,0,0,.8);
+	display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;cursor:zoom-out}
+#zoom[hidden]{display:none}
+#zoom img{max-width:min(86vw,560px);max-height:82vh;border:1px solid var(--line);background:#fff}
+#zoom .hint{color:#fff;font-size:11px}
+
+/* ---- 终局（0.3.19：玩法结果 + 得分 + 规则书等级 + 逐项明细） ---- */
+#over{position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;
+	align-items:center;justify-content:center;z-index:900;padding:12px;overflow:hidden}
+#over[hidden]{display:none}
+/* 0.3.27：结算卡片加宽到 900px，左海报 + 右文字左右并列（手机改上下堆叠，见媒体查询） */
+#over .inner{position:relative;display:flex;flex-direction:row;align-items:stretch;
+	background-color:var(--paper);border:1px solid var(--line);
+	max-width:900px;width:100%;max-height:92vh;overflow:hidden;
+	box-shadow:0 4px 8px rgba(0,0,0,.5)}
+#over h3{margin:0;padding:5px 14px;font-size:15px;text-align:left;color:var(--ink);
+	background-color:var(--dialog-head);border-bottom:1px solid var(--line)}
+#over.lose h3{background-color:#e3c9c9}
+#over .oscore{display:flex;align-items:baseline;justify-content:center;gap:8px;
+	flex-wrap:wrap;padding:12px 16px 2px}
+#over .osnum{font-size:34px;font-weight:700;line-height:1.05;font-variant-numeric:tabular-nums}
+#over .osunit{font-size:13px;color:#444}
+#over .osrank{font-size:13.5px;font-weight:700;padding:2px 8px;
+	border:1px solid var(--line);background:#fff}
+#over p{margin:0;padding:6px 16px 0;font-size:13px;color:var(--ink);line-height:1.65}
+/* 0.3.14：以前判负只弹一个关不掉的遮罩，整页被挡住。现在给按钮 + Esc 关闭 */
+#over .obreak{padding:8px 16px 0;text-align:left}
+#over .ot{width:100%;border-collapse:collapse;font-size:11.5px;background:#fff}
+#over .ot th,#over .ot td{border:1px solid #999;padding:2px 6px;text-align:left;line-height:1.45}
+#over .ot th{background-color:var(--pane)}
+#over .ot th:last-child,#over .ot td:last-child{width:56px;text-align:right;
+	font-variant-numeric:tabular-nums;white-space:nowrap}
+#over .ot-sum td{font-weight:700;background-color:#fff}
+#over .obasis{font-size:11px;color:#555;line-height:1.55;padding:4px 0 0}
+#over .ohint{margin:10px 16px 0;font-size:11.5px;color:#555;line-height:1.5}
+#over .obtns{margin-top:12px;display:flex;gap:8px;justify-content:center}
+
+/* ---- 牌堆查看（0.3.4：正面卡 + 按卡号排序） ---- */
+#deckview .mbox{max-width:900px;max-height:86vh;overflow:auto}
+#deckview .dsec{margin:0 12px 12px;border-bottom:1px solid #ccc;padding-bottom:8px}
+#deckview .dsec:last-child{border-bottom:0}
+#deckview .dh{font-size:12px;font-weight:700;color:var(--ink);margin:10px 0 6px}
+#deckview .drow{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
+#deckview .dchip{display:flex;flex-direction:column;align-items:center;gap:3px;
+	background-color:#fff;border:1px solid #888;padding:4px;font-size:11px;
+	color:var(--ink);text-align:center;min-width:0}
+#deckview .dchip .dno{font-weight:700;font-size:10px;color:#fff;background-color:#555;padding:0 5px}
+#deckview .dchip .dnm{font-size:10.5px;line-height:1.25}
+#deckview .dchip .dep{font-size:10px;color:#555}
+#deckview .df{width:80px;height:118px;border:1px solid #888;object-fit:cover;cursor:zoom-in}
+#deckclose{margin:0 12px 12px}
+
+/* ---- 当前事件牌效果（0.3.14：点事件牌堆打开） ---- */
+#eventview .evbox{max-width:760px;max-height:86vh;overflow:auto}
+#eventbody{padding:10px 12px;background-color:var(--dialog-body);color:var(--ink);font-size:12px}
+#eventbody .evwrap{display:flex;gap:12px;align-items:flex-start}
+#eventbody .evleft{flex:0 0 auto;text-align:center}
+#eventbody .evface{width:170px;height:250px;object-fit:cover;border:1px solid #888;
+	background:#fff;cursor:zoom-in;display:block}
+#eventbody .evno{margin-top:4px;font-size:11px;color:#333}
+#eventbody .evcur{color:#a33;font-weight:700}
+#eventbody .evright{flex:1 1 auto;min-width:0}
+#eventbody .evname{font-size:14px;font-weight:700;margin-bottom:2px}
+#eventbody .evmeta{font-size:11.5px;color:#444;margin-bottom:6px}
+#eventbody .evadv,#eventbody .evroll{font-size:11.5px;line-height:1.5;margin:2px 0;
+	padding:3px 6px;background:#fff;border-left:3px solid #888}
+#eventbody .evroll{border-left-color:#c07a00}
+#eventbody .evh{font-weight:700;font-size:11.5px;margin:10px 0 4px;padding-bottom:2px;
+	border-bottom:1px solid #999}
+#eventbody .evtext{line-height:1.65;white-space:pre-wrap}
+#eventbody .evflavor{line-height:1.65;white-space:pre-wrap;color:#5a4a2a;
+	background:#fbf6ec;border-left:3px solid #c9b27a;padding:6px 9px;margin:2px 0 0;
+	font-style:normal}
+#eventbody .evsteps{margin:0;padding-left:18px;line-height:1.6}
+#eventbody .evsteps li{margin-bottom:2px}
+#eventbody .evnone{margin:0;color:#555}
+#eventbody .evrecent{margin-top:12px;display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+#eventbody .evrecent .evh{flex:1 0 100%;margin:0;border-bottom:1px solid #999;padding-bottom:2px}
+#eventbody .evmini{width:52px;height:76px;object-fit:cover;border:1px solid #888;
+	background:#fff;cursor:pointer}
+#eventbody .evmini.on{outline:2px solid #c07a00;outline-offset:1px}
+#eventbody .evback{margin-left:6px;font-size:11px}
+#eventclose{margin:0 12px 12px}
+
+/* ---- 信息弹窗（0.3.6：操作说明 / 局面摘要 / 算子正反面对照） ---- */#infoview .mbox{max-width:820px;max-height:86vh;overflow:auto}
+#infoview .ibody{padding:10px 14px;background-color:var(--dialog-body);
+	font-size:12px;line-height:1.7;color:var(--ink)}
+#infoview .ibody p{margin:0 0 8px}
+#infoview .dh2{font-weight:700;margin:10px 0 4px;border-bottom:1px solid #888}
+#infoview .ibody ul{margin:0;padding-left:20px}
+#infoview .cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}
+#infoview .cpair{display:flex;align-items:center;gap:4px;
+	background:#fff;border:1px solid #999;padding:4px}
+#infoview .cf{display:flex;flex-direction:column;align-items:center;gap:2px;
+	font-size:10px;color:#333}
+#infoview .cf img{width:66px;height:66px;object-fit:cover;border:1px solid #888}
+#infoview .cswap{font-size:11px;color:#555;padding:0 2px}
+#infoclose{margin:0 12px 12px}
+
+/* ---- 表格参考（0.3.19）：轨道 / 抵抗值 / 政见分歧 / 重建 / 四张计分表 ---- */
+#infoview .tref{overflow-x:auto}
+#infoview .tref .tsec{margin:0 0 12px}
+#infoview .tref .tsec:last-child{margin-bottom:0}
+#infoview .tref .dh2{margin:8px 0 3px}
+#infoview .tnote{font-size:11px;color:#555;line-height:1.55;margin:0 0 4px}
+#infoview .tt{border-collapse:collapse;width:100%;background:#fff;font-size:11.5px}
+#infoview .tt th,#infoview .tt td{border:1px solid #999;padding:2px 6px;
+	text-align:left;line-height:1.5;vertical-align:top}
+#infoview .tt th{background-color:var(--pane);white-space:nowrap}
+#infoview .tt td:first-child{white-space:nowrap}
+#infoview .tt b{font-variant-numeric:tabular-nums}
+/* ---- 待决弹窗里的「当前事件卡」（0.3.21） ----
+ * 用户：新回合开始时还没看到卡牌就进入待决界面，不知道卡牌内容。
+ * 弹窗顶部先摆卡面 + 卡名 + 卡面效果，下面才是问题与选项。 */
+#pendcard{display:flex;gap:10px;padding:10px 12px;background-color:var(--dialog-body);
+	border-bottom:1px solid var(--line)}
+#pendcard[hidden]{display:none}
+#pendcard .pcface{flex:0 0 auto}
+#pendcard .pcimg{width:96px;height:142px;object-fit:cover;border:1px solid #888;
+	background:#fff;cursor:zoom-in;display:block}
+#pendcard .pcnoface{width:96px;height:142px;border:1px dashed #888;color:#666;font-size:11px;
+	display:flex;align-items:center;justify-content:center}
+#pendcard .pctext{flex:1 1 auto;min-width:0;font-size:12px;line-height:1.55;color:var(--ink)}
+#pendcard .pcname{font-size:13.5px;font-weight:700}
+#pendcard .pcmeta{font-size:11px;color:#555;margin-bottom:3px}
+#pendcard .pcadv{background:#fff;border-left:3px solid #888;padding:2px 6px;margin:2px 0}
+#pendcard .pceff{margin-top:4px;max-height:7.4em;overflow:auto;white-space:pre-wrap}
+#pendcard .pceff.dim{color:#666}
+#pendcard .pcmore{margin-top:6px;font-size:11.5px}
+#pending .mbox{max-height:92vh;overflow:auto}
+#pending #pendprompt{background-color:var(--paper);border-top:1px solid #ccc}
+
+/* ---- 终局海报：与文字左右并列（0.3.27） ----
+ * art/poster-win.jpg / art/poster-lose.jpg 由用户提供；缺图时 #overposter hidden，文字占满整卡。
+ * 桌面：左海报栏（约 42% 宽、cover 铺满卡高）+ 右文字栏；手机：上下堆叠（见媒体查询）。
+ * 文字栏为米色底、深色正文，与站长平台风格一致，可读性最好。 */
+#overposter{position:relative;flex:0 0 42%;min-width:0;overflow:hidden;
+	line-height:0;pointer-events:none;background-color:#111;
+	border-right:1px solid var(--line)}
+#overposter[hidden]{display:none}
+#overposter img{display:block;width:100%;height:100%;object-fit:cover;
+	object-position:center;opacity:1}
+/* 文字栏：内容超出时自己滚动（海报栏保持不动），矮屏也不会把计分表裁掉 */
+#over .ocontent{position:relative;flex:1 1 auto;min-width:0;min-height:0;overflow:auto;
+	background-color:var(--paper);color:var(--ink);text-align:center;padding:0 0 14px}
+
+/* ---- 日志开关（仅手机端显示，桌面端日志常驻右侧栏） ---- */
+#topbar .tb-log,#topbar .tb-fit{display:none}
+#topbar button.on{background-color:#fff;outline:2px solid var(--line)}
+
+/* ---- 回放模式（0.3.21）：平台会在 #actions 里塞「视角」切换按钮 ----
+ * 桌面端 #actions 与 #topbar 抢第 4 列 → 回放时把视角面板放到第二行空的动作条位置。 */
+body.replay-mode #actionbar{display:none}
+body.replay-mode #actions{grid-column:1/5;grid-row:2;justify-self:start;
+	padding:1px 0;gap:4px;display:flex;align-items:center}
+body.replay-mode #actions:empty{display:none}
+
+/* ---- 回放条图标（0.3.28） ----
+ * 平台 common/client.css 把 8 个回放按钮的图标硬编码成 /ga/images/gui_arrow_*.svg
+ * （POG 站点的资源目录）。本模块挂在别的前缀下时这些请求 404，回放条就变成一排
+ * 空白方块，玩家根本认不出那是回放控制条。这里改用内联 SVG 自绘，不依赖任何外部
+ * 路径；同时把语义画清楚：
+ *   双三角 = 上一 / 下一回合（0.3.28 起这两个按钮按「回合」跳）
+ *   单三角 = 上一 / 下一动作（平台的逐帧单步）
+ *   竖线   = 首帧 / 末帧 */
+#replay_panel .replay_button{background-size:14px 14px;opacity:.72}
+#replay_panel #replay_first{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M2 3h2v10H2z' fill='%23333'/><path d='M14 3L8 8l6 5z' fill='%23333'/><path d='M9 3L3 8l6 5z' fill='%23333'/></svg>")}
+#replay_panel #replay_prev{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M8 3L2 8l6 5z' fill='%23333'/><path d='M14 3L8 8l6 5z' fill='%23333'/></svg>")}
+#replay_panel #replay_step_prev{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M11 3L4 8l7 5z' fill='%23888'/></svg>")}
+#replay_panel #replay_step_next{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M5 3l7 5-7 5z' fill='%23888'/></svg>")}
+#replay_panel #replay_next{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M8 3l6 5-6 5z' fill='%23333'/><path d='M2 3l6 5-6 5z' fill='%23333'/></svg>")}
+#replay_panel #replay_last{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M12 3h2v10h-2z' fill='%23333'/><path d='M2 3l6 5-6 5z' fill='%23333'/><path d='M7 3l6 5-6 5z' fill='%23333'/></svg>")}
+#replay_panel #replay_play{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M5 3l8 5-8 5z' fill='%23333'/></svg>")}
+#replay_panel #replay_stop{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M4 3h3v10H4z' fill='%23333'/><path d='M9 3h3v10H9z' fill='%23333'/></svg>")}
+
+/* ===================== 手机端 / 窄屏（0.3.21 重做） =====================
+ * 用户：「手机完全不适配，顶栏和日志把页面全挡住了，放大完全看不见」。
+ * 0.3.19 的三行顶栏 + 38vh 日志抽屉，在 390×844 上顶栏约 200px、日志约 320px，
+ * 版图只剩中间一条。现在：
+ *   ① 顶栏压成三行实体高度 ≈ 96px：图标/阶段名/工具 32px + 数据带 26px + 动作条 38px；
+ *   ② 动作条按需换行（最多 3 行、宽度全部可见，不横向滑动），按钮 ≥30px 可点；
+ *   ③ 日志变成 **底部浮层抽屉**（默认收起，平台 ≤800px 本来就 aside.hidden），
+ *     以 fixed 定位覆盖在版图上，不再参与 grid 行高，开关是顶栏「▦ 日志」或平台日志图标；
+ *   ④ 平台回放条 #replay_panel 同样改 fixed 贴底，避免撑出第二列。
+ * 只改外观与排布，不动 board.js 的版图坐标与规则层。 */
+@media(max-width:820px){
+	html,body{font-size:13px}
+	/* 单列两行：顶栏 + 版图。日志是浮层，不占行 */
+	body{grid-template-columns:minmax(0,1fr);
+		grid-template-rows:min-content minmax(0,1fr)}
+	header{grid-column:1;grid-row:1;grid-template-columns:auto minmax(0,1fr) auto;
+		grid-template-rows:30px auto auto;gap:0 4px;padding:0 4px}
+	main{grid-column:1;grid-row:2}
+	#toolbar{grid-column:1;grid-row:1}
+	/* 平台图标是 36px 图 + 4px 内边距（44px 高），会把 30px 行撑破 → 手机上压到 22px */
+	#toolbar summary img,#toolbar button img{height:22px;padding:1px}
+	#toolbar button,#toolbar > details > summary{width:24px;height:24px}
+	#prompt{grid-column:2;grid-row:1;display:block;font-size:13px;line-height:20px;padding:0 2px}
+	#topbar{grid-column:3;grid-row:1;border-left:0;padding-left:0;gap:2px}
+	#topbar button{height:24px;padding:0 6px;line-height:22px;font-size:12px;min-height:0}
+	#topbar .tbicon{font-size:13px}
+	#topbar .tb-log{display:inline-block}
+	#topbar .tb-fit{display:inline-block}
+	#infobar{grid-column:1/3;grid-row:2;border-left:0;padding:0 0 1px;
+		flex-wrap:wrap;overflow:visible;justify-content:flex-start}
+	#infobar .kpi{height:21px;flex:0 0 auto;padding:0 5px;gap:3px}
+	#infobar .kpi i{font-size:9.5px}
+	#infobar .kpi b{font-size:12px}
+	#infobar .kpi.ap{padding:0 7px}
+	#infobar .kpi.ap b{font-size:15px}
+	/* 「下一阶段」放到数据带那一行的右端，把下方的整行宽度让给动作按钮 */
+	#stagebar{grid-column:3;grid-row:2;justify-self:end;padding:1px 0}
+	#stagebar button{height:28px;padding:0 8px;line-height:26px;font-size:12px;min-height:0}
+	/* 动作条：单行横向滚动。整条 .actrow 用 width:max-content 撑开，
+	 * 不再 wrap 成三行（0.3.19 在 390px 上把六个按钮排了三行）。 */
+	#actionbar{grid-column:1/4;grid-row:3;display:block;padding:2px 0 3px;border-top:0}
+	body.fj #actionbar.fj-act-slot{min-width:0;flex-wrap:wrap}
+	.actrow{flex-wrap:wrap;gap:4px 0;padding-bottom:1px}
+	/* flex 项默认 min-width:auto 会按内容撑开，导致整组溢出到屏幕外而不换行 */
+	.actgroup{flex-wrap:wrap;padding:0 4px;gap:4px;min-width:0;flex:0 1 auto}
+	.grp-label{display:none}
+	button{font-size:12px;padding:4px 9px;line-height:1.2;min-height:30px}
+	/* 侧栏 = 底部浮层抽屉：默认 hidden（平台设的），拉出时不改版图尺寸 */
+	body > aside{position:fixed;left:0;right:0;bottom:0;width:auto;height:34vh;
+		grid-column:auto;grid-row:auto;z-index:520;
+		border-left:0;border-top:2px solid var(--line);
+		box-shadow:0 -4px 10px rgba(0,0,0,.35);background-color:var(--paper)}
+	#roles,#turn_info{display:none}
+	#log{font-size:12.5px;padding:4px 8px}
+	/* 平台回放条：桌面在 aside 下方，手机上改贴底浮层，别撑出第二列 */
+	#replay_panel{position:fixed;left:0;right:0;bottom:0;z-index:530;height:34px;
+		border-left:0;border-top:1px solid var(--line);background-color:#fff}
+	/* 回放模式：手机上第二行是数据带，视角面板改放第三行（此时没有动作条） */
+	body.replay-mode #stagebar{display:none}
+	body.replay-mode #actions{grid-column:1/4;grid-row:3}
+	.modal{padding:6px}
+	.modal .mbox{max-width:100%;max-height:92vh;overflow:auto}
+	#deckview .mbox,#eventview .evbox,#infoview .mbox{max-height:90vh}
+	#eventbody .evwrap{flex-direction:column}
+	#eventbody .evleft{width:100%}
+	#eventbody .evface{width:132px;height:194px;margin:0 auto}
+	#zoom img{max-width:96vw;max-height:84vh}
+	/* 手机上改为上下堆叠：海报在上（限高 28vh），文字在下可滚动 */
+	#over .inner{max-width:100%;max-height:92vh;flex-direction:column}
+	#over .osnum{font-size:28px}
+	#overposter{flex:0 0 auto;width:100%;height:28vh;border-right:0;
+		border-bottom:1px solid var(--line)}
+	#over .ocontent{flex:1 1 auto;min-height:0;max-height:calc(92vh - 28vh - 2px)}
+	#pendcard{flex-direction:column;align-items:center;gap:6px}
+	#pendcard .pctext{width:100%}
+	#pendcard .pcimg{width:104px;height:154px}
+	#deckview .drow{grid-template-columns:repeat(auto-fill,minmax(72px,1fr))}
+	#deckview .df{width:62px;height:92px}
+}
+/* 超窄屏（多数手机竖屏）：工具按钮纯文字（2026-11-30 用户裁决去图标，.tblabel 不再隐藏） */
+@media(max-width:560px){
+	#topbar .tblabel{display:inline}
+	#topbar button{padding:0 5px}
+	#prompt{font-size:12.5px;padding:0}
+	#infobar .kpi.turn i{font-size:9px;letter-spacing:-.02em}
+	/* 390px 下数据带只有 ~267px（右侧留给「下一阶段」）：时代与牌堆张数让位，
+	 * 保证「政治告急」这类告警不会被挤出可视区（时代在对局日志与牌堆查看里都有）。 */
+	#infobar .kpi.epoch,#infobar .kpi.decks{display:none}
+}
+/* 横屏手机 / 矮窗口：进一步压缩顶栏，只保留关键读数 */
+@media(max-height:560px){
+	header{grid-template-rows:30px auto auto}
+	#infobar .kpi.epoch,#infobar .kpi.decks{display:none}
+	#infobar .kpi{height:20px}
+	button{min-height:28px;padding:3px 7px;font-size:12px}
+	#stagebar button{height:28px;line-height:26px;padding:0 9px}
+	#actionbar{padding:1px 0}
+	body > aside{height:44vh}
+}
+
+/* ============================================================================
+ * 0.4.0 · 第一次吉哈德 scenario（body.fj 前缀，苏维埃的黎明完全不受影响）
+ * 依 RTT-POG-UI 规范：直角、1px 黑边、无渐变/圆角/投影；gainsboro / whitesmoke /
+ * slategray / thistle / tan 同款配色。版图等比缩放居中（宽 3300 → 高 2152），
+ * 只覆盖背景，不改 #map 固有尺寸（平台 pan_zoom 在 DOMContentLoaded 就读了尺寸）。
+ * ========================================================================== */
+body.fj #map{
+	background-image:url("art/fj/FirstJihadMap-65.JPG");
+	background-size:3300px 2152px;
+	background-position:center center;
+	background-repeat:no-repeat;
+	background-color:var(--board-bg)
+}
+/* 0.7.10：进 FJ 局首帧（WebSocket 未到、on_init 未跑前）按 sessionStorage 预热背景，消除闪图 */
+html.fjpre #map{
+	background-image:url("art/fj/FirstJihadMap-65.JPG");
+	background-size:3300px 2152px;
+	background-position:center center;
+	background-repeat:no-repeat;
+	background-color:var(--board-bg)
+}
+body.fj .fj-pins{position:absolute;inset:0;pointer-events:none}
+/* 0.7.0 · 路径格位层（D-07 口径②）：把每格格心画成方框贴在版图上。
+   · 已锚定格：1px 灰色点线、无填充，只作位置对照；
+   · 推定格：2px 琥珀虚线 + 淡琥珀底 + 右上角「推定」角标，明确告知这是目测估计值。
+   直角、1px/2px 实色边框、无渐变/圆角/投影，沿用平台原生桌面软件风。 */
+body.fj .fj-coords{position:absolute;inset:0;pointer-events:none}
+body.fj .fj-coord{position:absolute;border:1px dotted rgba(40,40,40,.30);background:transparent}
+body.fj .fj-coord.est{border:2px dashed #a86f00;background:rgba(255,196,0,.10)}
+body.fj .fj-coord .fj-coord-badge{position:absolute;right:-2px;bottom:100%;padding:0 3px;
+	background:rgba(253,240,213,.94);border:1px solid #a86f00;color:#6b4600;
+	font:700 9px/13px system-ui,sans-serif;letter-spacing:.3px;white-space:nowrap;
+	transform-origin:100% 100%}
+/* 整幅缩小（手机默认适配）时文字角标会盖满版图，只留底色虚线框；放大后角标自动回来 */
+body.fj .fj-coords.tiny .fj-coord-badge{display:none}
+/* 0.4.1 · VASSAL 开局布阵：38 枚算子按初设像素 1:1 贴版图（宽高由 JS 按 SCALE 写入）。
+   算子层默认开，文字标注层默认关；直角 1px 黑边，无渐变/圆角/投影。 */
+body.fj .fj-pieces,body.fj .fj-state{position:absolute;inset:0;pointer-events:none}
+body.fj .fj-piece{position:absolute;transform:translate(-50%,-50%);border:1px solid #222;
+	background:#fff;line-height:0;pointer-events:auto;cursor:help}
+body.fj .fj-piece img{display:block;width:100%;height:100%}
+/* 2026-11-13 用户裁决（F06/P-11）：城堡红圈没必要，去掉 moved 暗红虚线框；
+   .stacked.inside 的「被围」虚线属状态提示，保留。 */
+body.fj .fj-piece.moved{outline:0}
+/* 0.7.0：落在推定格上的算子——位置本身是估计值，用半透明 + 琥珀虚线轮廓提示「别当精确位置看」 */
+body.fj .fj-piece.at-est{opacity:.78;outline:2px dashed #a86f00;outline-offset:2px}
+body.fj .fj-piece.islam{outline:2px solid #375;outline-offset:2px}
+body.fj .fj-piece.disrupted{opacity:.62}
+body.fj .fj-piece.stack{outline:1px solid #222;outline-offset:1px;cursor:zoom-in}
+body.fj .fj-piece.expanded{outline:2px solid #222;outline-offset:1px;cursor:zoom-out}
+/* 0.7.13（E 批 / T6）：城堡+军队叠放（不给 ×N）、被围角标、受诅/溃散实物标记 */
+body.fj .fj-piece.stacked{outline:0;cursor:pointer}
+body.fj .fj-piece.stacked.inside{outline:1px dashed #a33;outline-offset:1px}
+body.fj .fj-piece.marker{border:0;background:none;pointer-events:none}
+/* 0.10.1：神佑三枚（舰队 / 永生军 / 圣像）在 Available / Used 半格内分槽摆放，细边让相邻槽位可分辨 */
+body.fj .fj-piece.bless{outline:1px solid #555;outline-offset:-1px;background:none}
+body.fj .fj-badge{position:absolute;right:-3px;bottom:-3px;min-width:16px;height:16px;line-height:16px;
+	text-align:center;background:#222;color:#fff;font:700 11px/16px system-ui,sans-serif;
+	padding:0 3px;border:1px solid #fff;pointer-events:none}
+body.fj .fj-badge-txt{min-width:24px;padding:0 4px;background:#a33;font-size:10px}
+/* 行动条「当前可用」组：只在真有可用动作时出现，左侧细分割线 */
+body.fj #fjextra{display:flex;align-items:center;gap:4px;flex-wrap:wrap;min-width:0;flex:0 1 auto}
+body.fj #fjextra[hidden]{display:none}
+body.fj #fjextra:not([hidden]){margin-left:2px;padding-left:6px;border-left:1px solid var(--line)}
+body.fj .fj-setup-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:6px;margin-top:8px}
+body.fj .fj-setup-item{display:flex;gap:8px;align-items:center;border:1px solid var(--line);
+	background:floralwhite;padding:4px;font-size:11px;line-height:1.4}
+body.fj .fj-setup-item img{width:46px;height:46px;flex:0 0 46px;border:1px solid var(--line)}
+body.fj .fj-setup-item span{color:#555}
+body.fj .fj-pin{position:absolute;transform:translate(-50%,-50%);min-width:64px;max-width:150px;
+	padding:1px 3px;background:var(--paper);border:1px solid var(--line);font-size:10px;
+	line-height:1.25;text-align:center;white-space:nowrap}
+body.fj .fj-pin b{display:block;font-weight:600}
+body.fj .fj-pin i{display:block;font-style:normal;color:#555}
+body.fj .fj-pin.here{background:var(--warn);border:2px solid #a33;font-size:11px;font-weight:700}
+/* 0.7.0：推定格的标注用琥珀虚线，与已锚定格区分 */
+body.fj .fj-pin.est{border-style:dashed;border-color:#a86f00;color:#6b4600;background:#fffaf0}
+/* 0.7.14（F 批）：格子属性浮层。position:fixed 挂 body，不随 #map 的 pan_zoom 缩放；
+   pointer-events:none，不拦截地图拖动与算子点击。 */
+body.fj .fj-st{position:fixed;z-index:815;pointer-events:none;min-width:200px;
+	max-width:min(300px,92vw);max-height:70vh;overflow:hidden;
+	background:#fffdf8;color:#1b1b1b;border:1px solid #000;
+	box-shadow:0 2px 6px rgba(0,0,0,.35);font-size:11.5px;line-height:1.45}
+body.fj .fj-st[hidden]{display:none}
+body.fj .fj-st-h{padding:4px 7px;background:gainsboro;border-bottom:1px solid #000}
+body.fj .fj-st-h b{display:block;font-size:12.5px}
+body.fj .fj-st-h span{display:block;font-size:10px;color:#444;margin-top:1px}
+body.fj .fj-st-row{display:flex;gap:6px;padding:2px 7px;border-bottom:1px solid #eee}
+body.fj .fj-st-row:last-of-type{border-bottom:0}
+body.fj .fj-st-k{flex:0 0 62px;color:#555;font-size:10.5px}
+body.fj .fj-st-v{flex:1 1 auto;min-width:0;word-break:break-word}
+body.fj .fj-st-sub{padding:3px 7px;border-top:1px solid #999;background:#faf7ee;
+	color:#555;font-size:10px}
+/* 路径状态是顶栏按钮打开的独立弹窗：不随 #map 的 pan_zoom 缩放，文字保持正常字号 */
+/* 平台/模块原规则是 #infoview .mbox{max-width:820px}，必须显式覆盖 max-width，
+   否则两列各只有 ~400px，格子右侧的军队/城堡标记会被挤成竖排不可读。 */
+body.fj #infoview .mbox{width:min(1240px,94vw);max-width:94vw;max-height:88vh;
+	display:flex;flex-direction:column}
+body.fj #infoview .ibody{max-height:76vh;overflow:auto}
+body.fj .fj-paths{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+body.fj .fj-path{border:1px solid var(--line);background:floralwhite;cursor:pointer}
+body.fj .fj-path:hover{background:var(--warn)}
+body.fj .fj-path.sel{outline:2px solid #06c;outline-offset:-2px;background:var(--turn)}
+body.fj .fj-path-h{padding:4px 8px;border-bottom:1px solid var(--line);font-size:13px;background:gainsboro}
+body.fj .fj-path-h span{font-size:11px;color:#444}
+body.fj .fj-spaces{padding:3px 5px}
+body.fj .fj-space{display:flex;align-items:baseline;gap:6px;min-height:22px;padding:2px 4px;
+	border-bottom:1px dotted #bbb;font-size:11.5px;line-height:1.45}
+body.fj .fj-space .fj-marks em{white-space:nowrap}
+body.fj .fj-space.here{background:var(--turn)}
+body.fj .fj-space .fj-idx{flex:0 0 16px;font-weight:600}
+body.fj .fj-space .fj-name{flex:0 0 118px}
+body.fj .fj-space .fj-num{flex:0 0 118px;color:#444}
+body.fj .fj-space .fj-pass{flex:0 0 44px;color:#444}
+body.fj .fj-space .fj-marks{flex:1 1 auto;min-width:0}
+body.fj .fj-space em{display:inline-block;margin-right:4px;padding:0 2px;font-style:normal;
+	border:1px solid #888;background:#fff}
+body.fj .fj-space em.army{background:var(--turn);border-color:var(--line)}
+body.fj .fj-space em.islam{background:#d7e8c8}
+body.fj .fj-space em.neutral{color:#555}
+body.fj .fj-space em.struct{background:var(--warn)}
+body.fj .fj-space em.anchor{color:#06c;border:0;background:none}
+body.fj .fj-space em.est{color:#6b4600;border:1px dashed #a86f00;background:#fdf0d5}
+body.fj #actionbar.fj-act-slot{min-width:640px;flex-wrap:nowrap}
+body.fj #actionbar.fj-act-slot .fj-selinfo{flex:0 1 auto;min-width:0}
+body.fj #actionbar button{min-height:26px}
+body.fj #actionbar button.primary{background:var(--turn)}
+/* 执行卡4：旧 fj-log-* 配色整段移除（旧三套之一），统一走主段 #log [data-kind]
+ * 单色板；fj-log-turn/card/hit 类名仍由 makeLogNode 同挂作兼容别名。 */
+body.fj .fj-note{color:#555;font-size:11px;line-height:1.5}
+body.fj .fj-cardview{display:flex;gap:14px;align-items:flex-start}
+body.fj .fj-cardview img{width:240px;height:auto;border:1px solid var(--line)}
+body.fj .fj-cardview div{flex:1 1 auto;min-width:0}
+/* 0.10.1（用户「调整一下事件卡排布」）：信息分组重排——标题区 / 纪元徽标 / AP·玫瑰图 / 事件效果 */
+body.fj .fj-cardimg{flex:0 0 240px;display:block;cursor:zoom-in;line-height:0}
+body.fj .fj-cardimg img{display:block}
+body.fj .fj-cardmain{flex:1 1 auto;min-width:0}
+body.fj .fj-cardhead{display:flex;align-items:baseline;gap:8px;border-bottom:1px solid var(--line);padding-bottom:4px}
+body.fj .fj-cardhead b{font-size:15px;line-height:1.3}
+body.fj .fj-cardno{font:700 12px/17px system-ui,sans-serif;background:gainsboro;border:1px solid #222;padding:0 5px}
+body.fj .fj-carden{margin:3px 0 0;font-size:11px;letter-spacing:.02em;color:#555}
+body.fj .fj-cardtags{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0 0;align-items:center}
+body.fj .fj-cardepoch{font-size:10.5px;line-height:15px;border:1px solid #666;background:whitesmoke;padding:0 5px}
+body.fj .fj-cardmeta{margin:8px 0 2px;border:1px solid var(--line);background:whitesmoke;padding:6px 8px}
+body.fj .fj-ap{font-size:12px}
+body.fj .fj-ap span{display:inline-block;font-size:10.5px;font-weight:700;background:gainsboro;
+	border:1px solid #222;padding:0 4px;margin-right:6px}
+body.fj .fj-rosebox{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin-top:6px}
+body.fj .fj-roselabel{font-size:10.5px;font-weight:700;color:#333;margin-right:2px}
+body.fj .fj-rose{display:inline-flex;align-items:center;gap:4px;font-size:11px;
+	border:1px solid #999;background:#fff;padding:1px 5px}
+body.fj .fj-rose i{width:9px;height:9px;display:inline-block;border:1px solid #333}
+body.fj .fj-rose b{font-variant-numeric:tabular-nums;font-size:12px}
+body.fj .fj-rose.adv{opacity:.62;border-style:dashed}
+body.fj .fj-rosenote{font-size:10px;color:#666;margin-top:4px}
+body.fj .ihelp h4{margin:8px 0 3px;font-size:12px}
+body.fj .ihelp ul{margin:3px 0;padding-left:20px}
+/* 0.7.12（批次 D / T3-B）：开发与核验备注默认收起，沿用平台原生 details 外观、直角 1px 边 */
+body.fj .fj-dev{margin:10px 0 0;padding:4px 8px;border:1px solid var(--line);background:whitesmoke}
+body.fj .fj-dev>summary{cursor:pointer;font-size:11.5px;color:#444;list-style:revert}
+body.fj .fj-dev[open]>summary{margin-bottom:4px;border-bottom:1px solid var(--line);padding-bottom:3px}
+body.fj .fj-dev p{margin:4px 0}
+/* 0.7.14（F 批）：事件卡中文说明。每条事件一块，中文名 + 英文原名 + 适用标记 + 正文。 */
+body.fj .fj-ev-title{margin:10px 0 4px;font-size:12.5px;border-bottom:1px solid var(--line);padding-bottom:2px}
+body.fj .fj-ev{border:1px solid var(--line);background:floralwhite;margin:0 0 6px}
+body.fj .fj-ev-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:5px;
+	padding:4px 7px;background:gainsboro;border-bottom:1px solid #999}
+body.fj .fj-ev-h b{font-size:12.5px}
+body.fj .fj-ev-h code{font-size:10.5px;color:#444;background:none;padding:0;word-break:break-all}
+body.fj .fj-ev-tag{font-style:normal;font-size:10px;line-height:14px;padding:0 4px;
+	border:1px solid #8a6d3b;background:#fff3d6;color:#5b4300;white-space:nowrap}
+body.fj .fj-ev-tag.red{border-color:#a33;background:#fde8e8;color:#8a1f1f}
+body.fj .fj-ev-tag.warn{border-color:#a33;color:#a33;background:#fff}
+body.fj .fj-ev-t{padding:4px 8px;font-size:11.5px;line-height:1.55}
+body.fj .fj-ev-t p{margin:3px 0}
+/* 0.10.8（卡5）：事件卡历史文本（卡面棕色框设计师见解）——对齐 OS .os-flavor 的浅底深字直译风，
+ * 用左竖条强调（POG 规范：直角 1px 边、无圆角/渐变/投影）。status 角标标「待核」/「暂无译文」。 */
+body.fj .fj-flavor{margin:8px 0 4px;padding:5px 9px;background:#faf6ee;border-left:3px solid #b98a3a;
+	font-size:11.5px;line-height:1.6;font-style:italic;color:#5a4a2e}
+body.fj .fj-flavor-en{color:#555;font-style:italic}
+body.fj .fj-flavor-zh{color:#3a2f1a;font-style:italic}
+body.fj .fj-flavor-status{display:inline-block;margin-left:6px;padding:0 5px;border:1px solid #b98a3a;
+	font-size:10px;font-style:normal;color:#9a6a1a;background:#fff;vertical-align:middle}
+body.fj .fj-ev-empty{color:#777}
+body.fj .fj-ev-note{padding:3px 8px;border-top:1px dashed var(--line);
+	font-size:10.5px;color:#5b4300;background:#fffaf0}
+body.fj .fj-evnotes{margin:10px 0 0;padding:4px 8px;border:1px solid var(--line);background:#fbf9f2}
+body.fj .fj-evnotes>summary{cursor:pointer;font-size:11.5px;color:#444}
+body.fj .fj-evnotes ul{margin:4px 0 2px;padding-left:20px;font-size:11px;line-height:1.5}
+body.fj #pending .mbox{width:min(880px,94vw);max-width:94vw}
+/* #13 会话6：FJ 待决弹窗紧凑两列，不再全屏；SD 不读取本规则。 */
+body.fj #pending .mbox.fj-pendcompact{width:min(960px,94vw)}
+body.fj #overbreak{max-height:40vh;overflow:auto;font-size:11.5px;line-height:1.5}
+/* #28 [5.2] 七档结果点表：当前档高亮，纯展示、不参与计分。 */
+body.fj .fj-band-t{margin:7px 0 3px;font-weight:700;border-top:1px solid var(--line);padding-top:5px}
+body.fj .fj-bands{display:flex;flex-direction:column;gap:2px}
+body.fj .fj-band{border:1px solid transparent;padding:2px 5px}
+body.fj .fj-band-now{background:#fff8dc;border-color:var(--line);font-weight:700}
+body.fj .fj-band-desc{color:#555}
+/* 2026-11-29：待决弹窗三列 —— 左卡图 / 中事件说明（时间说明） / 右（路径提示+命中来源+选项）。
+ * .fj-pendgrid 由 fj-play.js 惰性创建包裹原三个 id 节点；SD 不跑这段 JS、无此结构，不受影响。 */
+body.fj .fj-pendgrid{display:grid;grid-template-columns:110px minmax(0,1fr) 270px;gap:8px 12px;padding:8px 12px 10px;align-items:start}
+body.fj .fj-pendgrid.no-card{grid-template-columns:minmax(0,1fr) 270px}
+body.fj .fj-pendgrid.no-card #pendcard{display:none}
+body.fj .fj-pendgrid.no-card #pendextra{display:none}
+body.fj .fj-pendgrid #pendcard{padding:0;background:none;border:0}
+body.fj .fj-pendcard{display:flex;flex-direction:column;gap:6px;margin:0}
+body.fj .fj-pendimg{line-height:0}
+body.fj .fj-pendimg img{width:100%;height:auto;border:1px solid var(--line);display:block;cursor:zoom-in}
+body.fj .fj-pend-h{font-size:13px;line-height:1.45}
+body.fj .fj-pend-no{color:#7a5aa6;font-weight:700;margin-right:3px}
+body.fj .fj-pendside{min-width:0;display:flex;flex-direction:column;gap:8px}
+body.fj #pending #pendprompt{margin:0;padding:8px 10px;background-color:var(--paper);border:1px solid var(--line)}
+body.fj #pendhits .fj-ph-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:12px;padding:1px 2px}
+body.fj #pendhits .fj-ph-sum{font-size:11.5px;color:#555;white-space:nowrap}
+body.fj #pendhits .fj-hits{border:1px solid var(--line);background:whitesmoke}
+body.fj #pendextra{max-height:200px;overflow:auto;border:1px solid var(--line);background:var(--dialog-body);padding:6px 8px;font-size:12px;line-height:1.5}
+body.fj #pendextra .fj-ev-title{margin:2px 0 3px}
+body.fj #pendopts{display:flex;flex-direction:column;gap:6px;padding:0}
+body.fj #pendopts button{text-align:left;white-space:normal;line-height:1.45;font-size:12px;padding:6px 9px}
+/* 0.10.6：窄屏回落竖排（卡图缩小，命中来源与按钮依次堆叠） */
+@media (max-width:820px){
+	body.fj .fj-pendgrid,body.fj .fj-pendgrid.no-card{display:flex;flex-direction:column;gap:8px;padding:8px 10px}
+	body.fj .fj-pendgrid .fj-pendimg img{width:150px}
+	body.fj #pendextra{max-height:200px}
+	body.fj #pendopts button{padding:8px 10px}
+}
+/* 0.10.4：侧栏常驻「本卡速览」——整回合可见，解决命中时不必点开卡面弹窗
+   0.12.13：默认折叠成一行（标题 + 卡号·卡名），点「展开」才展开 —— 此前 max-height:46%
+   常驻占掉侧栏近一半，日志被压到约 340px（HE 同类问题见 v0.12.12）。 */
+body.fj .fj-cardstrip{flex:0 0 auto;max-height:46%;overflow:auto;background:#f3efe7;border-bottom:1px solid var(--line);padding:5px 7px;font-size:11px;line-height:1.5}
+body.fj .fj-cardstrip.min{max-height:none;overflow:visible}
+body.fj .fj-cardstrip .fj-cs-h{display:flex;align-items:center;gap:4px;font-size:10.5px;font-weight:700;color:#333;margin-bottom:3px;letter-spacing:.6px}
+body.fj .fj-cardstrip.min .fj-cs-h{margin-bottom:0}
+body.fj .fj-cardstrip .fj-cs-brief{display:none;font-weight:400;letter-spacing:0;color:#555;
+	overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+body.fj .fj-cardstrip.min .fj-cs-brief{display:inline-block;flex:1 1 auto;min-width:0}
+body.fj .fj-cardstrip .fj-cs-fold{margin-left:auto;flex:0 0 auto;font-size:10px;line-height:14px;
+	padding:0 5px;background:var(--pane);border:1px solid var(--line);color:var(--ink);cursor:pointer}
+body.fj .fj-cardstrip.min .fj-cs-body{display:none}
+/* 折叠后把侧栏高度让给日志（与 HE 同口径） */
+body.fj #log{min-height:140px}
+body.fj .fj-cardstrip .fj-cs-card{margin-bottom:4px}
+body.fj .fj-cardstrip .fj-cs-no{color:#7a5aa6;font-weight:700}
+body.fj .fj-cardstrip .fj-cs-empty{color:#777;font-style:italic}
+body.fj .fj-cardstrip .fj-ev-title{margin:8px 0 3px}
+body.fj .fj-cardstrip .fj-rosebox{margin-top:4px}
+
+/* 0.5.0：路径弹窗里的命中逐项分解（[7.2.1] 清单） */
+body.fj .fj-hits{display:flex;flex-wrap:wrap;gap:4px 6px;padding:5px 8px;border-bottom:1px solid var(--line);background:whitesmoke;font-size:11.5px;line-height:1.5}
+body.fj .fj-hits span{padding:1px 6px;border:1px solid #cfcfcf;background:#fff;color:#222;white-space:normal}
+body.fj .fj-hits .plus{border-color:#c9a3a3;color:#a32d2d}
+body.fj .fj-hits .minus{border-color:#a3c9a3;color:#2d7a2d}
+body.fj .fj-hits .zero{color:#888;background:#f4f4f4}
+body.fj .fj-hits .total{font-weight:700;background:gainsboro;border-color:#999}
+
+/* ---- 0.7.4 版图行动层 / 顶栏精简 / 局面面板 ----
+ * 直角、1px 黑边、无渐变圆角投影，沿用 POG 原生桌面软件风。
+ * .fj-anchor 的 transform 由 JS 写成 scale(1/s)（随版图缩放反变换），
+ * 故这里只定义尺寸与配色，不再写 transform。 */
+body.fj .fj-actions{position:absolute;inset:0;pointer-events:none;z-index:60}
+body.fj .fj-anchor{position:absolute;transform-origin:50% 50%;pointer-events:none}
+body.fj .fj-cluster{pointer-events:auto;width:100%;height:100%;box-sizing:border-box;
+	display:flex;flex-direction:column;gap:3px;padding:3px;
+	background:rgba(245,245,245,.95);border:1px solid #222;box-shadow:0 1px 0 rgba(0,0,0,.28)}
+body.fj .fj-cluster-t{flex:0 0 auto;font-size:10px;line-height:14px;font-weight:700;color:#222;
+	white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+	background:gainsboro;border-bottom:1px solid #999;padding:0 3px;margin:-3px -3px 0}
+body.fj .fj-cluster-b{display:grid;grid-template-columns:1fr 1fr;gap:3px;flex:1 1 auto;align-content:start}
+body.fj .fj-anchor[data-kind="single"] .fj-cluster-b{grid-template-columns:1fr}
+body.fj .fj-act{font-family:inherit;font-size:10.5px;line-height:1.15;color:#111;
+	background:#fff;border:1px solid #333;border-radius:0;padding:0 2px;min-height:20px;
+	white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
+body.fj .fj-act:hover:not(:disabled){background:var(--warn)}
+body.fj .fj-act:disabled{opacity:.45;color:#666;cursor:default}
+/* 无印刷位置的 8 项：琥珀虚线框 + 浅褐底，与 D-07「推定」配色同源，提醒不是确认坐标 */
+body.fj .fj-anchor[data-kind="other"] .fj-cluster{background:rgba(255,250,235,.96);border:1px dashed #8a6d3b}
+body.fj .fj-anchor[data-kind="other"] .fj-cluster-t{background:#e8dcc0;color:#5b4300}
+/* 顶栏 5 格：当前卡名可能很长，单独限宽省略；AP 文本比原来的单数字长，字号收一档 */
+body.fj #infobar .kpi.ap b{font-size:13px}
+body.fj #infobar .fj-card-kpi{max-width:190px}
+body.fj #infobar .fj-card-kpi b{display:inline-block;max-width:132px;font-size:12px;
+	overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:middle}
+/* 「局面」完整面板：数据格在弹窗里换行排布，不再挤在顶栏一行 */
+body.fj .fj-situation .fj-kpi-row{display:flex;flex-wrap:wrap;gap:6px;padding:2px 0 10px}
+body.fj .fj-situation .kpi{display:inline-flex;align-items:center;gap:4px;padding:2px 7px;
+	border:1px solid var(--line);background:#fff;line-height:1.4;font-size:12px}
+body.fj .fj-situation .kpi i{font-style:normal;font-size:10.5px;color:#666}
+body.fj .fj-situation .kpi b{font-size:13px;font-variant-numeric:tabular-nums}
+body.fj .fj-situation .kpi.bad{border-color:#a32d2d;color:#a32d2d}
+/* ---- 0.7.5：左上角按钮 / 算子上下文菜单 / 版图行动抽屉 ----
+ * 0.7.8：常驻按钮排撤掉，只留 1 枚「功能」按钮，直接挂在 #toolbar 里、接在平台
+ * 放大镜（#zoom_button）右边；尺寸 / 底色 / hover 全部沿用平台 #toolbar button 原值，
+ * 模块不再自写任何按钮外观，避免与齿轮·羽毛笔·放大镜出现两种风格。 */
+body.fj #fjbtnMore,body.fj #fjbtnCard{background-color:transparent;border:none;outline:none;padding:0;margin:0}
+body.fj #fjbtnMore:disabled,body.fj #fjbtnCard:disabled{opacity:.45}
+/* 0.7.14：顶栏「当前卡」可点（renderInfo 每帧重建，绑定在 #infobar 容器上） */
+body.fj #infobar .fj-card-kpi[data-fj-card]{cursor:pointer}
+body.fj #infobar .fj-card-kpi[data-fj-card]:hover b{text-decoration:underline}
+body.fj #infobar .fj-card-kpi[data-fj-card]:focus-visible{outline:2px solid #06c;outline-offset:-2px}
+/* 「下一阶段」回到第二行 #stagebar；空时才收起 */
+body.fj #stagebar:empty{display:none}
+/* 组面板 / 就地菜单 / 其他行动面板：共用一套 POG 风格 */
+body.fj .fj-toolmenu,body.fj #fjpopup,body.fj .fj-other-panel{
+	position:fixed;z-index:820;background:#fff;color:#111;
+	border:1px solid #000;box-shadow:0 2px 6px rgba(0,0,0,.35);
+	font-size:12px;min-width:170px;max-width:min(320px,80vw)}
+body.fj .fj-toolmenu[hidden],body.fj #fjpopup[hidden],body.fj .fj-other-panel[hidden]{display:none}
+body.fj .fj-toolmenu{display:flex;flex-direction:column;padding:0}
+body.fj .fj-toolmenu-h{background:tan;border-bottom:1px solid #000;
+	padding:3px 6px;font-weight:700;font-size:11px}
+/* 0.7.6「功能」下拉里的分组标题（视图 / 游戏动作） */
+body.fj .fj-toolmenu-sec{background:gainsboro;border-top:1px solid #000;
+	border-bottom:1px solid #999;padding:3px 6px;font-weight:700;font-size:10.5px;color:#333}
+body.fj .fj-toolmenu button{font-family:inherit;font-size:12px;text-align:left;
+	background:#fff;color:#111;border:0;border-bottom:1px solid #ddd;
+	border-radius:0;outline:0;padding:5px 8px;line-height:1.3}
+body.fj .fj-toolmenu button:hover{background:#222;color:#fff}
+body.fj #fjpopup{display:flex;flex-direction:column;gap:2px;padding:0;min-width:160px}
+body.fj .fj-popup-h{background:gainsboro;border-bottom:1px solid #000;
+	padding:3px 6px;font-weight:700;font-size:11.5px}
+body.fj .fj-popup-note{font-size:10.5px;color:#555;padding:3px 6px;border-bottom:1px solid #ddd}
+body.fj .fj-popup-empty{font-size:11px;color:#555;padding:6px}
+body.fj #fjpopup button{font-family:inherit;font-size:12px;text-align:left;
+	background:gainsboro;color:#111;border:1px solid #333;border-radius:0;
+	outline:1px solid #000;padding:3px 8px;margin:2px 4px}
+body.fj #fjpopup button:hover{background:#222;color:#fff}
+/* 行动条里的选中信息：固定静态节点，不随阶段增减，避免按钮左右漂移 */
+body.fj .fj-selinfo{display:flex;align-items:center;gap:6px;flex:0 0 auto;
+	border:1px solid #000;background:wheat;padding:1px 6px;font-size:11px;
+	color:#111;white-space:nowrap}
+body.fj .fj-selinfo[hidden]{display:none}
+body.fj .fj-selinfo button{height:20px;font-size:10.5px;padding:0 6px;min-height:0}
+body.fj .fj-piece[data-piece]{cursor:pointer}
+body.fj .fj-piece.sel{outline:3px solid #00b0c0;outline-offset:1px}
+/* 版图上的「位置胶囊」：34×34，尺寸恒定但不占版面；点击弹出该处动作面板 */
+body.fj .fj-anchor-cap{width:100%;height:100%;font-size:10px;font-weight:700;
+	line-height:1;background:gainsboro;color:#111;border:1px solid #222;
+	border-radius:0;padding:0;cursor:pointer;pointer-events:auto}
+body.fj .fj-anchor-cap:hover{background:#222;color:#fff}
+body.fj .fj-other-panel{left:8px;top:82px;display:flex;flex-direction:column;min-width:220px}
+body.fj .fj-other-h{display:flex;align-items:center;justify-content:space-between;
+	background:tan;border-bottom:1px solid #000;padding:3px 6px;font-size:11.5px}
+body.fj .fj-cluster-note{font-size:10.5px;color:#444;padding:3px 6px;
+	border-bottom:1px solid #ddd;max-width:320px;line-height:1.4}
+body.fj .fj-other-b{display:grid;grid-template-columns:1fr 1fr;gap:3px;padding:5px}
+/* 极端缩放（<0.10）才整层隐藏；窄屏另由 ≤820px 的 CSS 处理 */
+body.fj .fj-actions.fj-acts-hidden{display:none}
+/* 版图行动抽屉：桌面 / 窄屏共用同一入口（常驻排「版图行动」） */
+body.fj .fj-action-drawer{display:none;flex-direction:column;position:fixed;
+	left:4px;right:4px;bottom:40px;max-height:54vh;z-index:810;
+	background:#fff;border:1px solid #222;box-shadow:0 2px 6px rgba(0,0,0,.4)}
+body.fj .fj-action-drawer[hidden]{display:none}
+body.fj .fj-action-drawer:not([hidden]){display:flex}
+body.fj .fj-drawer-h{display:flex;align-items:center;justify-content:space-between;
+	padding:3px 6px;background:tan;border-bottom:1px solid #222;font-size:12px}
+body.fj .fj-drawer-body{overflow:auto;padding:4px 6px 8px}
+body.fj .fj-drawer-sec{margin-bottom:6px}
+body.fj .fj-drawer-t{font-size:11px;font-weight:700;background:gainsboro;
+	padding:1px 4px;border:1px solid #999}
+body.fj .fj-drawer-row{display:grid;grid-template-columns:repeat(2,1fr);gap:3px;margin-top:3px}
+body.fj .fj-drawer-row .fj-act{min-height:24px;font-size:11px}
+/* 窄屏：①顶栏只留 回合 / AP / 统治者 三格（0.7.11 起阶段名只在 #prompt，不再占数据格）；
+ * ②版图整幅缩放时隐藏锚定按钮，改由「版图行动」抽屉承载；③常驻排只留 文档/视图/功能 三项，其余进 more 面板。 */
+@media (max-width:820px){
+	body.fj .fj-actions{display:none}
+	/* 0.7.11（批次 C / T4）：阶段格删除后窄屏补回「统治者」凑 3 格；当前卡文字长仍隐藏。 */
+	body.fj #infobar .fj-card-kpi{display:none}
+	body.fj #infobar .kpi{padding:0 3px;gap:2px}
+	body.fj #infobar .kpi.ap{padding:0 4px}
+	body.fj #infobar .kpi b{font-size:11.5px}
+	body.fj #infobar .kpi.ap b{font-size:11.5px}
+	/* 0.7.8：常驻排已撤，只剩「功能」1 枚；图标沿用平台 22px 收敛（撑破 30px 顶栏行的老坑） */
+	body.fj #toolbar summary img,body.fj #toolbar button img{height:22px;padding:1px}
+	body.fj .fj-toolmenu,body.fj #fjpopup{max-width:min(300px,92vw)}
+	body.fj .fj-toolmenu{left:4px!important;right:4px;top:auto!important;
+		bottom:44px;max-height:50vh;overflow:auto;width:auto}
+	body.fj .fj-other-panel{left:4px;right:4px;top:auto;bottom:44px;max-height:50vh;overflow:auto}
+	body.fj .fj-selinfo{font-size:10px;padding:1px 3px}
+}
+
+/* ---- 0.7.15（G 批）：顶栏牌堆 KPI / 游戏牌表 ---- */
+/* 0.8.1：驻军白条示意角标（.fj-weakstripe）已删除——用户裁决 3G 算子正面自带白条；
+   BAQT 图仍不作驻军背面。 */
+/* 顶栏「牌堆」KPI（点击开游戏牌表） */
+#infobar .kpi.fj-deck-kpi{cursor:pointer}
+#infobar .kpi.fj-deck-kpi b{font-size:11.5px;font-weight:400;color:#333}
+#infobar .kpi.fj-deck-kpi:hover{border-color:#555}
+/* 游戏牌表（#infoview 内表格；平台原生桌面软件风：直角、1px 边、gainsboro 表头） */
+.fj-decktable table{width:100%;border-collapse:collapse;font-size:12px;background:#fff}
+.fj-decktable th,.fj-decktable td{border:1px solid #666;padding:3px 6px;text-align:left;vertical-align:top}
+.fj-decktable th{background:#d3d3d3;font-weight:700;white-space:nowrap}
+.fj-decktable tr.fj-deck-cur td{background:#fffbe0;font-weight:700}
+.fj-decktable tr.fj-deck-done td{color:#777;background:#f1f1f1}
+.fj-decktable td:nth-child(5){white-space:nowrap}
+
+/* ============================================================================
+ * 0.8.0 · 第三个剧本「奥斯曼的日落」（body.os 前缀）
+ * 版图 1660x1057 等比映射到 #map 的 3300x2551 画布（不改 #map 固有尺寸，
+ * 平台 pan_zoom 初始化读它）；坐标换算见 os-play.js toMap()。
+ * 配色一律沿用平台变量，直角 / 1px 黑边 / 无渐变圆角投影（RTT-POG-UI 规范）。
+ * ========================================================================== */
+body.os #map{background:var(--board-bg)}
+/* 首帧预热：上次是 OS 局时压住 SD/FJ 的默认背景，等 on_init 建 #osboard */
+html.ospre #map,html.ospre body.sd #map,html.ospre body.fj #map{background:var(--board-bg)!important}
+body.os #osboard{position:absolute;left:0;background-size:100% 100%;background-repeat:no-repeat;
+	background-position:center;box-shadow:0 0 0 1px var(--line)}
+body.os #oscoords,body.os #ospieces{position:absolute;inset:0;pointer-events:none}
+body.os #osmarkers{position:absolute;inset:0;pointer-events:none;z-index:5}
+/* 2026-11-16 H05/H06 + 2026-11-18 修订：地图热区（海峡放置槽 / 离屏战区框）。
+ * 只有 .live（尚未建满）才可点并在 hover 描边；已建好的无高亮、点击静默。 */
+body.os .os-clickzone{position:absolute;pointer-events:auto;cursor:default;background:transparent;border:0}
+body.os .os-clickzone.live{cursor:pointer}
+body.os .os-clickzone.live:hover{outline:2px solid rgba(44,93,138,.8);outline-offset:1px;
+	background:rgba(255,255,255,.10)}
+/* 2026-11-16 · H07：政变算子的加入/移除状态角标；失败（已移出游戏）转灰。 */
+body.os .os-mk .coup-badge{position:absolute;right:-3px;bottom:-3px;z-index:2;
+	font:700 11px/1.25 var(--font-widget);color:#111;background:#fff;border:1px solid #111;
+	padding:0 2px;pointer-events:none}
+body.os .os-mk.gone img{filter:grayscale(1) opacity(.45)}
+body.os .os-mk{position:absolute;transform:translate(-50%,-50%);pointer-events:none;line-height:1}
+body.os .os-mk.img img{width:100%;height:100%;display:block;filter:drop-shadow(0 1px 1px rgba(0,0,0,.45))}
+body.os .os-mk.chip{background:#fff;border:1px solid #000;color:#000;font-weight:700;font-size:26px;
+	padding:2px 7px;min-width:40px;text-align:center;font-family:inherit}
+body.os .os-mk.chip.on{background:#fff3c4}
+body.os .os-cell{position:absolute;border:1px dotted rgba(0,0,0,.42);
+	background:transparent;pointer-events:auto;box-sizing:border-box}
+body.os .os-cell.low{border:2px dashed #8a5a00;background:rgba(255,196,0,.09)}
+body.os .os-site{position:absolute;border:2px solid #7d5a12;
+	background:rgba(255,215,90,.10);pointer-events:none;box-sizing:border-box}
+body.os .os-piece{position:absolute;transform:translate(0,0);
+	border:1px solid var(--line);background:var(--paper);pointer-events:auto;cursor:pointer;box-sizing:border-box}
+body.os .os-piece img{display:block;width:100%;height:100%}
+body.os .os-piece:hover{outline:2px solid #2c5d8a;outline-offset:2px}
+body.os .os-piece .os-bv{position:absolute;right:-2px;top:-2px;min-width:28px;padding:1px 3px;
+	background:var(--paper);border:1px solid var(--line);font-size:11px;font-weight:700;text-align:center}
+body.os .os-piece .os-lab{position:absolute;left:0;bottom:-17px;white-space:nowrap;
+	background:var(--paper);border:1px solid var(--line);font-size:10px;padding:0 3px}
+/* 换将（#17/#33）：红棕实边 + 角标，不用动画/发光（RTT-POG-UI 规范） */
+body.os .os-piece.swap{outline:2px solid #8b2e1f;outline-offset:1px}
+body.os .os-piece .os-swap{position:absolute;left:-1px;bottom:-1px;background:#8b2e1f;color:#fff;
+	font-size:10px;line-height:1.2;padding:1px 3px;font-weight:700}
+/* 攻入君堡：灰度 + 灰底标签，终局仍可见 */
+body.os .os-piece.fallen img{filter:grayscale(1) brightness(.85)}
+body.os .os-piece.fallen{outline:2px solid #333;outline-offset:1px}
+/* 0.10.9 OS 算子堆叠-展开：结果框 / 战区多枚同框时收成一枚带计数徽标，点击展开 */
+body.os .os-mk.stack{background:var(--paper);border:1px solid #000;
+	box-sizing:border-box;pointer-events:auto;cursor:pointer;display:flex;align-items:center;
+	justify-content:center;font-weight:700;font-size:clamp(14px,2vw,26px);color:#111;
+	box-shadow:0 1px 2px rgba(0,0,0,.4)}
+body.os .os-mk.stack:hover{outline:2px solid #2c5d8a;outline-offset:2px}
+body.os .os-mk.stack .cnt{font-variant-numeric:tabular-nums}
+#osstack .mbox{max-width:760px;max-height:86vh;overflow:auto}
+#osstack .sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px;padding:10px 12px}
+#osstack .scard{display:flex;flex-direction:column;align-items:center;gap:4px;border:1px solid #ccc;background:#fafafa;padding:6px}
+#osstack .scard img{width:84px;height:84px;object-fit:contain;border:1px solid #888;background:#fff}
+#osstack .scard .sn{font-size:11px;line-height:1.3;text-align:center;color:var(--ink)}
+#osstack .scard .sd{font-size:10px;color:#555;text-align:center}
+#osstack .snote{padding:0 12px 10px;font-size:11px;color:#555}
+/* 顶栏：静态按钮组，按钮沿用平台原生（透明底 / 无边框 / hover #0004） */
+body.os #ostools{display:flex;align-items:center;gap:2px;flex-wrap:wrap;min-width:0}
+body.os #ostools button{background:transparent;border:0;padding:3px 6px;font-size:11.5px;
+	font-family:inherit;color:var(--ink);cursor:pointer}
+body.os #ostools button:hover:not(:disabled){background:#0004}
+body.os #ostools button:disabled{color:#888;cursor:default}
+body.os #osinfo{display:flex;align-items:center;gap:3px 8px;flex-wrap:wrap;min-width:0;
+	font-size:11.5px;line-height:1.4;padding:2px 0}
+body.os #osinfo .os-k{color:#555}
+body.os #osinfo b{font-weight:700;white-space:nowrap}
+body.os .os-ver{font-size:10.5px;color:#555;border-left:1px solid var(--line);padding-left:6px;
+	white-space:nowrap;cursor:help}
+/* 弹窗内容 */
+body.os .os-card{display:flex;gap:12px;align-items:flex-start}
+body.os .os-cardimg{flex:0 0 230px}
+body.os .os-cardimg img{width:230px;border:1px solid var(--line);display:block}
+body.os .os-cardtxt{flex:1 1 auto;min-width:0;font-size:12px;line-height:1.55}
+body.os .os-cardtxt h4{margin:0 0 6px;font-size:15px}
+body.os .os-cardtxt p{margin:3px 0}
+body.os .os-flavor{color:#555;font-style:italic}
+body.os .os-tbl{width:100%;border-collapse:collapse;font-size:11.5px;background:#fff;margin:6px 0}
+body.os .os-tbl th,body.os .os-tbl td{border:1px solid #666;padding:3px 6px;text-align:left}
+body.os .os-tbl th{background:#d3d3d3;font-weight:700}
+body.os .os-tbl tr.cur td{background:#fffbe0;font-weight:700}
+body.os .os-note{color:#555;font-size:11px}
+/* 牌表总览（2026-11-11）：POG 原生桌面风——直角、1px 黑边、白底、表头 gainsboro */
+body.os .os-deck{padding:0 2px 8px}
+body.os .os-deck-h{margin:12px 0 5px;padding:3px 8px;background:var(--pane);border:1px solid var(--line);
+	font-size:12px;font-weight:700;color:#222}
+body.os .os-deck-t{width:100%;border-collapse:collapse;font-size:11.5px;background:#fff;
+	border:1px solid var(--line);table-layout:fixed}
+body.os .os-deck-t th{background:gainsboro;border-bottom:1px solid #000;border-right:1px solid #999;
+	padding:3px 5px;text-align:left;font-size:11px;font-weight:700;color:#111}
+body.os .os-deck-t td{border-bottom:1px solid #ccc;border-right:1px solid #ddd;padding:3px 5px;
+	vertical-align:top;line-height:1.35;color:#111}
+body.os .os-deck-t th:nth-child(1),body.os .os-deck-t td.n{width:34px;text-align:right}
+body.os .os-deck-t th:nth-child(3),body.os .os-deck-t td.a{width:44px;text-align:center}
+body.os .os-deck-t td.e{color:#444}
+body.os .os-deck-t tbody tr{cursor:pointer}
+body.os .os-deck-t tbody tr:hover td{background:#fffbe0}
+body.os .os-deck-t td.t em{display:block;font-style:normal;font-size:10px;color:#777;line-height:1.25}
+body.os .os-deck-t .tag{display:inline-block;margin-left:4px;padding:0 3px;border:1px solid #a32d2d;
+	color:#a32d2d;font-size:9.5px;line-height:13px;vertical-align:1px}
+/* 1280 以下：牌堆 KPI 让位，避免结果/DRM 被工具钮一侧裁切 */
+@media (max-width:1360px){body.os #infobar .kpi.decks{display:none}}
+@media (max-width:1100px){body.os #infobar .kpi.turn i{display:none}}
+body.os .os-help ul,body.os .os-cardtxt ul{margin:4px 0;padding-left:18px}
+body.os .os-help li{margin:3px 0;line-height:1.5}
+body.os .dh2{font-weight:700;margin:9px 0 4px;border-bottom:1px solid var(--line)}
+/* 会话3 R23（2026-11-12）：OS 终局结算信息分层——结果标题 / 三格指标 / 判定依据 /
+ * 明细与等级表左右分栏。全部限定 body.os，#over 通用样式不动，
+ * FJ / SD / WMTE 的结算弹窗零影响。沿用 POG 原生桌面风：直角、1px 黑边、无渐变。 */
+body.os #over .inner{max-width:1000px}
+body.os #over h3{font-size:14px;padding:6px 14px}
+body.os #over .oscore{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+	gap:8px;padding:10px 14px 2px;align-items:stretch}
+body.os #over .os-kpi{min-width:0;text-align:left;border:1px solid var(--line);
+	background:#fff;padding:6px 9px}
+body.os #over .k-label{display:block;font-size:11px;color:#555;white-space:nowrap}
+body.os #over .k-num{display:block;font-size:23px;font-weight:700;line-height:1.2;
+	font-variant-numeric:tabular-nums;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.os #over .k-lvl{font-size:19px}
+body.os #over .k-mode{font-size:16px}
+body.os #over .k-unit{display:block;font-size:10.5px;color:#444;line-height:1.4}
+body.os #over .k-en{color:#666;font-style:italic;font-size:10px}
+body.os #over p{padding:6px 14px 2px;text-align:left;font-size:12px}
+body.os #over .obreak{padding:4px 14px 0}
+body.os #over .os-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+	gap:14px;align-items:start;text-align:left}
+body.os #over .os-detail,body.os #over .os-levels{min-width:0;max-height:38vh;overflow:auto}
+body.os #over .os-detail ul{margin:4px 0;padding-left:18px}
+body.os #over .os-detail li{margin:2px 0;line-height:1.5;font-size:11.5px}
+body.os #over .os-levels .os-tbl{margin:4px 0 0}
+body.os #over .os-lvlen{color:#666;font-size:.86em}
+body.os #over .ohint{display:none}
+body.os #over .obtns{margin-top:8px;padding:8px 14px 12px;gap:8px;flex-wrap:wrap}
+body.os #over #osOverPeek{margin:0}
+@media (max-width:820px){
+	body.os #over .oscore{grid-template-columns:repeat(2,minmax(0,1fr))}
+	body.os #over .os-kpi:last-child{grid-column:1/-1}
+	body.os #over .os-cols{grid-template-columns:1fr}
+	body.os #over .os-detail,body.os #over .os-levels{max-height:none}
+	body.os #over .k-num{font-size:19px}
+}
+body.os .os-chooser{display:flex;flex-direction:column;gap:5px}
+body.os .os-chooser p{margin:0 0 4px;font-size:11.5px}
+body.os .os-opt{text-align:left;font-family:inherit}
+/* 执行卡4：旧 os-log-* 配色整段移除（旧三套之一，含 #333 底白字终局行），
+ * 统一走主段 #log [data-kind] 单色板；类名仍同挂作兼容别名。 */
+/* 手机 ≤820px：顶栏收敛，版图仍由平台 pan_zoom 缩放 */
+@media (max-width:820px){
+	body.os #ostools button{font-size:10.5px;padding:2px 4px}
+	body.os #osinfo{font-size:10px;gap:2px 5px}
+	body.os .os-ver{display:none}
+	body.os .os-card{flex-direction:column}
+	body.os .os-cardimg,body.os .os-cardimg img{width:100%;flex:0 0 auto}
+	body.os #ostools{max-height:56px;overflow:auto}
+}
+
+/* ============================================================================
+ * 0.10.0 · 第四个剧本「我们必须禀报天皇」（body.wmte 前缀）
+ * 依 RTT-POG-UI 规范：不引入渐变/圆角/投影/主题色；按钮沿用平台原生；
+ * 只覆写配色与版图层，不碰平台 body grid（header / aside / main 三区）。
+ * 版图 1:1 缩放 SCALE = 5100/7500 = 0.68（#map 取印刷版尺寸 5100×3300）。
+ * ========================================================================== */
+html.wmtepre #map{background:var(--board-bg)}
+/* ⚠ 不覆写 #map 尺寸（平台 pan_zoom 初始化读固有 clientWidth/Height）；
+   但必须盖掉 #map 上的 SD 版图底图，否则本作版图上下留白处会露出「SOVIET DAWN」。
+   版图按 3300/7500 = 0.44 缩放、垂直居中（OFFSET_Y 由 wmte-play.js 计算）。 */
+body.wmte #map{background:var(--board-bg)}
+body.wmte #wmteboard{position:absolute;left:0;background-size:100% 100%;background-repeat:no-repeat}
+body.wmte #wmtecells,body.wmte #wmtepieces{position:absolute;inset:0;pointer-events:none}
+body.wmte #wmtemarkers{position:absolute;inset:0;pointer-events:none;z-index:5}
+/* 2026-11-16 · H36：WMTE 牌表总览改成「卡牌样式」网格（仿 HE 牌表：卡面缩略图 + 卡号角标 + 摘要）。 */
+body.wmte .wmte-deckgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(172px,1fr));
+	gap:8px;margin:6px 0}
+body.wmte .wmte-mini{background:var(--paper);border:1px solid var(--line);display:flex;
+	flex-direction:column;position:relative;font-size:11px;line-height:1.35;min-height:210px}
+body.wmte .wmte-mn{position:absolute;left:2px;top:2px;z-index:2;min-width:20px;height:18px;
+	background:var(--ink);color:#fff;font:700 10px/18px var(--font-widget);text-align:center;padding:0 3px}
+body.wmte .wmte-mpic{height:104px;overflow:hidden;background:#dcd6c8;border-bottom:1px solid var(--line)}
+body.wmte .wmte-mpic img{width:100%;height:100%;object-fit:cover;display:block}
+body.wmte .wmte-mt{font-family:var(--font-widget);font-weight:700;font-size:12px;padding:2px 4px;
+	border-bottom:1px solid var(--line);background:var(--pane);max-height:44px;overflow:hidden}
+body.wmte .wmte-mb{padding:3px 4px;flex:1 1 auto;overflow:hidden}
+body.wmte .wmte-mf{display:flex;justify-content:space-between;padding:2px 4px;
+	border-top:1px solid var(--line);font-size:10px;color:#555}
+/* 区域格：默认不画框（A2 规范：不给算子/格子自绘描边），只在 hover 时显示定位提示 */
+body.wmte .w-cell{position:absolute;width:110px;height:110px;border:1px dashed transparent;pointer-events:auto}
+body.wmte .w-chart{margin:4px 0;padding:3px 6px;background:#fff;border:1px solid var(--line);font-size:11px;line-height:1.45}
+body.wmte .w-chart b{display:block;margin-bottom:2px}
+body.wmte .w-chart span{display:inline-block;min-width:28px;font-weight:700;color:#7a5a00}
+body.wmte .w-chart em{display:block;color:#666;font-style:normal;margin-top:2px}
+body.wmte .w-cell:hover{border-color:#0006}
+body.wmte .w-piece{position:absolute;pointer-events:auto;cursor:pointer}
+body.wmte .w-piece img{display:block;width:100%;height:100%;object-fit:contain}
+body.wmte .w-piece:hover{outline:2px solid #2c5d8a;outline-offset:1px}
+body.wmte .w-piece .w-bv{position:absolute;right:-2px;top:-2px;min-width:30px;padding:0 3px;
+	background:#fff;border:1px solid #000;font-size:13px;font-weight:700;text-align:center;line-height:15px}
+body.wmte .w-piece .w-pos{position:absolute;left:0;bottom:-16px;padding:0 4px;background:#fff;
+	border:1px solid #000;font-size:12px;font-weight:700;line-height:14px}
+body.wmte .w-piece.fort{pointer-events:none}
+/* 标记 chip：直角 1px 黑边，白底黑字（不用贴图，避免「贴图值≠实际值」） */
+body.wmte .w-chip{position:absolute;transform:translate(-50%,-50%);min-width:34px;padding:0 5px;
+	background:#fff;border:1px solid #000;font-size:16px;font-weight:700;line-height:24px;text-align:center}
+body.wmte .w-chip.res.army{background:#e8e2d2}
+body.wmte .w-chip.res.prestige{background:#e3ecf1}
+body.wmte .w-chip.res.oil{background:#d9d2c0}
+body.wmte .w-chip.drm{background:#fff3c4;min-width:30px;font-size:14px;line-height:20px}
+body.wmte .w-chip.subs{background:#e6e6e6;font-size:14px;line-height:20px}
+body.wmte .w-chip.wd{background:#f0d9d9;font-size:13px;line-height:18px;min-width:26px}
+body.wmte .w-kami{position:absolute;transform:translate(-50%,-50%);width:96px;height:42px;
+	background:#fff;border:1px solid #000;font-size:14px;font-weight:700;line-height:40px;text-align:center}
+/* 顶栏工具条：图标按钮照平台 #toolbar button 原生值（透明底/无边框/hover #0004），不造立体灰框 */
+body.wmte #wmtetools{display:flex;align-items:center;gap:1px;flex-wrap:wrap;min-width:0}
+body.wmte #wmtetools button{background:transparent;border:0;padding:3px 6px;font-size:11.5px;
+	font-family:inherit;line-height:1.3;cursor:pointer;white-space:nowrap}
+body.wmte #wmtetools button:hover:not(:disabled){background:#0004}
+body.wmte #wmtetools button:disabled{color:#888;cursor:default}
+body.wmte #wbMore{display:none}
+body.wmte #wmteinfo{display:flex;align-items:center;gap:2px 8px;flex-wrap:wrap;min-width:0;
+	font-size:11px;line-height:1.5}
+body.wmte #wmteinfo .w-k{color:#555}
+body.wmte #wmteinfo b{font-weight:700;white-space:nowrap}
+body.wmte #nextphase{font-size:11.5px;padding:2px 8px}
+/* 侧栏（平台只放 roles / turn_info / log） */
+body.wmte .w-role{display:flex;flex-direction:column;padding:4px 8px;line-height:1.4}
+body.wmte .w-role span{color:#666;font-size:11px}
+body.wmte .w-ti{padding:4px 8px;font-size:11.5px;line-height:1.65}
+body.wmte .w-ti-h{font-weight:700;border-bottom:1px solid var(--line);margin-bottom:2px;padding-bottom:1px}
+body.wmte .w-ti-r{display:flex;justify-content:space-between;gap:6px}
+body.wmte .w-ti-r span{color:#555}
+body.wmte .w-ti-u{margin-top:3px;color:#7a5a00;font-size:11px;border-top:1px dotted #999;padding-top:2px}
+/* 卡面条：固定在 main 左下角，不进 #map（否则随 pan_zoom 缩放） */
+body.wmte #wmtecardbar{position:absolute;left:8px;bottom:8px;z-index:20;width:min(540px,calc(100% - 16px));
+	background:var(--paper);border:1px solid var(--line);font-size:11.5px;line-height:1.55}
+body.wmte #wmtecardbar .wcb-h{display:flex;align-items:center;gap:6px;background:var(--turn);
+	border-bottom:1px solid var(--line);padding:1px 4px}
+body.wmte #wmtecardbar .w-x{padding:0 5px;font-size:11px;line-height:16px}
+body.wmte #wmtecardbar .w-link{flex:1;text-align:left;background:transparent;border:0;
+	font:inherit;font-weight:700;cursor:pointer;padding:1px 2px}
+body.wmte #wmtecardbar .w-link:hover{text-decoration:underline}
+body.wmte #wmtecardbar .wcb-b{padding:3px 7px 5px}
+body.wmte #wmtecardbar .w-k{color:#555;margin-right:4px}
+body.wmte #wmtecardbar .w-dim{color:#555;font-size:10.5px;margin-top:2px}
+body.wmte #wmtecardbar.mini .wcb-b{display:none}
+/* 弹窗内容 */
+body.wmte .w-chooser{display:flex;flex-direction:column;gap:5px}
+body.wmte .w-chooser p{margin:0 0 4px;font-size:11.5px;padding:0}
+body.wmte .w-opt{text-align:left;font-family:inherit;font-size:12px;white-space:normal;line-height:1.45}
+body.wmte .w-card{display:flex;gap:12px;align-items:flex-start}
+body.wmte .w-cardimg{flex:0 0 250px}
+body.wmte .w-cardimg img{display:block;width:250px;border:1px solid var(--line)}
+body.wmte .w-cardtxt{flex:1;min-width:0;font-size:12px;line-height:1.6}
+body.wmte .w-cardtxt .w-k{color:#555;margin-right:4px}
+body.wmte .w-tbl{border-collapse:collapse;width:100%;margin:6px 0;font-size:11.5px}
+body.wmte .w-tbl th,body.wmte .w-tbl td{border:1px solid #999;padding:2px 5px;text-align:left;vertical-align:top}
+body.wmte .w-tbl th{background:var(--pane)}
+body.wmte .w-warn{color:#7a5a00}
+body.wmte .w-docs{padding:6px 8px;border:1px solid #999;background:#fffdf3;font-size:12px;line-height:1.7}
+body.wmte .w-docs a{color:#1b3a5c;text-decoration:none;border-bottom:1px solid #9ab}
+body.wmte .w-docs a:hover{background:#eef3f8}
+body.wmte .w-dim{color:#555;font-size:11px}
+/* 2026-11-16 · 卡面重组：分区卡牌版式（左侧竖排卡号+卡名，右侧 命令/资源/DRM/挺进 chip）。
+ * 直角 1px 边框、原生桌面风；所有 chip 文案来自既有字段，不臆造。 */
+body.wmte .wc-face{display:flex;gap:8px;align-items:stretch}
+body.wmte .wc-rail{flex:0 0 30px;background:var(--pane);border:1px solid var(--line);display:flex;
+	flex-direction:column;align-items:center;padding:3px 0}
+body.wmte .wc-no{font:700 15px/18px var(--font-widget);color:var(--ink)}
+body.wmte .wc-vert{font:500 12px/1.3 var(--font-widget);color:#333;writing-mode:vertical-rl;
+	letter-spacing:2px;margin-top:4px;max-height:170px;overflow:hidden}
+body.wmte .wc-body{flex:1;min-width:0}
+body.wmte .wc-head{display:flex;align-items:baseline;gap:6px;border-bottom:1px solid var(--line);
+	padding-bottom:2px;margin-bottom:3px}
+body.wmte .wc-epoch{color:#666;font-size:10px}
+body.wmte .wc-title{font-weight:700;font-size:12px;color:var(--ink)}
+body.wmte .wc-row{display:flex;flex-wrap:wrap;align-items:center;gap:3px;margin:2px 0;font-size:11px;line-height:1.5}
+body.wmte .wc-k{flex:0 0 auto;color:#555;min-width:30px}
+body.wmte .wc-chip{display:inline-block;padding:0 4px;background:#fff;border:1px solid var(--line);
+	font-size:11px;line-height:17px;white-space:nowrap}
+body.wmte .wc-chip.wc-plus{background:#eef4e8;color:#27500a}
+body.wmte .wc-chip.wc-minus{background:#f8eaea;color:#791f1f}
+body.wmte .wc-chip.wc-cmd{background:var(--turn);font-weight:700}
+body.wmte .wc-chip.wc-move{background:#e3ecf1}
+body.wmte .wc-none{color:#888;font-size:10.5px}
+body.wmte .wc-raw{color:#555;font-size:10.5px}
+body.wmte .wc-eff{padding-top:2px;border-top:1px dotted #999;color:#333}
+body.wmte .wc-eff1{font-size:10px;color:#555;white-space:nowrap;overflow:hidden;
+	text-overflow:ellipsis;margin-top:2px;border-top:1px dotted #999}
+body.wmte .wc-foot{color:#666;font-size:10.5px;border-top:1px dotted #999;padding-top:3px;margin-top:4px}
+body.wmte #wmtecardbar .wc-row{margin:1px 0}
+body.wmte .wmte-mb .wc-k{min-width:26px;font-size:10px}
+body.wmte .wmte-mb .wc-chip{font-size:10px;line-height:15px;padding:0 3px}
+/* 执行卡4：旧 w-log-* 配色整段移除（旧三套之一，含 #333 底白字终局行），
+ * 统一走主段 #log [data-kind] 单色板；类名仍同挂作兼容别名。 */
+/* 手机 ≤820px：只留主行动 + 「更多」，卡面条默认收起（不挡版图） */
+@media (max-width:820px){
+	body.wmte #wmtetools button{font-size:11px;padding:2px 5px}
+	body.wmte #wmtetools button[data-pri="0"]{display:none}
+	body.wmte #wbMore{display:inline-block}
+	body.wmte #wmteinfo{font-size:10px;gap:1px 6px}
+	body.wmte #wmtecardbar{width:calc(100% - 16px);font-size:11px}
+	body.wmte .w-card{flex-direction:column}
+	body.wmte .wc-face{flex-direction:column}
+	body.wmte .wc-rail{flex:0 0 auto;flex-direction:row;width:auto;gap:6px;padding:2px 6px}
+	body.wmte .wc-vert{writing-mode:horizontal-tb;letter-spacing:0;margin-top:0;max-height:none}
+	body.wmte .w-cardimg,body.wmte .w-cardimg img{width:100%;flex:0 0 auto}
+}
+
+/* ===== 0.11.0 · OS 顶栏四槽 + 抽牌弹窗 + 算子一览 ===== */
+body.os #infobar{padding:0 8px}
+body.os #osacts{display:flex;align-items:center;gap:4px;flex-wrap:wrap;min-width:0}
+body.os #osacts .os-act{font-size:12px;padding:3px 10px;line-height:18px}
+body.os #osacts .os-noact{font-size:11.5px;color:#666;padding:0 2px}
+body.os #topbar .os-tool{white-space:nowrap}
+#osevent .osev{max-width:800px;max-height:88vh;overflow:auto}
+#osevent .osevfoot{text-align:right;padding:2px 12px 10px}
+#osevent .osev-en{margin:4px 0 6px;font-size:11.5px;color:#444}
+#osevent .osev-en summary{cursor:pointer;color:#1d4e89}
+#osevent .osev-en div{margin-top:3px;padding:4px 6px;background:#f6f6f6;border:1px solid #ccc;line-height:1.5}
+#osevent .osev-ai{font-size:10px;color:#8a5a00;border:1px solid #c9a227;background:#fff8dd;padding:0 3px;white-space:nowrap}
+#osevent .evrecent{display:flex;align-items:center;flex-wrap:wrap;gap:6px;padding:0 12px 6px}
+#osevent .evrecent .evh{flex:1 0 100%;font-weight:700;font-size:11.5px;
+	margin:6px 0 0;padding-bottom:2px;border-bottom:1px solid #999}
+#osevent .evmini{width:52px;height:76px;object-fit:cover;border:1px solid #888;cursor:pointer}
+#osevent .evmini.on{outline:2px solid #c07a00;outline-offset:1px}
+body.os .cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:8px}
+body.os .cf{display:flex;flex-direction:column;align-items:center;gap:2px;border:1px solid #ccc;
+	background:#fafafa;padding:5px;font-size:10.5px;line-height:1.25;text-align:center}
+body.os .cf img{width:64px;height:64px;object-fit:contain;border:1px solid #999;background:#fff}
+body.os .cf .cst{font-size:9.5px;color:#555}
+body.os .cf.on{background:#eef7ee;border-color:#3c7a3c}
+body.os .cf.idle{background:#f7f3e8}
+
+/* 0.11.0 手机：四槽重排（工具钮与阶段名同排，KPI 单独一行横滑） */
+@media (max-width:820px){
+	body.os header{grid-template-columns:auto minmax(0,1fr) auto;grid-template-rows:30px auto auto}
+	body.os #toolbar{grid-column:1;grid-row:1}
+	body.os #prompt{grid-column:2;grid-row:1;max-width:none;font-size:14px}
+	body.os #topbar{grid-column:3;grid-row:1}
+	body.os #infobar{grid-column:1/4;grid-row:2;border-left:0;padding:0 4px;gap:4px}
+	body.os #infobar .kpi{height:24px;padding:0 5px}
+	body.os #infobar .kpi b{font-size:13px}
+	body.os #stagebar{grid-column:1;grid-row:3}
+	body.os #actionbar{grid-column:2/4;grid-row:3;gap:4px}
+	body.os #topbar button{font-size:10.5px;padding:0 5px;height:24px;line-height:22px}
+	body.os #topbar{gap:2px}
+	body.os #osacts .os-act{font-size:11px;padding:2px 7px}
+}
+@media (max-width:520px){
+	body.os #prompt{font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+	body.os #topbar button{font-size:10px;padding:0 3px}
+	body.os .os-cardimg,body.os .os-cardimg img{width:100%;max-width:210px}
+	#osevent .osev{max-height:92vh}
+}
+
+/* ============================================================================
+ * 0.12.0 · 第五个剧本「哈布斯堡的月蚀」（body.he 前缀）
+ * 依 RTT-POG-UI 规范：直角 / 1px 黑边 / 无渐变圆角投影；只覆写配色与版图层，
+ * 不碰平台 body grid，也不改 #map 固有尺寸（3300×2551）。
+ * 版图 art/he/board.png 为 900×581 实物扫描，等比放大 SCALE=3300/900=3.667 并垂直居中。
+ * ========================================================================== */
+html.hepre #map,html.hepre body.sd #map,html.hepre body.fj #map{background:var(--board-bg)!important}
+/* 0.12.78 合战首帧：同样只压背景，不建 DOM */
+html.heospre #map,html.heospre body.sd #map,html.heospre body.fj #map{background:var(--board-bg)!important}
+body.he #map{background:var(--board-bg)}
+body.he #heboard{position:absolute;left:0;background-size:100% 100%;background-repeat:no-repeat}
+body.he #hecells,body.he #hepieces{position:absolute;inset:0;pointer-events:none}
+body.he #hezones{position:absolute;inset:0;pointer-events:none}
+body.he .he-zone{position:absolute;pointer-events:auto;border:1px dashed transparent}
+body.he .he-zone:hover{border-color:#0005;background:#fff1}
+body.he .he-cell{position:absolute;width:150px;height:150px;border:1px dashed transparent;pointer-events:auto}
+body.he .he-cell:hover{border-color:#0006}
+body.he .he-piece{position:absolute;pointer-events:auto;cursor:pointer;width:132px;height:132px;
+	border:2px solid #000;color:#fff;font-weight:700;text-align:center;line-height:1.2;
+	border-radius:0;box-shadow:none}
+body.he .he-piece:hover{outline:2px solid #2c5d8a;outline-offset:1px}
+body.he .he-piece.off{border-style:dashed;border-color:#666;color:#fff;opacity:.45;
+	transform:scale(.62) translateY(12px);transform-origin:center}
+body.he .he-piece.weak{border-color:var(--line);box-shadow:0 0 0 2px var(--warn)}
+/* 0.12.8：实物军队算子贴图（art/he/counters/ 14 枚）。贴图自带 BV 数字与将领名，
+   故不叠 .he-nm/.he-bv，只保留算子下方的格号徽章；未上场仍走 .off 的缩放+半透明。 */
+body.he .he-piece.art{border:0;background-size:100% 100%;background-position:center;background-repeat:no-repeat;
+	border-radius:0;box-shadow:none}
+body.he .he-piece.art .he-nm,body.he .he-piece.art .he-bv{display:none}
+body.he .he-piece.art.off{border:0;filter:grayscale(.55);opacity:.72;
+	box-shadow:0 0 0 2px var(--line)}
+body.he .he-piece.art .he-pos{bottom:-26px}
+/* 0.12.8：状态标记贴图（资源 / 战斗结果 / 皇帝会战 / 民族 / War Status / German Aid），
+   位置取版图印刷框的目测中心，属显示层估算，不参与规则。 */
+body.he .he-mark{position:absolute;pointer-events:auto;background-size:100% 100%;background-repeat:no-repeat;
+	border-radius:0;box-shadow:none}
+body.he .he-mark.dim{opacity:.32;filter:grayscale(1)}
+body.he .he-mark.on{box-shadow:0 0 0 3px var(--turn)}
+body.he .he-mark.mk-revolt{box-shadow:0 0 0 2px var(--turn)}
+/* 叠放角标 ×N（盒里超过 3 枚时） */
+body.he .he-count{position:absolute;padding:0 5px;background:#111;color:#fff;font-size:24px;
+	font-weight:700;line-height:28px;border-radius:0;z-index:3;white-space:nowrap}
+/* 会话 4 · 算子板条：底图下方空白带，一格一枚实物算子（含纯文字算子） */
+body.he #hetray{position:absolute;left:0;width:100%;display:flex;flex-wrap:wrap;align-items:center;
+	gap:6px;padding:4px 8px;box-sizing:border-box;background:var(--pane);border-top:1px solid var(--line);
+	font-family:var(--font-widget);color:var(--ink);z-index:4}
+body.he .he-tray-label{font-size:22px;font-weight:700;padding:0 10px;white-space:nowrap}
+body.he .he-tray-piece{width:76px;height:76px;flex:0 0 76px;background-size:100% 100%;
+	background-repeat:no-repeat;background-color:var(--paper);border:1px solid var(--line);border-radius:0}
+/* 会话 4 · 不占用实物贴图的独立文字标记（emergencyaid） */
+body.he .he-mark.mk-text{display:flex;align-items:center;justify-content:center;
+	background:var(--pane);border:1px solid var(--line);color:var(--ink);
+	font-size:28px;font-weight:700;line-height:1}
+/* 要塞改用实物贴图（3/3 → 2/3 → 1/3 → Destroyed），保留原 76px 圆片的定位逻辑 */
+body.he .he-fort.art{background-size:100% 100%;background-repeat:no-repeat;background-color:transparent;
+	border:0;border-radius:0;box-shadow:none}
+body.he .he-fort.art.dead{opacity:.62;filter:grayscale(.5);border:0}
+body.he .he-piece .he-nm{display:block;font-size:29px;line-height:1.05;margin-top:26px;padding:0 3px;white-space:normal;overflow-wrap:anywhere}
+body.he .he-piece .he-off{position:absolute;left:50%;bottom:6px;transform:translateX(-50%);
+	font-size:17px;font-weight:700;background:#fff;color:#333;border:1px solid #333;padding:0 4px;white-space:nowrap}
+body.he .he-piece .he-bv{position:absolute;right:-3px;top:-3px;min-width:44px;padding:0 4px;background:#fff;border:2px solid #000;color:#000;font-size:27px;font-weight:700;line-height:30px}
+body.he .he-piece .he-pos{position:absolute;left:0;bottom:-25px;padding:0 4px;background:#fff;border:2px solid #000;color:#000;font-size:23px;font-weight:700;line-height:25px}
+body.he .he-fort{position:absolute;pointer-events:auto;display:flex;align-items:center;justify-content:center;
+	gap:2px;width:76px;height:76px;border-radius:0;background:var(--paper);border:3px solid #000;
+	color:var(--ink);font-size:26px;font-weight:700;box-shadow:none}
+body.he .he-fort b{font-size:20px;font-weight:700;color:var(--ink)}
+body.he .he-fort.dead{background:#cfc7b6;color:#666;border-style:dashed}
+/* 悬浮文字提示：放 body 上（position:fixed），不随 #map 的 pan/zoom 缩放 */
+#hetip{position:fixed;z-index:9999;max-width:280px;padding:3px 7px;background:var(--paper);
+	border:1px solid var(--line);color:var(--ink);font-size:12.5px;line-height:1.45;
+	box-shadow:none;pointer-events:none}
+#hetip .he-tip-dim{color:#666;font-size:11px}
+body.he #hetools{display:flex;align-items:center;gap:1px;flex-wrap:wrap;min-width:0}
+body.he #hetools button{background:transparent;border:0;padding:3px 6px;font-size:11.5px;
+	font-family:inherit;line-height:1.3;cursor:pointer;white-space:nowrap}
+body.he #hetools button:hover:not(:disabled){background:#0004}
+body.he #hetools button:disabled{color:#888;cursor:default}
+body.he #hetools.more button[data-pri="0"]{display:inline-block}
+body.he #heinfo{display:flex;align-items:center;gap:2px 6px;flex-wrap:wrap;min-width:0;
+	font-size:11px;line-height:1.5}
+/* 2026-11-18 反馈「像 SD 一样分别加个框」：直接复用 #infobar .kpi（play.css:80-91），
+   只把战况这类长文本收一档字号，其余保持 SD 的 15px 粗数值。 */
+body.he #heinfo .kpi{height:24px}
+body.he #heinfo .kpi.war b{font-size:12px;font-weight:400}
+body.he #heinfo .he-k{color:#555}
+body.he #heinfo b{font-weight:700;white-space:nowrap}
+body.he #nextphase{font-size:11.5px;padding:2px 8px}
+/* 事件卡「卡牌样式」（0.12.12 起只在弹窗里用）：左侧竖排卡名 + 卡号，
+   右侧 Effect / Advance / Trigger / Actions，仿实物卡（卡牌/pic1936563.webp）。
+   侧栏不再放卡面条——它会挤占 #log 高度；入口 = 顶栏「事件卡」按钮 / 菜单同名项。 */
+body.he .he-cardwrap{background:var(--paper);border:1px solid var(--line);
+	font-size:11.5px;line-height:1.5;max-width:520px}
+body.he .he-cardwrap .he-card{display:flex;align-items:stretch;min-height:76px}
+body.he .he-cardwrap .he-cd-rail{flex:0 0 30px;background:var(--pane);border-right:1px solid var(--line);
+	display:flex;flex-direction:column;align-items:center;padding:2px 0}
+body.he .he-cardwrap .he-cd-no{width:20px;height:20px;border-radius:0;background:var(--ink);color:#fff;
+	font-size:11px;font-weight:700;text-align:center;line-height:20px;flex:0 0 auto}
+body.he .he-cardwrap .he-cd-vert{writing-mode:vertical-rl;transform:rotate(180deg);flex:1 1 auto;
+	font-family:var(--font-widget);font-weight:700;font-size:12.5px;letter-spacing:.2px;
+	color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-height:150px;margin:2px 0}
+body.he .he-cardwrap .he-cd-main{flex:1 1 auto;min-width:0;padding:3px 7px 4px;background:var(--paper)}
+body.he .he-cardwrap .he-cd-row{margin:1px 0}
+body.he .he-cardwrap .he-cd-eff{max-height:56px;overflow:hidden}
+body.he .he-cardwrap .he-cd-row>b{font-family:var(--font-widget);font-size:12.5px;margin-right:4px}
+body.he .he-cardwrap .he-cd-fold{float:right;font-size:10px;line-height:14px;padding:0 5px;margin-left:4px;
+	background:var(--pane);border:1px solid var(--line);font-family:inherit;cursor:pointer}
+body.he .he-cardwrap .he-cd-row.he-cd-num>b{color:var(--ink)}
+body.he .he-cardwrap .he-cd-chips{display:inline-flex;gap:4px;flex-wrap:wrap;vertical-align:middle}
+body.he .he-cardwrap .he-cd-chip{display:inline-flex;align-items:center;gap:3px;font-size:10.5px;
+	color:#fff;padding:0 5px;border-radius:0;line-height:16px}
+body.he .he-cardwrap .he-cd-en{font-size:9.5px;color:#555;font-style:italic;line-height:1.3;
+	margin-top:1px;max-height:26px;overflow:hidden}
+/* 2026-11-18 反馈：卡面 note 原来整段 10px 斜体灰字，连译名一起压在末尾。
+   改为：说明用正常字号（跟随卡面正文 11.5px）、不斜体；译名单独一行放最下面小字。 */
+body.he .he-cardwrap .he-cd-note{margin-top:3px;font-size:11.5px;color:var(--ink);font-style:normal;
+	border-top:1px dotted var(--line);padding-top:3px;line-height:1.45}
+body.he .he-cardwrap .he-cd-zh{margin-top:2px;font-size:10px;color:#6b6b6b;line-height:1.3}
+/* 行动汇总弹窗里每条攻势后面跟的战力（BV） */
+body.he .he-bv{font-size:10.5px;color:#1f4e79;background:#eef4fb;border:1px solid #c9d8ea;
+	padding:0 4px;margin-left:3px}
+body.he .he-cardwrap .he-cd-tools{display:flex;gap:4px;margin-left:auto}
+body.he .he-cardwrap .he-cd-tools button{font-size:10.5px;padding:0 6px;	background:var(--pane);
+	border:1px solid var(--line);font-family:inherit}
+body.he .he-cardwrap.min .he-cd-main,body.he .he-cardwrap.min .he-cd-vert{display:none}
+body.he .he-cardwrap.min .he-card{min-height:0;height:22px}
+body.he .he-cardwrap.min .he-cd-rail{flex-direction:row;gap:4px;padding:0 4px}
+body.he .he-cardwrap.min .he-cd-no{width:16px;height:16px;line-height:16px;font-size:10px;margin-top:3px}
+body.he .he-cardwrap.min::after{content:attr(data-brief);position:absolute;left:38px;top:4px;
+	font-size:11px;color:var(--ink);max-width:calc(100% - 90px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+body.he .he-k{color:#555;margin-right:4px}
+body.he .he-dim{color:#555;font-size:10.5px;margin-top:2px}
+/* 状态面板：0.12.2 起放进右侧 aside（与 POG 同宽），不再浮在地图上遮挡版图；
+   aside 内没有空间时（窄屏）隐藏，改由顶栏「局面」按钮弹出。
+   0.12.12：面板默认折叠成一行标题、展开时限高 44vh 内部滚动 —— 此前 max-height:none，
+   桌面端（aside 212px）把 #log 挤得只剩一行，用户反馈「HE 看不到日志」。 */
+body.he #hepanel{position:static;width:auto;max-height:44vh;overflow:auto;
+	background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+	font-size:10.5px;line-height:1.45;flex:0 0 auto}
+body.he #hepanel .he-p-h{display:flex;align-items:center;justify-content:space-between;
+	background:var(--turn);border-bottom:1px solid var(--line);padding:1px 5px;font-size:11px;cursor:pointer}
+body.he #hepanel .he-p-fold{margin-left:auto;font-size:10px;line-height:14px;padding:0 5px;
+	background:var(--pane);border:1px solid var(--line);color:var(--ink);cursor:pointer}
+body.he #hepanel.min .he-p-b{display:none}
+body.he #hepanel.min .he-p-h{border-bottom:0}
+/* 日志保底高度：折叠后仍保证侧栏留出可读区域 */
+body.he #log{min-height:140px}
+body.he #hepanel .he-p-b{padding:1px 0 2px}
+body.he #hepanel .he-p-r{display:flex;gap:4px;border-bottom:1px dotted #aaa;padding:1px 5px}
+body.he #hepanel .he-p-r:last-child{border-bottom:0}
+body.he #hepanel .he-p-r>span:first-child{flex:0 0 56px;color:#555}
+body.he #hepanel .he-p-r>span:last-child{min-width:0;flex:1}
+body.he #hepanel .he-mark{display:inline-flex;align-items:center;justify-content:center;
+	min-width:17px;height:17px;padding:0 3px;margin:0 2px 0 0;border-radius:0;
+	background:var(--pane);border:1px solid var(--line);font-size:9.5px;line-height:1;color:var(--ink)}
+body.he #hepanel .he-mark.on{background:var(--turn);border-color:var(--line);color:#000}
+body.he #hepanel .he-mark.o{background:#2f5d3a;border-color:#16301d;color:#fff}
+body.he .he-fr{border-left-width:6px;padding-left:4px;margin:1px 0}
+/* 弹窗内容 */
+body.he .he-chooser{display:flex;flex-direction:column;gap:5px}
+body.he .he-opt{text-align:left;font-family:inherit;font-size:12px;white-space:normal;line-height:1.45}
+body.he .he-tbl{border-collapse:collapse;width:100%;margin:6px 0;font-size:11.5px}
+body.he .he-tbl th,body.he .he-tbl td{border:1px solid #999;padding:2px 5px;text-align:left;vertical-align:top}
+body.he .he-tbl th{background:var(--pane)}
+body.he .he-warn{color:#555}
+body.he .he-docs{padding:6px 8px;border:1px solid #999;background:var(--paper);font-size:12px;line-height:1.7}
+body.he .he-docs a{color:#1b3a5c;text-decoration:none;border-bottom:1px solid #9ab}
+body.he .he-notes{padding-left:18px;font-size:11.5px;line-height:1.6}
+body.he .he-notes li{margin:3px 0}
+body.he .he-pendcard{border:1px solid var(--line);background:var(--paper);padding:4px 6px;font-size:11.5px;line-height:1.5}
+/* 卡牌网格（「牌表」弹窗）：仿实物卡面，3 列自适应 */
+body.he #infoview .mbox{max-width:min(1120px,94vw);width:min(1120px,94vw)}
+/* 单卡弹窗（当前事件卡）不需要牌表网格那么宽，收窄到卡面宽度 */
+body.he #infoview.he-cardonly .mbox{max-width:min(600px,94vw);width:min(600px,94vw)}
+body.he .he-deckgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:7px;margin:6px 0}
+body.he .he-mini{background:var(--paper);border:1px solid var(--line);font-size:10px;line-height:1.35;
+	display:flex;flex-direction:column;min-height:132px;height:100%;position:relative}
+body.he .he-mini .he-mn{position:absolute;left:2px;top:2px;width:16px;height:16px;border-radius:0;
+	background:var(--ink);color:#fff;font-size:9px;text-align:center;line-height:16px}
+body.he .he-mini .he-mt{font-family:var(--font-widget);font-weight:700;font-size:11px;
+	padding:2px 4px 1px 20px;border-bottom:1px solid var(--line);background:var(--pane);
+	max-height:42px;overflow:hidden}
+body.he .he-mini .he-mb{padding:2px 4px;flex:1 1 auto;overflow:hidden}
+body.he .he-mini .he-mf{border-top:1px dotted var(--line);padding:1px 4px;font-size:9px;color:#555;
+	display:flex;justify-content:space-between;gap:4px}
+body.he .he-mini .he-cd-chip{font-size:9px;line-height:13px;padding:0 3px}
+@media (max-width:820px){
+	body.he #hetools button{font-size:11px;padding:2px 5px}
+	body.he #hetools button[data-pri="0"]{display:none}
+	body.he #heinfo{font-size:10px;gap:1px 6px}
+	body.he .he-cardwrap{font-size:11px}
+	body.he #hepanel{display:none}
+	/* 窄屏侧栏是 34vh 底部抽屉，#log 的桌面保底高度（140px）会顶出抽屉，这里撤销 */
+	body.he #log{min-height:0}
+	body.fj #log{min-height:0}
+	body.he .he-piece{width:104px;height:104px}
+	body.he .he-piece .he-nm{font-size:22px;margin-top:20px}
+	body.he .he-piece .he-bv{min-width:34px;font-size:21px;line-height:23px}
+	body.he .he-piece .he-pos{font-size:18px;line-height:20px;bottom:-20px}
+}
+
+/* 2026-11-13（F23 / 用户「做完」）：独立算子图例面板，窄屏也可读 */
+body.fj .fj-legend{width:100%;border-collapse:collapse;font:12px/1.5 system-ui,sans-serif}
+body.fj .fj-legend th,body.fj .fj-legend td{border:1px solid var(--line);padding:4px 6px;text-align:left;vertical-align:top}
+body.fj .fj-legend th{width:96px;white-space:nowrap;background:#f0f0f0}
+@media (max-width:820px){body.fj .fj-legend{font-size:11px}body.fj .fj-legend th{width:76px}}
+
+/* ============================================================================
+ * 0.12.14 · S5 共用层集中落地（S3 / S4 会话只登记需求、本会话一次改完）
+ * 五段：①HE 动作条分组 ②HE 阶段说明条 ③OS 清框 ④OS 窄屏角标 ⑤SD 战线动作弹窗
+ * 一律沿用平台变量，直角 / 1px 黑边 / 无渐变圆角投影（RTT-POG-UI 规范）。
+ * ========================================================================== */
+
+/* ① G11a：HE 动作条按动作类型分组（攻势 / 德援 / 其他）。
+ *    无本规则时降级为同行内文本，不破版；按钮总数与动作语义均不变。 */
+body.he #hetools .he-grp{display:inline-flex;align-items:center;gap:2px;white-space:nowrap}
+body.he #hetools .he-grp + .he-grp{border-left:1px solid #0002;margin-left:3px;padding-left:4px}
+body.he #hetools .he-grp-h{font-size:10.5px;color:#555;padding:0 1px}
+
+/* ② G10：阶段说明条（note.conduct_ks 上版图后）与皇帝会战 6 枚区分，虚线仅作提示 */
+body.he .he-mark.mk-ksnote{outline:1px dashed #0003;outline-offset:1px}
+
+/* ③ G04：清框 —— 视觉清零但**保留点击热区与悬浮说明**，绝不能 display:none。
+ *    .os-cell 的 pointer-events:auto 在基础规则里，这里不清；
+ *    印刷红小旗属版图本身，不在可清范围。 */
+body.os.os-noframe .os-cell,
+body.os.os-noframe .os-cell.low{border:0;background:transparent}
+body.os.os-noframe .os-site{border:0;background:transparent}
+/* 单位 BV 只在悬浮说明里给（P-G01 执行注记） */
+body.os.os-noframe .os-piece .os-bv{display:none}
+
+/* ④ G01：窄屏堆叠角标降一档字号，避免缩小视图里压住算子图；
+ *    同时让 ① 的组标签让位（次要按钮 data-pri=0 已由上面的 HE 媒体查询隐藏）。 */
+@media (max-width:820px){
+	body.os .os-mk.stack .cnt{font-size:12px}
+	body.he #hetools .he-grp-h{display:none}
+}
+
+/* ⑤ G11b：SD 点战线 → 战线动作弹窗（复用 #infoview 节点，不新增弹窗 DOM） */
+#infoview .sdf-head{font-size:12px;line-height:1.55;color:var(--ink);margin:0 0 6px}
+#infoview .sdf-acts{display:flex;flex-direction:column;align-items:flex-start;gap:4px;margin:0 0 2px}
+#infoview .sdf-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+#infoview .sdf-acts button{min-width:96px}
+#infoview .sdf-why{font-size:10.5px;color:#a32d2d;margin-right:8px}
+#infoview .sdf-none{padding:0;margin:0 0 2px;font-size:11.5px;color:#555}
+#infoview .sdf-note{padding:4px 0 0;margin:6px 0 0;font-size:10.5px;color:#555;
+	border-top:1px dotted var(--line)}
+
+/* 0.12.35: SD 战线动作改为算子旁小弹窗 #sdpopup（不遮屏、不居中）。
+ * .sdf-* 观感同时挂到 #sdpopup，与 #infoview 共用；box-sizing 防 padding 撑宽。 */
+#sdpopup{position:fixed;z-index:960;background:#fff;color:#111;border:1px solid #000;
+	box-shadow:0 2px 6px rgba(0,0,0,.35);font-size:12px;min-width:170px;max-width:min(300px,92vw);
+	padding:0;display:flex;flex-direction:column;gap:2px}
+#sdpopup[hidden]{display:none}
+#sdpopup .sd-popup-h{background-color:gainsboro;padding:4px 8px;font-weight:700;border-bottom:1px solid #000}
+#sdpopup .sdf-head{font-size:12px;line-height:1.55;color:var(--ink);margin:0;padding:6px 8px 0}
+#sdpopup .sdf-acts{display:flex;flex-direction:column;align-items:flex-start;gap:4px;margin:0;padding:0 8px}
+#sdpopup .sdf-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+#sdpopup .sdf-acts button{min-width:88px}
+#sdpopup .sdf-why{font-size:10.5px;color:#a32d2d;margin-right:8px}
+#sdpopup .sdf-none{padding:0 8px;margin:0;font-size:11.5px;color:#555}
+#sdpopup .sdf-note{padding:4px 8px;margin:4px 0 0;font-size:10.5px;color:#555;border-top:1px dotted var(--line)}
+
+/* 0.12.36：行动/战线弹窗改「就地小窗」——复用 #infoview 容器（各剧本点击委托都绑在它的
+ * .ibody 上），只切 .compact 形态：去全屏遮罩、锚点定位、紧凑宽、限高滚动。
+ * 牌表 / 规则 / 摘要等长内容仍用默认 .modal 大窗，openInfo 出口会清掉 .compact。 */
+#infoview.compact{position:fixed;inset:auto;background:transparent;padding:0;display:block;
+	z-index:960;pointer-events:none}
+#infoview.compact[hidden]{display:none}
+#infoview.compact .mbox{pointer-events:auto;position:absolute;left:0;top:0;
+	width:max-content;min-width:180px;
+	max-width:min(300px,92vw);box-shadow:0 2px 8px rgba(0,0,0,.35);max-height:70vh;overflow:auto}
+#infoview.compact.wide .mbox{max-width:min(520px,92vw)}
+#infoview.compact h3{font-size:12px;padding:4px 8px}
+#infoview.compact .ibody{max-height:calc(70vh - 34px);overflow:auto}
+
+/* ---- 0.12.15 · 地图内控制坞（G12/G13） ----
+ * 只放最高频的「下一阶段」与「本阶段动作」，把顶栏↔版图来回移动降到最少。
+ * 直角 / 1px 黑边 / 无渐变圆角投影，沿用 POG 原生软件风；
+ * 定位用视口百分比，不绑任何剧本的印刷格坐标（贴城市格会压住常驻战线算子）。 */
+#mapdock{position:fixed;left:50%;bottom:8px;transform:translateX(-50%);z-index:60;
+	display:flex;align-items:center;gap:6px;padding:5px 6px;box-sizing:border-box;
+	background:rgba(245,245,245,.94);border:1px solid #222;opacity:.95;
+	box-shadow:0 1px 3px rgba(0,0,0,.35);pointer-events:auto;
+	/* 0.12.16：整条坞可拖动（玩家自选位置），触摸时不滚版图 */
+	cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+#mapdock:hover,#mapdock:focus-within{opacity:1}
+#mapdock.dragging{cursor:grabbing;opacity:1}
+#mapdock[hidden]{display:none}
+#mapdock button{font-family:inherit;font-size:12px;line-height:1.2;height:28px;
+	padding:0 12px;background:#fff;color:#111;border:1px solid #333;border-radius:0;
+	outline:0;cursor:pointer;white-space:nowrap}
+#mapdock button.primary{background:tan;font-weight:700}
+#mapdock button:disabled{opacity:.5;cursor:default}
+#mapdock button:hover:not(:disabled){background:var(--warn);color:#111}
+/* 桌面：扣掉右侧栏 212px，坞落在地图可视区正中偏下 */
+@media (min-width:821px){#mapdock{left:calc((100% - 212px) / 2)}}
+/* 窄屏：地图整幅缩放，坞收窄并抬到日志浮层之上；日志浮层（34vh）打开时会盖住，属预期 */
+@media (max-width:820px){
+	#mapdock{bottom:10px;gap:4px;padding:4px}
+	#mapdock button{height:26px;font-size:11.5px;padding:0 9px}
+}
+/* 回放模式隐藏（与 #stagebar 同口径） */
+body.replay-mode #mapdock{display:none!important}
+
+/* 「动作」弹层内容（复用 #infoview，与 .sdf-* 同一套观感） */
+#infoview .dock-acts{display:flex;flex-direction:column;align-items:flex-start;gap:4px;margin:0 0 2px}
+#infoview .dock-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+#infoview .dock-acts button{min-width:96px}
+#infoview .dock-why{font-size:10.5px;color:#a32d2d;margin-right:8px}
+#infoview .dock-none{padding:0;margin:0 0 2px;font-size:11.5px;color:#555}
+#infoview .dock-note{padding:4px 0 0;margin:6px 0 0;font-size:10.5px;color:#555;
+	border-top:1px dotted var(--line)}
+
+/* ================= 0.12.17 S4 · 样式集中落地区（一次落地后冻结） =================
+ * 依据：反馈整理-20261115.md §5.6 CSS 需求表 + §3 S4「play.css 集中制」。
+ * 本区只做两件事：①补 G01/G52 等实际覆盖；②预置 S5/S6 要挂接的类名。
+ * 冻结类名清单（S5/S6 只挂接，不得再改 play.css；确需新增并入 S7）：
+ *   .sos-decor / .sos-chip / .sos-tray / .sos-tray-label / .sos-tray-piece /
+ *   .sos-tray-pending / .sos-obj-menu / .sos-obj-head / .sos-obj-acts /
+ *   .sos-sum / .sos-cost / .sos-fold / .sos-k-* / .front-cower
+ * 未确认项（禁臆造）：G27 要塞尺寸 S2 只给渲染锚点、未给实测尺寸，
+ * 故仅预置 --he-fort-size 变量并沿用现有 76px，等 S6 按实测挂接。 */
+
+/* G01：坞高于 .modal(940)、低于 #zoom(950)。SD 自动弹卡时坞仍可达；
+ * 待决时按钮仍由 np.disabled 置灰，终局由 dockSync() 隐藏，双重限制不变。 */
+#mapdock{z-index:945}
+
+/* G52：HE 的下一阶段浮窗按钮放大（共用层原为 12px / 28px） */
+body.he #mapdock button{font-size:14px;height:36px;padding:0 16px}
+@media (max-width:820px){body.he #mapdock button{font-size:12.5px;height:30px;padding:0 10px}}
+/* G52-CN：v0.12.45 CN 下一阶段浮窗同口径放大（CN 主坞样式在 cn-play.js 内） */
+body.cn #mapdock button{font-size:14px;height:36px;padding:0 16px}
+@media (max-width:820px){body.cn #mapdock button{font-size:12.5px;height:30px;padding:0 10px}}
+
+/* G14：OS (unbuilt) 装饰性白条收敛；.on 的功能高亮不动，S5 挂 .sos-decor */
+body.os .os-mk.chip.sos-decor{background:transparent;border:0;color:var(--ink);
+	font-weight:400;font-size:12px;padding:0 2px}
+body.os .os-mk.chip.sos-decor.on{background:#fff3c4}
+
+/* G17：装饰性角标收敛；×N / BV 等功能性角标不加 .sos-decor，保持可见 */
+body.fj .fj-coord-badge.sos-decor,body.fj .fj-badge.sos-decor{display:none}
+
+/* G27：要塞尺寸交给变量，默认沿用现有 76px（S2 未给新实测值 → 待核，不回填） */
+body.he{--he-fort-size:96px}   /* 2026-11-16 · H19：要塞算子放大 76→96（用户「太小看不清」） */
+body.he .he-fort{width:var(--he-fort-size);height:var(--he-fort-size)}
+body.he .he-tray-piece{width:var(--he-fort-size);height:var(--he-fort-size);flex:0 0 var(--he-fort-size)}
+
+/* G26：顶栏 #heinfo 五项分色 / 分组（S6 按项挂接，不新造译名） */
+body.he #heinfo .he-k.sos-k-main{color:#1f4e79;font-weight:700}
+body.he #heinfo .he-k.sos-k-warn{color:#7a3b12}
+body.he #heinfo .he-k.sos-k-quiet{color:#6b6b6b}
+body.he #heinfo .sos-sum{border-left:1px solid var(--line);padding-left:8px;font-weight:700}
+
+/* G25/G40/G45：攻势条分组折叠 / 汇总 / 花费文案（文案与挂接在 S6） */
+body.he #hetools .he-grp.sos-fold{display:none}
+body.he #hetools .sos-sum{font-weight:700;color:var(--ink);padding:0 6px;border-left:1px solid var(--line)}
+body.he #hetools .sos-cost{font-size:10px;color:#555;white-space:nowrap}
+/* 0.12.38 S7：跨剧本通用消耗徽标（HE 专属规则保留在上，特异性更高） */
+.sos-cost{font-size:10px;color:#555;white-space:nowrap}
+
+/* G36：+1 DRM 等 chips 迁到行动点区后的通用小 chip（HE 侧无对应类，S6 挂接） */
+body.he .sos-chip{display:inline-block;padding:0 4px;border:1px solid var(--line);
+	background:var(--pane);color:var(--ink);font-size:11px;line-height:16px;white-space:nowrap}
+
+/* G02/G23：对象级动作弹窗（SD 已挂 .sdf-*，HE 在 S6 挂 .sos-obj-*） */
+#infoview .sos-obj-menu .sos-obj-head{font-size:12px;line-height:1.55;color:var(--ink);margin:0 0 6px}
+#infoview .sos-obj-menu .sos-obj-acts{display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+#infoview .sos-obj-acts button,#infoview button[data-sdobj]{min-width:96px}
+
+/* G31：通用「未上场算子」托盘（FJ / WMTE 已挂空托盘标待核；OS 留 S5、HE 已有） */
+.sos-tray{position:absolute;left:0;bottom:0;width:100%;display:flex;flex-wrap:wrap;align-items:center;
+	gap:6px;padding:3px 8px;box-sizing:border-box;background:var(--pane);border-top:1px solid var(--line);
+	font-family:var(--font-widget);color:var(--ink);font-size:11px;z-index:4;pointer-events:auto}
+.sos-tray-label{font-weight:700;padding:0 8px;white-space:nowrap}
+.sos-tray-piece{width:40px;height:40px;flex:0 0 40px;background-size:100% 100%;background-repeat:no-repeat;
+	background-color:var(--paper);border:1px solid var(--line);border-radius:0;display:flex;align-items:center;
+	justify-content:center;font-size:10px;text-align:center;overflow:hidden}
+.sos-tray-pending{color:#555;font-size:10.5px}
+
+/* G07：[7.4.2]/[10.1] 协约国畏缩 90° 旋转（显示层最小实装，标「推定，待核」） */
+.front-cower{transform:rotate(90deg);transform-box:fill-box;transform-origin:center}
+
+/* ================= 2026-11-16 FB-20261116 · S4 H27/H28/H30 动作条信息层级 =================
+ * 沿用现成变量与冻结类名配色，直角 / 1px 边框 / 无渐变圆角投影（RTT-POG-UI 规范）。
+ * H30：大类快捷条置顶；H27：大类条 / 子行动行 / 汇总之间加清晰底色与边框区隔。 */
+/* 2026-11-17 二次反馈：大类按钮 11px/1px 上下内边距太小（截图里几乎点不到），
+ * 放大到 13px / 5px 12px / 最小 28px 高；仍保持直角 1px 边框、无渐变圆角投影。 */
+body.he #hetools .sos-catbar{display:flex;flex-wrap:wrap;gap:6px;padding:4px 6px;
+	margin-bottom:4px;background:var(--turn);border:1px solid var(--line)}
+body.he #hetools .sos-cat{font-family:var(--font-widget);font-size:13px;font-weight:700;line-height:1.3;
+	min-height:28px;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:0;
+	padding:5px 12px;cursor:pointer;white-space:nowrap}
+body.he #hetools .sos-cat .sos-sum{border-left:0;padding:0 2px}
+body.he #hetools .sos-catsub{display:flex;flex-wrap:wrap;align-items:center;gap:2px;
+	padding:2px 4px;border:1px solid var(--line);background:var(--pane)}
+/* 2026-11-16 · H28 修正：子行动行默认收起（只留大类条），点「全部 ▾」才展开——真合并，不再叠两层。 */
+body.he #hetools .sos-catsub[data-collapsed="1"]{display:none}
+body.he #hetools .sos-catall{margin-left:auto;background:var(--pane)}
+body.he #hetools .sos-catsub .sos-sum{border-left:0;padding:0 6px 0 0}
+
+/* ============================================================================
+ * HE×OS 双人合战 S2（源码态，未注册/未出包）：双图布局 + 手机断点
+ * 原生桌面风：直角 1px 黑边、无渐变/圆角/投影；沿用平台色板变量。
+ * #map 固有 3300×2551 不动，platform pan_zoom 读它。
+ * ========================================================================== */
+body.heos #map{background:var(--board-bg)}
+/* 2026-12-01 用户裁决：双人地图改「大主图切换」——同一时刻只显示一张，铺满 #map；
+ * 两块 pane 的 DOM 仍全部保留（pan_zoom 读 #map 3300×2551 固有尺寸不变，测试/DOM 契约不变），
+ * 靠 .heos-main 决定谁显示。切换主图钮在顶栏与版图头部都有。 */
+#heosdual{position:absolute;left:0;top:0;width:3300px;height:2551px;
+	display:flex;align-items:flex-start;justify-content:center;
+	padding:20px;box-sizing:border-box}
+.heos-pane{position:relative;display:none;width:3260px;background:var(--pane);
+	border:2px solid var(--line);box-sizing:content-box}
+.heos-pane.heos-main{display:block;border-color:#000}
+.heos-pane:not(.heos-main){opacity:1}
+.heos-pane-head{height:92px;padding:0 14px;display:flex;align-items:center;gap:14px;
+	background:gainsboro;border-bottom:1px solid var(--line);box-sizing:border-box}
+.heos-mainbtn{font-family:var(--font-widget);font-size:24px;font-weight:700;line-height:1.2;
+	min-height:52px;color:var(--ink);background:var(--paper);border:1px solid #000;border-radius:0;
+	padding:6px 16px;cursor:pointer;white-space:nowrap}
+.heos-mainbtn:hover{background:thistle}
+.heos-pane-sub{font-family:var(--font-widget);font-size:20px;color:#333;white-space:nowrap}
+.heos-tags{display:flex;gap:6px;margin-left:auto}
+.heos-tags i{font-family:var(--font-widget);font-style:normal;font-size:18px;line-height:1.2;
+	padding:3px 8px;background:tan;border:1px solid #000;white-space:nowrap}
+.heos-board{position:relative;background-repeat:no-repeat;background-size:100% 100%;
+	image-rendering:auto}
+.heos-marks{position:absolute;left:0;top:92px;pointer-events:none;z-index:2}
+.heos-f{position:absolute;transform:translate(-50%,-50%);font-family:var(--font-widget);
+	font-size:15px;line-height:1.1;padding:1px 3px;color:#000;background:var(--paper);
+	border:1px solid #000;white-space:nowrap}
+.heos-f b{font-weight:700;margin-left:3px}
+.heos-f.weak{border-style:dashed}
+/* 0.12.81：单剧本同款实物算子（贴图由 he/os 各自导出，坐标由 heos 换算） */
+.heos-piece{position:absolute;pointer-events:auto;background-size:100% 100%;
+	background-position:center;background-repeat:no-repeat;image-rendering:auto}
+.heos-piece.off{filter:grayscale(.55);opacity:.72}
+.heos-piece.weak{outline:2px dashed #333;outline-offset:1px}
+/* 0.12.84：忠诚/战争状态/国家意志等状态算子只读，不参与战线点击 */
+.heos-piece.heos-track{pointer-events:none;cursor:default}
+/* 0.12.85：合战复用单剧本状态算子描述后新增两类元素（纯文字算子 / ×N 计数角标） */
+.heos-piece.heos-mktext{display:flex;align-items:center;justify-content:center;text-align:center;
+	background:var(--paper);border:1px solid #000;color:#000;font-family:var(--font-widget);
+	font-size:15px;line-height:1.1;white-space:nowrap}
+.heos-count{position:absolute;padding:0 3px;background:#fff;border:1px solid #000;color:#000;
+	font-family:var(--font-widget);font-size:13px;font-weight:700;line-height:16px;white-space:nowrap}
+.heos-piece .heos-pos{position:absolute;left:0;bottom:-25px;padding:0 4px;background:#fff;
+	border:2px solid #000;color:#000;font-family:var(--font-widget);font-size:23px;
+	font-weight:700;line-height:25px;white-space:nowrap}
+.heos-f.off{opacity:.55;border-style:dashed}
+/* 0.12.86（S26 · 第 3 步）：堆叠 / 文字牌 / 托盘
+ * ① 有印刷落点的堆叠留在版图原位（替代单剧本 .os-mk 的中心锚点 + 点击展开 openStack）；
+ * ② 托盘贴 #map 左下/右下，按方分区（左奥匈 / 右奥斯曼），默认收起只显示「未上场 N」，
+ *    点开才铺贴图；不做底部通栏（主图 pane 已 2507 高），不改 #map 3300x2551 固有尺寸。 */
+.heos-pile{pointer-events:auto;cursor:pointer}
+.heos-chip{position:absolute;pointer-events:auto;cursor:default;box-sizing:border-box;
+	font-family:var(--font-widget);color:var(--ink);background:#fff;border:1px solid #000;
+	font-weight:700;font-size:20px;line-height:1.05;text-align:center;
+	display:flex;align-items:center;justify-content:center;padding:0 3px;overflow:hidden}
+.heos-chip.sos-decor{background:transparent;border:0;font-weight:400;font-size:14px}
+#heostray{position:absolute;left:0;bottom:0;width:3300px;box-sizing:border-box;
+	padding:0 20px 20px;display:flex;align-items:flex-end;justify-content:space-between;
+	pointer-events:none;z-index:6}
+.heos-tray{pointer-events:auto;max-width:1520px;background:var(--pane);border:1px solid #000}
+.heos-tray-head{display:block;width:100%;box-sizing:border-box;font-family:var(--font-widget);
+	font-size:22px;line-height:1.2;color:var(--ink);background:var(--paper);border:0;
+	padding:8px 16px;cursor:pointer;white-space:nowrap;text-align:left}
+.heos-tray.open .heos-tray-head{border-bottom:1px solid #000;background:thistle;font-weight:700}
+.heos-tray-body{display:flex;flex-wrap:wrap;gap:8px;padding:8px;max-height:560px;overflow:auto;
+	background:var(--pane)}
+.heos-tray-piece{width:112px;height:112px;flex:0 0 112px;background-size:100% 100%;
+	background-repeat:no-repeat;background-color:var(--paper);border:1px solid var(--line);
+	box-sizing:border-box;display:flex;align-items:center;justify-content:center;text-align:center;
+	font-family:var(--font-widget);font-size:15px;line-height:1.1;color:var(--ink);overflow:hidden}
+.heos-tray-text{white-space:normal;padding:2px}
+.heos-tray-none{font-family:var(--font-widget);font-size:16px;color:#555;padding:4px 2px}
+#infoview .heos-pile-pop p{margin:0 0 6px}
+#infoview .heos-pile-pop ul{margin:0 0 6px;padding-left:18px}
+#infoview .heos-pile-pop li{margin:0 0 3px}
+/* 0.12.83：合战直接调用单剧本 openFront，弹窗类目在 body.heos 下补同款样式 */
+body.heos .he-chooser,body.heos .os-chooser{display:flex;flex-direction:column;gap:5px}
+body.heos .he-opt,body.heos .os-opt{text-align:left;font-family:inherit;font-size:12px;white-space:normal;line-height:1.45}
+body.heos .he-warn{color:#555}
+body.heos .os-chooser p{margin:0 0 4px;font-size:11.5px}
+body.heos .os-front-act{margin:0 0 8px}
+/* 0.12.83：地图右侧灰带 = 副图略图 + 双方简略信息（原生桌面风，按钮纯文字） */
+#heosside{position:absolute;right:0;top:0;height:100%;box-sizing:border-box;z-index:5;
+	background:var(--pane);border-left:1px solid #000;padding:4px 5px;overflow:auto;
+	font-family:var(--font-widget);font-size:11px;line-height:1.35;color:var(--ink)}
+#heosside[hidden]{display:none}
+#heosside .heos-side-h{font-weight:700;background:gainsboro;border:1px solid var(--line);
+	padding:2px 4px;margin-bottom:5px}
+#heosside .heos-side-card{background:var(--paper);border:1px solid #000;padding:4px;margin-bottom:6px}
+#heosside .heos-side-card.on{border-color:#7a5aa6}
+#heosside .heos-side-main{float:right;font-family:var(--font-widget);font-size:10px;line-height:1.2;
+	background:var(--paper);border:1px solid #000;border-radius:0;padding:1px 4px;cursor:pointer}
+#heosside .heos-side-card p{margin:1px 0}
+#heosside .heos-side-fr{font-size:10px;color:#333}
+/* 0.12.84：去掉看不清算子的缩略图后，灰带/顶栏补事件卡·牌表入口（纯文字） */
+#heosside .heos-side-acts{display:flex;flex-wrap:wrap;gap:3px;margin:0 0 6px}
+#heosswitch .heos-info-btn,#heosside .heos-side-acts .heos-info-btn{font-family:var(--font-widget);
+	font-size:10px;line-height:1.2;padding:1px 5px;border:1px solid var(--line);background:#fff;cursor:pointer}
+#heosswitch .heos-info-btn:hover,#heosside .heos-side-acts .heos-info-btn:hover{background:thistle}
+@media (max-width:820px){#heosside{display:none!important}}
+/* 0.12.82：动作 chooser / 算子弹窗（复用共用层 #infoview，按钮一律纯文字） */
+.heos-piece,.heos-f[data-front]{cursor:pointer}
+#infoview .heos-chooser p,#infoview .heos-front p{margin:0 0 8px}
+#infoview .heos-opts{display:flex;flex-wrap:wrap;gap:4px}
+#infoview .heos-opt{font-family:var(--font-widget);font-size:12px;line-height:1.2;
+	min-height:26px;color:var(--ink);background:var(--paper);border:1px solid #000;border-radius:0;
+	padding:3px 8px;cursor:pointer;white-space:nowrap}
+#infoview .heos-opt:hover{background:thistle}
+/* 顶栏：席位视角 + 主图切换 + 动作条（按钮一律纯文字） */
+#heosswitch{display:flex;align-items:center;gap:2px;min-width:0}
+#heosswitch button{font-family:var(--font-widget);font-size:11.5px;line-height:1.2;
+	min-height:24px;color:var(--ink);background:transparent;border:1px solid transparent;
+	border-radius:0;padding:3px 6px;cursor:pointer;white-space:nowrap}
+#heosswitch button:hover{border-color:var(--line)}
+#heosswitch button.on{border-color:#000;background:thistle;font-weight:700}
+#heosacts{display:flex;flex-wrap:wrap;gap:2px;min-width:0}
+#heosacts .heos-act{font-family:var(--font-widget);font-size:11.5px;line-height:1.2;
+	min-height:24px;color:var(--ink);background:var(--paper);border:1px solid var(--line);
+	border-radius:0;padding:3px 6px;cursor:pointer;white-space:nowrap}
+#heosacts .heos-act:hover:not(:disabled){border-color:#000}
+#heosacts .heos-act.foreign{color:#888;background:var(--pane);cursor:not-allowed}
+#heosacts .heos-wait{font-family:var(--font-widget);font-size:11.5px;color:#555;padding:3px 6px}
+#heosinfo{display:flex;align-items:center;gap:3px 8px;flex-wrap:wrap;min-width:0}
+#heosinfo .kpi{font-family:var(--font-widget);font-size:11.5px;white-space:nowrap;
+	border:0;background:transparent;padding:0;height:auto}
+#heosinfo .kpi i{font-style:normal;color:#555;margin-right:3px}
+#heosinfo .kpi b{font-weight:700}
+/* 侧栏合战面板 */
+#heospanel{font-family:var(--font-widget);font-size:11px;line-height:1.5;color:var(--ink);
+	background:var(--paper);border:1px solid var(--line);padding:4px 6px;margin:6px 0 0}
+/* 顶栏「局面信息」：桌面灰带已显示面板，按钮收起；窄屏灰带隐藏时放出，点开弹窗 */
+#heosswitch .heos-info-toggle{display:none}
+@media (max-width:820px){#heosswitch .heos-info-toggle{display:inline-block}}
+#infoview .heos-info-pop{font-family:var(--font-widget);font-size:12px;line-height:1.5}
+#infoview .heos-info-pop .heos-sec{font-weight:700;color:#333;background:#e8e8e8;
+	border-bottom:1px solid var(--line);padding:2px 5px;margin:6px 0 3px}
+#infoview .heos-info-pop .heos-rule{font-size:10px;color:#777;margin-left:2px}
+#infoview .heos-info-pop button{margin-left:4px}
+#heospanel .heos-pt{font-weight:700;background:gainsboro;border:1px solid var(--line);
+	padding:1px 4px;margin-bottom:3px}
+#heospanel b{font-weight:700}
+#heospanel .heos-sec{font-weight:700;color:#333;background:#e8e8e8;border-bottom:1px solid var(--line);
+	padding:2px 5px;margin:5px -6px 3px}
+#heospanel .heos-sec:first-child{margin-top:0}
+#heospanel .heos-rule{font-size:9px;color:#777;margin-left:2px}
+/* 2026-12-01 反馈「一条一行」：旧版把两条状态用「·」串在一行，160px 灰带里
+ * 每条折成 3–4 行、看不出断在哪。现在每条 = 一个 .heos-kv 块：标签一行、值一行。 */
+#heospanel .heos-kv{padding:2px 0;border-bottom:1px dotted #e3e3e3}
+#heospanel .heos-kv:last-child{border-bottom:0}
+#heospanel .heos-k{display:block;font-size:10px;line-height:1.35;color:#666}
+#heospanel .heos-v{display:block;font-weight:700;line-height:1.4;overflow-wrap:anywhere}
+#heospanel .heos-kv:hover{background:#f6f2fa}
+/* 弹窗（窄屏 #infoview）宽度够，同一份结构改两列并排，省高度 */
+#infoview .heos-info-pop .heos-kv{display:grid;grid-template-columns:10.5em minmax(0,1fr);
+	column-gap:8px;align-items:baseline;padding:3px 0;border-bottom:1px dotted #e3e3e3}
+#infoview .heos-info-pop .heos-k{display:inline;font-size:12px;color:#555}
+#infoview .heos-info-pop .heos-v{display:inline;text-align:left}
+#heospanel .heos-info-btn{font-family:var(--font-widget);font-size:10px;line-height:1.2;
+	padding:0 5px;margin-left:3px;border:1px solid var(--line);background:#fff;cursor:pointer}
+#heospanel .heos-info-btn:hover{background:thistle}
+#infoview .heos-card h3{margin:0 0 8px}
+#infoview .heos-card p{margin:0 0 6px}
+#infoview .heos-dim{color:#666;font-size:11px}
+#infoview .heos-deck table{border-collapse:collapse;width:100%;font-size:11px}
+#infoview .heos-deck th,#infoview .heos-deck td{border:1px solid var(--line);padding:2px 5px;text-align:left}
+/* 手机断点：双图改单栏堆叠、主图在上；面板/动作条不靠 display:none 藏按钮 */
+@media (max-width:820px){
+	#heosdual{flex-direction:column;align-items:center;gap:24px;padding:20px 10px;
+		width:3300px;height:auto}
+	.heos-pane{flex:0 0 auto}
+	.heos-pane-head{height:72px;padding:0 10px;gap:10px}
+	.heos-mainbtn{font-size:20px;min-height:44px;padding:4px 10px}
+	.heos-pane-sub,.heos-tags i{font-size:16px}
+	.heos-marks{top:72px}
+	#heospanel{font-size:12px;max-height:26vh;overflow:auto}
+}

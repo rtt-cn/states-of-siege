@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>
+/* 0.7.10：进 FJ 局首帧预热——读 sessionStorage 判定上次剧本，避免闪苏维埃版图。
+   0.8.0：OS 局同理，避免首帧闪苏维埃 / 第一次吉哈德版图（ospre 只压背景，不建 DOM）。
+   同步执行，须在 #map 渲染前给 <html> 加类；on_init 跑后再由规则层接管。 */
+(function(){try{var s=sessionStorage.getItem("sos:scenario");
+if(s&&s.indexOf("first-jihad")===0)document.documentElement.classList.add("fjpre");
+else if(s&&s.indexOf("ottoman-sunset")===0)document.documentElement.classList.add("ospre");
+else if(s&&s.indexOf("wmte")===0)document.documentElement.classList.add("wmtepre");
+else if(s&&s.indexOf("he-os-combined")===0)document.documentElement.classList.add("heospre");
+else if(s&&s.indexOf("he")===0)document.documentElement.classList.add("hepre");
+else if(s&&s.indexOf("cruel-necessity")===0)document.documentElement.classList.add("cnpre");}catch(e){}})();
+</script>
+<title>四面楚歌</title>
+<link rel="stylesheet" href="/fonts/fonts.css">
+<link rel="stylesheet" href="/common/client.css?v=2">
+<link rel="stylesheet" href="play.css?v=0.12.85">
+<script defer src="/common/client.js?v=2"></script>
+<script defer src="sd-data.js?v=0.12.85"></script>
+<script defer src="sd-tables.js?v=0.12.85"></script>
+<script defer src="data.js?v=0.12.85"></script>
+<script defer src="tables.js?v=0.12.85"></script>
+<script defer src="art-map.js?v=0.12.85"></script>
+<!-- 0.4.0 第二剧本「第一次吉哈德」：rules.js 的 UMD 需要 FJ_RULES 先就绪；
+     fj-play.js 必须排在 play.js 之后（它覆盖 on_init/on_update/on_log 做 scenario 分派）。
+     0.8.0 第三剧本「奥斯曼的日落」：OS_RULES 同样须在 rules.js 之前；
+     os-play.js 排在最后，链式覆盖 fj-play.js 的三个钩子并回落非 OS 剧本。 -->
+<script defer src="fj-data.js?v=0.12.85"></script>
+<script defer src="fj-rules.js?v=0.12.85"></script>
+<script defer src="os-data.js?v=0.12.85"></script>
+<script defer src="os-rules.js?v=0.12.85"></script>
+<!-- 0.10.0 第四剧本「我们必须禀报天皇」：WMTE_RULES 同样须在 rules.js 之前；
+     wmte-play.js 排在最后，链式覆盖 os-play.js 的三个钩子并回落非 WMTE 剧本。 -->
+<script defer src="wmte-data.js?v=0.12.85"></script>
+<script defer src="wmte-rules.js?v=0.12.85"></script>
+<!-- 0.12.0 第五个剧本「哈布斯堡的月蚀」：HE_RULES 同样须在 rules.js 之前；
+     he-play.js 排在最后，链式覆盖 wmte-play.js 的三个钩子并回落非 HE 剧本。 -->
+<script defer src="he-data.js?v=0.12.85"></script>
+<script defer src="he-rules.js?v=0.12.85"></script>
+<!-- 0.12.23 第六剧本「残酷的必要性」：CN_RULES 须在 rules.js 之前；cn-play.js 排最后链式覆盖。 -->
+<script defer src="cn-data.js?v=0.12.85"></script>
+<script defer src="cn-rules.js?v=0.12.85"></script>
+<!-- 0.12.78 第七个剧本「哈布斯堡的月蚀·双人合战」（he-os-combined）：HEOS_RULES 须在 rules.js
+     之前就绪（合战引擎静态组合 HE_RULES / OS_RULES 与两份数据，均已在上面加载）。 -->
+<script defer src="heos-rules.js?v=0.12.85"></script>
+<!-- 会话 3：SD 规则引擎独立文件，须在 rules.js 之前就绪 -->
+<script defer src="sd-rules.js?v=0.12.85"></script>
+<script defer src="rules.js?v=0.12.85"></script>
+<script defer src="board.js?v=0.12.85"></script>
+<script defer src="play.js?v=0.12.85"></script>
+<script defer src="sd-play.js?v=0.12.85"></script>
+<script defer src="fj-play.js?v=0.12.85"></script>
+<script defer src="os-play.js?v=0.12.85"></script>
+<script defer src="wmte-play.js?v=0.12.85"></script>
+<script defer src="he-play.js?v=0.12.85"></script>
+<script defer src="cn-play.js?v=0.12.85"></script>
+<!-- 0.12.78：HE×OS 双人合战已注册进 rules.js；本脚本仍是链式分派层，排最后覆盖三个钩子并回落其它剧本。 -->
+<script defer src="heos-play.js?v=0.12.85"></script>
+</head>
+<body>
+
+<!-- 顶栏（0.3.17 重排）：第一行 = 图标菜单 + 阶段名 + 信息条(#infobar，紧跟阶段名) + 工具组(牌堆/撤销，贴右)；
+     第二行 = 下一阶段 + 按功能分组的动作按钮，全部动作集中在此。 -->
+<header>
+	<div id="toolbar">
+		<details><summary title="菜单" aria-label="菜单"><img id="menuicon" src="/images/cog.svg" alt=""></summary><menu></menu></details>
+	</div>
+	<div id="prompt"></div>
+	<!-- 0.3.11：信息条（回合/政治/行动点/牌堆）移到阶段行，与阶段名同排 -->
+	<div id="infobar"></div>
+	<!-- 0.3.7：推进阶段按钮；0.3.11 移到第二行与各组按钮同排 -->
+	<div id="stagebar"><button id="nextphase" type="button" class="primary" disabled>下一阶段</button></div>
+	<!-- 0.3.8：工具组（牌堆查看 / 撤销）；0.3.11 移到第二行 -->
+	<div id="topbar"></div>
+	<div id="actionbar"></div>
+</header>
+
+<!-- 右侧栏：玩家 / 回合信息 / 日志（与 POG 同宽 212px） -->
+<aside>
+	<div id="roles"></div>
+	<div id="turn_info"></div>
+	<div id="log"></div>
+</aside>
+
+<!-- 地图全屏 -->
+<main data-min-zoom="0.24" data-max-zoom="2.2" data-pan-speed="1">
+	<div id="mapwrap"><div id="map"></div></div>
+	<!-- 0.12.15（G12/G13）：地图内控制坞。把最高频的「下一阶段」与「本阶段动作」
+	     搬到版图旁，减少顶栏↔版图来回移动。坞里的下一阶段只是代理按钮，
+	     真正的按钮仍是顶栏 #nextphase（见 play.js initMapDock）。 -->
+	<div id="mapdock" hidden>
+		<button id="mapdockNext" type="button" class="primary" disabled>下一阶段</button>
+		<button id="mapdockActs" type="button" title="本阶段可用动作（与顶栏动作条同源）">动作</button>
+	</div>
+</main>
+
+<!-- 0.3.4：底部状态/动作条已移除，动作全部移到 header#actionbar -->
+
+<!-- 卡面放大：入口在「牌堆查看」弹窗的正面卡缩略图 -->
+<div id="zoom" hidden><img alt="卡面"><div class="hint">点击任意处关闭</div></div>
+<div id="pending" class="modal" hidden>
+	<div class="mbox">
+		<h3>待决</h3>
+		<!-- 0.3.21：待决弹出时先把「刚翻开的这张卡」摆出来（卡面 + 卡名 + 卡面效果），
+		     否则新回合抽到 #8 / #46 这类要选择的卡，玩家还没看到卡就被问怎么办 -->
+		<div id="pendcard" hidden></div>
+		<p id="pendprompt"></p>
+		<div id="pendopts"></div>
+	</div>
+</div>
+<!-- 终局：0.3.19 起显示玩法结果（政治/军事/投降）、得分与规则书等级（[9.1.1]/[9.1.2]/[9.2.1]/[9.2.2]）与逐项明细
+     0.3.26：对应方海报（art/poster-win.jpg / art/poster-lose.jpg）作为「结算卡片本身」的底图——
+     卡片边界即海报边界，海报在卡片内部 cover 铺满；文字压在半透明面板上保证可读；
+     弹窗外面不再单独铺图。缺图时 #overposter 隐藏，卡片回退为米色底（原样）。 -->
+<div id="over" hidden>
+	<div class="inner">
+		<div id="overposter" hidden><img alt=""></div>
+		<div class="ocontent">
+		<h3></h3>
+		<div id="overscore" class="oscore"></div>
+		<p></p>
+		<div id="overbreak" class="obreak"></div>
+		<div id="overhint" class="ohint"></div>
+		<div class="obtns"><button id="overclose" type="button" class="primary">关闭</button><button id="overreload" type="button" class="ghost">重新开局</button></div>
+		</div>
+	</div>
+</div>
+
+<div id="deckview" class="modal" hidden>
+	<div class="mbox">
+		<h3>牌堆查看 · 按卡号</h3>
+		<div id="deckbody"></div>
+		<div style="text-align:right;margin-top:10px"><button id="deckclose" class="ghost">关闭</button></div>
+	</div>
+</div>
+<!-- 0.3.14：点事件牌堆 / 「事件·效果」按钮 → 当前事件牌的完整效果 -->
+<div id="eventview" class="modal" hidden>
+	<div class="mbox evbox">
+		<h3>当前事件牌效果</h3>
+		<div id="eventbody"></div>
+		<div style="text-align:right;margin-top:10px"><button id="eventclose" class="ghost">关闭</button></div>
+	</div>
+</div>
+<!-- 0.3.6：菜单里的「操作说明 / 局面摘要 / 算子正反面对照」共用一个信息弹窗 -->
+<div id="infoview" class="modal" hidden>
+	<div class="mbox">
+		<h3>信息</h3>
+		<div class="ibody"></div>
+		<div style="text-align:right;margin-top:10px"><button id="infoclose" class="ghost">关闭</button></div>
+	</div>
+</div>
+</body>
+</html>

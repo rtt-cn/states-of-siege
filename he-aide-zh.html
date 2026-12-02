@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>哈布斯堡的月蚀 · 玩家辅助卡</title>
+<style>
+body{margin:0;padding:14px;background:whitesmoke;color:#1a1a1a;
+ font-family:"Microsoft YaHei","PingFang SC",sans-serif;font-size:13px;line-height:1.6}
+main{max-width:1000px;margin:0 auto;background:#fff;border:1px solid #000;padding:12px 16px}
+h1{font-size:19px;margin:0 0 6px;border-bottom:2px solid #000;padding-bottom:4px}
+h2{font-size:15px;margin:14px 0 4px;border-bottom:1px solid #999;padding-bottom:2px}
+.cols{display:flex;flex-wrap:wrap;gap:12px}
+.col{flex:1 1 300px;min-width:280px}
+table{border-collapse:collapse;width:100%;margin:5px 0;font-size:12px}
+th,td{border:1px solid #999;padding:2px 5px;text-align:left;vertical-align:top}
+th{background:gainsboro}
+.note{background:#fffdf3;border:1px solid #999;padding:6px 9px;margin:8px 0}
+b.k{color:#555}
+.small{font-size:11px;color:#555}
+</style>
+</head>
+<body><main>
+<h1>哈布斯堡的月蚀 · 玩家辅助卡</h1>
+<div class="note">卡名以英文原文为准，附中文对照译文。完整规则见 <a href="he-rules-zh.html">he-rules-zh.html</a>。</div>
+
+<div class="cols">
+<div class="col">
+<h2>回合 8 阶段 [4.0]</h2>
+<table><tr><th>#</th><th>阶段</th><th>要点</th></tr>
+<tr><td>1</td><td>头条</td><td>翻 1 张事件卡</td></tr>
+<tr><td>2</td><td>事件结算</td><td>卡面事件 / 离屏战斗 / 入场 / 加牌</td></tr>
+<tr><td>3</td><td>军队移动</td><td>推进（编号 −1）/ 后退（+1）</td></tr>
+<tr><td>4</td><td>忠诚调整</td><td>掷骰 ≤ NIR → 向 Revolt 左移</td></tr>
+<tr><td>5</td><td>玩家行动</td><td>花 Actions：攻势 / 资源 / 忠诚 / 加固 / 大撤退</td></tr>
+<tr><td>6</td><td>皇帝会战</td><td>#42 后每回合一次西线离屏战</td></tr>
+<tr><td>7</td><td>要塞削弱</td><td>Carpathian 在 1–3 格 → Przemyśl −1</td></tr>
+<tr><td>8</td><td>国家意志</td><td>NW ≤ −6 立即败</td></tr>
+</table>
+
+<h2>五战线初始 BV</h2>
+<table><tr><th>战线</th><th>初始</th><th>上限</th><th>入场</th></tr>
+<tr><td>Polish</td><td>3 (Plehve)</td><td>3</td><td>开局 5 格</td></tr>
+<tr><td>Carpathian</td><td>4 (Brusilov)</td><td>4</td><td>开局 6 格</td></tr>
+<tr><td>Romanian</td><td>2 (Prezan)</td><td>4</td><td>#22 → 3 格</td></tr>
+<tr><td>Italian</td><td>2 (Cadorna)</td><td>3</td><td>#15 → 3 格</td></tr>
+<tr><td>Balkan</td><td>2 (Sarrail)</td><td>4</td><td>#17 → 5 格</td></tr>
+</table>
+<p class="small">#27 翻面时保留当前 BV。</p>
+
+<h2>民族忠诚 NIR [8.1]</h2>
+<table><tr><th>民族</th><th>NIR</th><th>检定</th></tr>
+<tr><td>Czechs</td><td>4</td><td>≤4 左移</td></tr>
+<tr><td>Croats</td><td>3</td><td>≤3 左移</td></tr>
+<tr><td>Hungarians</td><td>2</td><td>≤2 左移</td></tr>
+</table>
+<p class="small">Random 选族：1–3 捷克 / 4–5 克罗地亚 / 6 匈牙利。三族全 Revolt 立即败。</p>
+</div>
+
+<div class="col">
+<h2>战斗判定 [6.2] / 攻势 [9.2]</h2>
+<table><tr><th>项目</th><th>规则</th></tr>
+<tr><td>离屏战斗</td><td>掷骰 + 每枚 Resources +1（上限 +2）− War Weariness 1</td></tr>
+<tr><td>结果</td><td>&lt; BV 或自然 1 = Defeat；= BV = Stalemate；&gt; BV 或自然 6 = Victory</td></tr>
+<tr><td>杂项 / 塞尔维亚</td><td>不吃 Resources 修正，仍吃 War Weariness −1</td></tr>
+<tr><td>攻势</td><td>掷骰 + DRM &gt; Front BV → 敌军后退 1 格</td></tr>
+<tr><td>Italian 河流格</td><td>3(Udine) / 5(Piave) 攻势耗 2 Actions</td></tr>
+<tr><td>German Aid</td><td>3 枚，每阶段每 Front 1 枚 +2 DRM</td></tr>
+<tr><td>Mackensen</td><td>5 枚，掷两骰取优，同回合限同一 Front</td></tr>
+</table>
+
+<h2>Revolt 的攻势 DRM [8.3.2]</h2>
+<table><tr><th>Revolt</th><th>影响</th></tr>
+<tr><td>Czech</td><td>Polish / Carpathian −1</td></tr>
+<tr><td>Croat</td><td>Balkan / Italian −1（实物核对）</td></tr>
+<tr><td>Hungarian</td><td>Romanian / Carpathian −1</td></tr>
+<tr><td>Bulgarian Entry</td><td>Romanian +1（实物核对）</td></tr>
+<tr><td>Przemyśl 在场</td><td>攻 1/2/3 格的 Carpathian +1</td></tr>
+</table>
+
+<h2>National Will [11.0]</h2>
+<p><code>Victories − Defeats − 叛乱民族 − 战略要地</code>；<b>≤ −6 立即败</b>。</p>
+<p>Strategic Sites：Debrecen(1) / Budapest(×2) / Przemyśl(×2，要塞 Destroyed 且被占) / Bucharest(1)。</p>
+
+<h2>VP 表 [12.2]</h2>
+<table><tr><th>VP</th><th>胜级</th></tr>
+<tr><td>≤8</td><td>战术胜利</td></tr>
+<tr><td>9–17</td><td>边际胜利</td></tr>
+<tr><td>18–22</td><td>战役胜利</td></tr>
+<tr><td>23–30</td><td>战略胜利</td></tr>
+<tr><td>31+</td><td>国际胜利</td></tr>
+</table>
+</div>
+
+<div class="col">
+<h2>War Status 与加牌 [5.0]</h2>
+<table><tr><th>级别</th><th>效果</th></tr>
+<tr><td>Mobilization</td><td>开局，仅 Morning 15 张</td></tr>
+<tr><td>Expanded War</td><td>洗入 Mid-Day 16 张；允许 Great Retreat</td></tr>
+<tr><td>Total War</td><td>无加牌</td></tr>
+<tr><td>Great War</td><td>洗入 Dusk 19 张</td></tr>
+</table>
+<p class="small">右移卡：#15 / #17 / #22。</p>
+
+<h2>行动点用途 [9.0]</h2>
+<table><tr><th>动作</th><th>花费</th></tr>
+<tr><td>攻势</td><td>1 AP（Italian 河流格 2）</td></tr>
+<tr><td>调配 Resources</td><td>2 AP（每盒 ≤2，全局 ≤6）</td></tr>
+<tr><td>提升忠诚</td><td>1 AP（掷骰 ≥ NIR）</td></tr>
+<tr><td>加固 Przemyśl</td><td>2 AP 或 1 德参</td></tr>
+<tr><td>Great Retreat</td><td>2 AP 或 1 Resource</td></tr>
+<tr><td>German Staff</td><td>移除 1 Resource → +1 预备 AP</td></tr>
+</table>
+
+<h2>皇帝会战六战 [10.0]</h2>
+<table><tr><th>#</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th></tr>
+<tr><td>BV</td><td>3</td><td>3</td><td>4</td><td>4</td><td>5</td><td>5</td></tr>
+<tr><td>旗</td><td>德</td><td>德</td><td>法</td><td>英</td><td>美</td><td>美</td></tr>
+</table>
+
+<h2>Vienna 陷落败级 [12.1.2]</h2>
+<p class="small">计分 = 未翻开卡数 − NW + 每叛乱民族 +1（上限 2）。≤3 惨胜 / 4–13 战略僵持 / 14–28 边际失败 / 29–39 战略失败 / 40+ 毁灭性失败。</p>
+
+<h2>可选规则 [13.0] 速查（创建页勾选，默认全关）</h2>
+<ul>
+<li><b>13.1 Historical Game</b>：50 张按 #1→#50 顺序出牌，不洗混；War Status 加牌节点不再洗入。</li>
+<li><b>13.2 Coalition</b>：皇帝会战六战全 Victory / 全 Defeat → 以 Coalition Victory / Defeat 结束。</li>
+<li><b>13.3 War Weariness</b>：忠诚检定与提升 −1 DRM（与卡 #45 的标记可叠加）。</li>
+<li><b>13.4 Treaty of Spa</b>：#42 / #43 抽出后 German Aid 停用。</li>
+<li><b>13.5 Emergency Aid</b>：NW 将 ≤ −6 时，耗 1 Resources 换 1 个 Victory 以避免失败。</li>
+<li><b>13.6 Przemyśl Must Hold</b>：要塞陷落 → 两枚要地作 2 个 Defeat，且不可重建。</li>
+<li><b>13.7 Fair Weather Friends</b>：NW &lt; −3 忠诚骰 −1；NW &gt; 3 忠诚骰 +1。</li>
+</ul>
+<p class="small">13.1–13.7 为本电子版为便于对照所加编号。勾选项写进对局日志与「ⓘ 说明」。</p>
+
+<h2>对局页操作</h2>
+<ul>
+<li>点顶栏「下一阶段」推进 8 阶段；待决时弹窗给选项。</li>
+<li>点版图上的彩色算子 → 弹窗列出该战线可用动作。</li>
+<li>「ⓘ 说明」= 规则摘要；「牌表」= 50 张卡一览（卡牌样式，事件正文中文、英文原文在下方小字）；「局面」= 状态面板。</li>
+<li>顶栏显示回合 / 阶段 / AP / 国家意志 / 牌堆 / War Status。</li>
+</ul>
+</div>
+</div>
+</main></body>
+</html>

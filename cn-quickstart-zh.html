@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>残酷的必要性 · 简易流程（10 分钟上手）</title>
+<style>
+:root{--paper:#fffdf8;--ink:#1b1b1b;--muted:#5c564c;--line:#9a9384;--soft:#f3efe2}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0 auto;padding:28px 20px 72px;max-width:920px;background:var(--paper);color:var(--ink);
+  font:16px/1.78 "Songti SC","Source Han Serif SC","Noto Serif CJK SC","STSong","SimSun",serif}
+h1,h2,h3{font-family:"PingFang SC","Microsoft YaHei","Source Han Sans SC","Noto Sans CJK SC",sans-serif;line-height:1.35}
+h1{font-size:25px;margin:0 0 18px;padding-bottom:8px;border-bottom:2px solid var(--ink)}
+h2{font-size:19px;margin:34px 0 12px;padding-bottom:5px;border-bottom:1px solid var(--line)}
+p{margin:9px 0}
+strong{font-weight:700}
+code{font-family:Consolas,"Courier New",monospace;font-size:.92em;background:var(--soft);padding:0 3px}
+hr{border:0;border-top:1px solid var(--line);margin:26px 0}
+blockquote{margin:12px 0;padding:7px 13px;border-left:3px solid #b9a887;background:#f8f5ea;color:#333}
+blockquote p{margin:5px 0}
+ul,ol{margin:9px 0;padding-left:26px}
+li{margin:4px 0}
+.tbl{overflow-x:auto;margin:13px 0;border:1px solid var(--line);background:#fff}
+table{border-collapse:collapse;min-width:100%;font-size:14.5px;line-height:1.55}
+th,td{border:1px solid #a9a294;padding:5px 8px;vertical-align:top}
+th{background:var(--soft);font-weight:700}
+a{color:#1b3a5c}
+a.top{position:fixed;right:14px;bottom:14px;display:inline-block;padding:7px 11px;border:1px solid var(--line);
+  background:#fffdf8;color:#333;text-decoration:none;font-size:13px;font-family:sans-serif}
+.foot{margin-top:42px;padding-top:10px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+@media screen and (max-width:820px){body{padding:18px 12px 64px;font-size:15.5px}table{font-size:13.5px}}
+@media print{@page{size:A4;margin:16mm 14mm}body{max-width:none;padding:0;font-size:10.5pt;background:#fff}a.top{display:none}h1,h2{break-after:avoid}}
+</style>
+</head>
+<body>
+<h1>残酷的必要性 · 简易流程（10 分钟上手）</h1>
+<p>你扮演<strong>清教徒议会派</strong>，守住伦敦。四支王党军队沿区域 5→0 逼近，六条政治轨持续下滑。撑到牌堆用尽，按「已购成就卡 ▲▼ + 六条政治轨标记所在格的印刷三角」合计计分；伦敦陷落或 4 轨落到 F，立即失败。</p>
+<p>本页只讲流程骨架。完整条文见<a href="cn-rules-zh.html">中文规则</a>；速查数值见<a href="cn-aide-zh.html">辅助卡</a>。</p>
+
+<h2>一、每回合四步（严格按序）</h2>
+<ol>
+<li><strong>事件阶段</strong>：抽牌堆顶牌。抽到成就卡→放进展示区（3 位满了要先弃一张）→<strong>再抽一张</strong>，直到抽出事件卡。事件卡翻到弃牌堆，从上到下、左到右执行卡上各段；有红步兵+火炮图标时先打一场战术战斗。</li>
+<li><strong>行动阶段</strong>：花热忱（Zeal），任意顺序、任意次数做行动（见下表），只要点数够。</li>
+<li><strong>终局阶段</strong>：判立即失败；未败则等到牌堆用尽后结算分数。</li>
+<li><strong>整理阶段</strong>：清临时标记，按控制的要塞与政治评级领热忱（上限 9）；第一次内战牌用尽后组建第二次内战牌堆。</li>
+</ol>
+<blockquote><p><strong>掷骰通则</strong>：无论修正多少，自然 1 恒失败、自然 6 恒成功。</p></blockquote>
+
+<h2>二、行动速查（每次花 1 热忱，除注明外）</h2>
+<div class="tbl"><table>
+<tr><th>行动</th><th>做什么</th></tr>
+<tr><td>注入热忱 Infuse Zeal</td><td>每行动阶段限 1 次；放一个 +1 DRM 标记到任一单位，仅本回合有效。</td></tr>
+<tr><td>购买成就卡</td><td>花卡面热忱费、所有政治前提满足；立即执行特别事件，卡入胜利点堆。</td></tr>
+<tr><td>征讨军队 Campaign</td><td>掷 1d6 ± DRM，&gt; 军队 Combat Value 则敌退 1 格；在 5 格则把它翻成 Disordered。</td></tr>
+<tr><td>征讨 Deviltry</td><td>掷 1d6 ± DRM，&gt; Deviltry 值则翻面得奖励并移除。</td></tr>
+<tr><td>围攻王党要塞</td><td>掷 2d6，每颗 &gt; 要塞强度就降 1 格；降到底转王党控制。</td></tr>
+<tr><td>镇压叛乱</td><td>掷 1d6 &gt; Revolt 强度则移除。</td></tr>
+<tr><td>设防议会要塞</td><td>每要塞每回合至多 2 次；议会标记到底时不能设防伦敦。</td></tr>
+<tr><td>介入政治</td><td>掷 1d6 &gt; 目标格数字则该政治轨上移 1 格；顶格不能尝试。</td></tr>
+<tr><td>绝望时刻</td><td>降 Puritanism / Parliament 各 1 格得 +1 热忱；每轨每回合限 1 次。</td></tr>
+</table></div>
+<p>某区域还有合法 Revolt 标记时，必须先把它们清完，才能在该区域征讨 / 围攻 / 设防。</p>
+
+<h2>三、三件要盯住的事</h2>
+<ul>
+<li><strong>四支军队的格号</strong>：北军 / 西军 / 爱尔兰军 / 苏格兰军，各自沿 5→0 推进。到 0 格（伦敦外围）就危险了。</li>
+<li><strong>六条政治轨</strong>：Ireland / Monarchy / Catholicism（王党侧）与 Scotland / Parliament / Puritanism（议会侧），A→F 越往下越糟；到 F 格的翻面效果见辅助卡。</li>
+<li><strong>六座要塞</strong>：Hull / Bristol / Edinburgh / Dublin / Oxford / London，各有强度；控制它们关系到每回合的热忱收入。</li>
+</ul>
+
+<h2>四、怎么算赢</h2>
+<p>撑到牌堆用尽后，把所有已购成就卡的蓝 ▲ 加起来、减去红 ▼，再加上六条政治轨标记所在格印刷的三角（▲ 加 / ▼ 减），按总分分七档：≤−7 惨败 / −6~−3 大败 / −2~+2 小败 / +3~+7 小胜 / +8~+12 中胜 / +13~+17 大胜 / ≥+18 完胜。</p>
+
+<p class="foot">卡面缺漏处暂以文字/编号占位，不影响规则与对局。</p>
+<a class="top" href="#top">顶部</a>
+</body>
+</html>

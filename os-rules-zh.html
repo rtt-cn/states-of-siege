@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>奥斯曼的日落 · 中文规则</title>
+<style>
+:root{--paper:#fffdf8;--ink:#1b1b1b;--muted:#5c564c;--line:#9a9384;--soft:#f3efe2}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0 auto;padding:28px 20px 72px;max-width:920px;background:var(--paper);color:var(--ink);
+  font:16px/1.78 "Songti SC","Source Han Serif SC","Noto Serif CJK SC","Source Han Serif CN","STSong","SimSun",serif}
+h1,h2,h3{font-family:"PingFang SC","Microsoft YaHei","Source Han Sans SC","Noto Sans CJK SC",sans-serif;line-height:1.35}
+h1{font-size:25px;margin:0 0 18px;padding-bottom:8px;border-bottom:2px solid var(--ink)}
+h2{font-size:19px;margin:34px 0 12px;padding-bottom:5px;border-bottom:1px solid var(--line)}
+h3{font-size:16.5px;margin:22px 0 8px}
+p{margin:9px 0}
+strong{font-weight:700}
+em{font-style:normal;color:#7a4a00}
+code{font-family:"Cascadia Mono",Consolas,"Courier New",monospace;font-size:.92em;background:var(--soft);
+  padding:0 3px;border-radius:2px;word-break:break-all}
+hr{border:0;border-top:1px solid var(--line);margin:26px 0}
+blockquote{margin:12px 0;padding:7px 13px;border-left:3px solid #b9a887;background:#f8f5ea;color:#333}
+blockquote p{margin:5px 0}
+blockquote ul,blockquote ol{margin:5px 0 5px 20px}
+ul,ol{margin:9px 0;padding-left:26px}
+li{margin:4px 0}
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:13px 0;border:1px solid var(--line);background:#fff}
+table{border-collapse:collapse;min-width:100%;font-size:14.5px;line-height:1.55}
+th,td{border:1px solid #a9a294;padding:5px 8px;vertical-align:top;word-break:break-word}
+.tbl table td:first-child{min-width:78px}
+th{background:var(--soft);font-weight:700;white-space:nowrap}
+tbody tr:nth-child(even){background:#fbf9f2}
+#toc{columns:2;column-gap:28px;border:1px solid var(--line);background:#faf7ee;padding:10px 16px 12px;margin:20px 0 8px}
+#toc h2{column-span:all;font-size:16px;margin:2px 0 8px;border:0;padding:0}
+#toc ol{margin:0;padding-left:20px}
+#toc li{break-inside:avoid;margin:2px 0}
+#toc .toc-l1{font-weight:700;margin-top:7px;list-style:none;margin-left:-18px}
+#toc .toc-l2{padding-left:6px}
+#toc .toc-l3{padding-left:22px;font-size:.94em}
+#toc a{color:#1b3a5c;text-decoration:none}
+#toc a:hover{text-decoration:underline}
+a.top{position:fixed;right:14px;bottom:14px;z-index:9;display:inline-block;padding:7px 11px;
+  border:1px solid var(--line);background:#fffdf8;color:#333;text-decoration:none;font-size:13px;
+  font-family:"PingFang SC","Microsoft YaHei",sans-serif;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+a.top:hover{background:var(--soft)}
+.foot{margin-top:42px;padding-top:10px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+@media screen and (max-width:820px){
+  body{padding:18px 12px 64px;font-size:15.5px}
+  #toc{columns:1}
+  .tbl table{min-width:640px}
+  .tbl.wide table{min-width:760px}
+  table{font-size:13.5px}
+  a.top{right:8px;bottom:8px}
+}
+@media print{
+  @page{size:A4;margin:16mm 14mm}
+  body{max-width:none;padding:0;font-size:10.5pt;line-height:1.62;background:#fff}
+  #toc{columns:2;background:#fff}
+  a.top{display:none}
+  .tbl{overflow:visible;border:0}
+  table{font-size:9pt;min-width:0!important;width:100%}
+  .tbl.wide table{font-size:8.3pt}
+  th,td{padding:3px 4px}
+  h1,h2,h3{break-after:avoid}
+  tr,blockquote,#toc li{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<h1>奥斯曼的日落 · 中文规则</h1>
+<blockquote><p>依据官方规则书 2.5（Victory Point Games，设计师 Darin A. Leviloff）与玩家辅助卡第 1 页整理。英文术语为权威表述，中文为辅助理解；联合战役（Hapsburg Eclipse）相关内容不属本剧本，已剔除。</p></blockquote>
+<hr>
+<nav id="toc"><h2>目录</h2><ol class="toc-list"><li class="toc-l2"><a href="#h2-1">1. 游戏概览</a></li><li class="toc-l2"><a href="#h2-2">2. 组件与单位 ([2.0])</a></li><li class="toc-l3"><a href="#h3-3">2.1 战线 Fronts（玩家对抗的协约国力量）</a></li><li class="toc-l3"><a href="#h3-4">2.2 信息标记 / 单位</a></li><li class="toc-l2"><a href="#h2-5">3. 初始设置 ([3.0])</a></li><li class="toc-l2"><a href="#h2-6">4. 回合流程 ([4.0]) — 六阶段，顺序固定</a></li><li class="toc-l2"><a href="#h2-7">5. 事件卡 ([5.0] / [6.0])</a></li><li class="toc-l2"><a href="#h2-8">6. 军队移动 ([7.0])</a></li><li class="toc-l2"><a href="#h2-9">7. 玩家行动 ([8.0])</a></li><li class="toc-l2"><a href="#h2-10">8. 皇帝会战 Kaiserschlacht ([9.0])</a></li><li class="toc-l2"><a href="#h2-11">9. 国家意志 National Will ([10.0])</a></li><li class="toc-l2"><a href="#h2-12">10. 胜利与失败 ([11.0])</a></li><li class="toc-l3"><a href="#h3-13">即时失败（三种）</a></li><li class="toc-l3"><a href="#h3-14">获胜（唯一途径：撑过所有卡）</a></li><li class="toc-l2"><a href="#h2-15">11. 可选规则 ([12.0]，共 13 条；带  为 Designer&#x27;s Choice）</a></li><li class="toc-l2"><a href="#h2-16">12. 卡牌索引（规则书中被引用的卡）</a></li></ol></nav>
+<h2 id="h2-1">1. 游戏概览</h2>
+<ul><li><strong>类型</strong>：States of Siege 系列<strong>单人</strong>游戏，玩家执<strong>土耳其</strong>（防守方）。</li><li><strong>目标</strong>：撑过全部事件卡；终局按 Victory Points（VP）判定胜利等级（Tactical → International）。</li><li><strong>失败</strong>：三种即时失败（强闯海峡成功 / 战线攻入君士坦丁堡 / 国家意志 &lt; −3）。</li><li><strong>Epoch（牌堆）</strong>：Morning（蓝标题）/ Mid-Day（黄）/ Dusk（灰）三叠，起始仅 Morning 洗为抽牌堆。</li></ul>
+<hr>
+<h2 id="h2-2">2. 组件与单位 ([2.0])</h2>
+<h3 id="h3-3">2.1 战线 Fronts（玩家对抗的协约国力量）</h3>
+<ul><li>多国联军：<strong>Sinai（西奈）</strong> / <strong>Mesopotamia（美索不达米亚）</strong> / <strong>Salonika（萨洛尼卡）</strong> / <strong>Gallipoli（加里波利）</strong></li><li>单一力量：<strong>Russian Caucasus Army（俄高加索军）</strong> / <strong>Hashemite Arab Revolt（哈希姆阿拉伯起义）</strong></li><li>离屏战线 Off-Map：<strong>Western（西线）</strong> / <strong>Eastern（东线）</strong> / <strong>Naval（海战）</strong></li></ul>
+<h3 id="h3-4">2.2 信息标记 / 单位</h3>
+<ul><li>结果框标记：Victories / Defeats / Stalemates</li><li><strong>British Fortitude（英军坚毅）</strong> 标记（强闯海峡用）</li><li><strong>Resources / German Staff</strong> 标记（资源 / 德军总参谋部行动）</li><li><strong>Intelligence Bureau for the East（东方情报局）</strong> 标记（card #1 获得，初始放 Turkey 框）</li><li><strong>Narrows 防御</strong>：Minefield（雷区）/ Gun Emplacement（炮台），含固定炮台 Seddulbahir、Constantinople 等</li><li><strong>Yildirim（闪电）</strong> 标记 ×3（card #34 获得）</li><li><strong>Asia Korps（亚洲军团）</strong> 标记（card #30 获得）</li><li><strong>Kaiserschlacht（皇帝会战）</strong> 标记 + 6 张战役标记（card #46 触发）</li><li><strong>Coup 标记</strong>：India（#5）/ Persia（#6）/ Afghanistan（#21）</li><li><strong>U-boats（U 艇）</strong> 标记（card #14）</li><li><strong>War Weariness（战争疲态）</strong> 标记（card #41）</li><li>各战线 Battle 标记（Front/Back 两面，含 Battle Value）</li></ul>
+<hr>
+<h2 id="h2-5">3. 初始设置 ([3.0])</h2>
+<ol><li><strong>Mesopotamia Army</strong> → Mesopotamia track <strong>5 格</strong>，Townshend 面（Battle Value <strong>3</strong>）。</li><li><strong>Sinai Army</strong> → Sinai track <strong>6 格</strong>，Murray 面（Battle Value <strong>3</strong>）。</li><li><strong>Russian Caucasus Army</strong> → Caucasus track <strong>5 格</strong>，Dashkov 面（Battle Value <strong>2</strong>）。</li><li>搁置 <strong>Salonika / Gallipoli / Arab</strong> 及备用 Caucasus 单位（后续按卡入场）。</li><li><strong>National Will</strong> 标记 → Turkish National Will track <strong>0 格</strong>；各 Battle 标记放一旁。</li><li>Minefield / Gun Emplacement / British Fortitude / 各标记置于便于取用处。</li><li><strong>Morning（蓝）</strong> Epoch 卡洗混作抽牌堆；<strong>Mid-Day（黄）/ Dusk（灰）</strong> 搁置备用。</li></ol>
+<blockquote><p>已知 Battle Value：Sinai=3、Mesopotamia=3、Caucasus=2（Dashkov 面）/ 1（Provisional 面）。Salonika / Gallipoli / Arab 的 BV <strong>待版图/单位图确认</strong>。</p></blockquote>
+<hr>
+<h2 id="h2-6">4. 回合流程 ([4.0]) — 六阶段，顺序固定</h2>
+<ol><li><strong>Headline（头条）</strong>：翻抽牌堆顶卡 → 放入 Event Pile（= 弃牌堆），成为本回合 <strong>Current Event</strong>。</li><li><strong>Event Resolution（事件结算）</strong>：解卡面所列事件（Kaiserschlacht 除外）。</li><li><strong>Army Movement（军队移动）</strong>：按卡面指示移动所有 active 战线；任一进入 <strong>Constantinople(0)</strong> 立即败（见 7.6）。</li><li><strong>Action（行动）</strong>：卡面给若干 Action，用于四类（见 §7）。</li><li><strong>Kaiserschlacht（皇帝会战）</strong>：仅该事件触发后，每回合在此阶段进行 Western Front 离屏战斗（见 §8）。</li><li><strong>National Will（国家意志）</strong>：结算土耳其 National Will（见 §9）。</li></ol>
+<blockquote><p>游戏持续到所有卡翻完或胜/败发生（§10）。</p></blockquote>
+<hr>
+<h2 id="h2-7">5. 事件卡 ([5.0] / [6.0])</h2>
+<ul><li><strong>三 Epoch（牌堆）</strong>：Morning（蓝标题栏）/ Mid-Day（黄）/ Dusk（灰）。</li><li>起始仅 <strong>Morning</strong> 洗为抽牌堆；<strong>Mid-Day / Dusk</strong> 由<strong>红圈事件卡</strong>洗入：<br>- <strong>#3</strong>（红圈）→ 加入 Mid-Day 卡堆<br>- <strong>#23</strong>（红圈）→ 加入 Dusk 卡堆</li><li>卡面符号按 Sequence of Play 顺序执行（上→下、左→右）。</li><li><strong>Iron Cross 符号</strong>：仅联合战役（Hapsburg Eclipse）用不同规则，单独奥斯曼<strong>忽略</strong>（[2.2.1]）。</li><li>单卡具体机制见 §12「卡牌索引（规则引用）」。</li></ul>
+<blockquote><p>卡数：本剧本用 <strong>#1–#48</strong>。规则书 2.5 另列 #49（Dusk 时段一张），属新版附赠卡，不纳入本剧本牌堆。</p></blockquote>
+<hr>
+<h2 id="h2-8">6. 军队移动 ([7.0])</h2>
+<ul><li>每回合按 Current Event 卡指示移动指定战线：一般<strong>前进一格</strong>靠近君士坦丁堡（编号递减），偶尔<strong>撤退一格</strong>（编号递增）。</li><li><strong>[7.1] Inactive Fronts</strong>：未入场的战线不移动，忽略 Advance/Retreat。</li><li><strong>[7.2] Retreat Limit</strong>：战线不能退过其轨道最高编号格。</li><li><strong>[7.3] Advance in the Sinai</strong>：缺水，西奈单位在 <strong>Sinai Pipeline（#23）建成前</strong> 进入 5 格（El-Arish）或 4 格（Gaza-Beersheba）须过 <strong>Attrition 检定</strong>：未修正骰 <strong>&lt; 西奈 BV</strong> 才前进，≥ 则原地不动；撤退自动。Pipeline 建成后可常进。</li><li><strong>[7.4] Blocking Advances</strong>：<br>- <strong>Gaza-Beersheba 要塞（card #22）</strong>：即便过水检，进入 4 格仍须再掷 Attrition；首胜翻为「Weakened」，次胜移除标记并前进。<br>- <strong>Yildirim（card #34）</strong>：得 3 标记，可在后续 Army Movement 抵消西奈/美索不达米亚单位的<strong>一次前进</strong>（每用 1 标记，移除）。</li><li><strong>[7.5] Strategic Sites</strong>：带奥斯曼旗的格（如 Mosul）为战略要地；National Will 阶段若被同盟国控制，按 Defeat 计入。一个单位控制所在格及轨道更高编号格。<strong>Damascus</strong>：即便西奈与阿拉伯军都控制也只算 1 个。</li><li><strong>[7.6] Constantinople Falls</strong>：战线进入其轨道最后一格（Constantinople）即<strong>立即败</strong>（§10 战败等級表）。</li></ul>
+<hr>
+<h2 id="h2-9">7. 玩家行动 ([8.0])</h2>
+<p>每卡给若干 Action，可「花费」于四类（一次一个，可见前一行动效果再决定后续）：</p>
+<ol><li><strong>Launch Offensive（发动攻势，1 Action）</strong>：令某战线<strong>撤退一格</strong>（编号 +1）。骰 + 适用 DRM：<br>- 结果 <strong>≤ 目标战线 BV</strong> → 失败（不动）。<br>- 结果 <strong>&gt; 目标战线 BV</strong> → 成功（后退一格；不能推出地图，停在最高编号格）。<br>-  Damascus / Adana：若西奈与阿拉伯军同格，须指定打哪一个。</li><li><strong>Allocate Resources（调配资源，2 Action）</strong>：在任一 Off-Map 剧场框放 1 个 Resources 标记；每框<strong>最多 2 个</strong>；<strong>不能</strong>在框间转移；后续可经 German Staff Ops 花费（永久移除）。</li><li><strong>Deploy Intelligence Bureau（部署东方情报局，1 Action）</strong>：将标记从 Turkey 框移到 India / Afghanistan / Persia 框（之后再用 2 Action 可转其他外国框）。政变发生时若在该国框，<strong>+2 DRM</strong>。</li><li><strong>Deploy Narrows Defenses（部署海峡防御，1 Action）</strong>：在 Narrows 放 1 个 Minefield 或 Gun Emplacement；无数量上限；<strong>英军尝试强闯海峡后或 #14（U 艇）发生后不可再放</strong>。</li></ol>
+<ul><li><strong>[8.1] DRM（修正）</strong>：各类 DRM 累加；但 Offensive DRM 不影响 Off-Map / Coup，反之亦然。自然骰 <strong>1 永远失败、6 永远成功</strong>（即便经修正）。</li><li><strong>[8.3] Multiple Efforts</strong>：无次数上限（受 Action 数限制）；可多攻同一战线、多退多格。</li><li><strong>[8.4]</strong> 同行动 2（Resources 规则细节）。</li><li><strong>[8.5]</strong> 同行动 3（情报局细节；card #1 获得）。</li><li><strong>[8.6] Narrows 防御细节</strong>：固定炮台免费可用；<strong>Seddulbahir</strong> 在 Gallipoli Invasion（#11）时摧毁（放 Destroyed 标记）；<strong>Turkish Minelaying（#7）</strong> 时可免费放 1 Minefield（若未放）。</li><li><strong>[8.7] German Staff Operations（德军总参谋部行动）</strong>：永久移除 1 个 Off-Map 的 Resources 标记 → 得 <strong>1 个 Reserve Action</strong>；逐个使用，可见效果再决定。受 Current Event 卡对 Offensive 的限制约束。</li><li><strong>[8.8] Asia Korps（#30）</strong>：得标记，可在任意后续回合（含到达当回合）对某战线所有 Offensive <strong>+1 DRM 一回合</strong>。</li></ul>
+<hr>
+<h2 id="h2-10">8. 皇帝会战 Kaiserschlacht ([9.0])</h2>
+<ul><li><strong>触发</strong>：card #46 出现 → 放 Kaiserschlacht 标记于回合流程图底部提示框，此后<strong>每回合</strong>此阶段必须进行。</li><li><strong>过程</strong>：每回合对 Western Front 打<strong>未战过的编号最小</strong>的 Kaiserschlacht 战役标记（共 6 张，编号 1–6）。标记版式：<strong>国旗 + 国旗下方红色骰子面(=编号) + 右下角白色大数字(=BV)</strong>；规则原文 "numbered <strong>!</strong> to <strong>^</strong>" 即骰子面 1→6（私有字形 <code>!=1,@=2,#=3,$=4,%=5,^=6</code>）。编号 1–6 = 德3 / 德3 / 法4 / 英4 / 美5 / 美5（详见 <code>04</code> §2）。用 Western Front 的 Resources（+1 DRM/个）与 War Weariness（−1）修正。</li><li>6 战全打完并归入各结果框后，每回合掷骰决定<strong>重打哪一张</strong>（重算结果）。</li><li><strong>结束</strong>：游戏结束，或 6 张标记全在同一 Victories 或全在 Defeats 框时，移除标记。</li></ul>
+<hr>
+<h2 id="h2-11">9. 国家意志 National Will ([10.0])</h2>
+<p>每回合结算：<code>National Will = Victories 框数 − Defeats 框数 − 同盟国控制的 Strategic Sites 数</code>（忽略 Stalemates）。</p>
+<ul><li>将标记放 Turkish National Will track 对应格（≥+5 放 5+ 格）。</li><li>若 <strong>&lt; −3</strong> → 立即 <strong>Crushing Defeat（惨败）</strong>（§10.1.3）。</li></ul>
+<hr>
+<h2 id="h2-12">10. 胜利与失败 ([11.0])</h2>
+<h3 id="h3-13">即时失败（三种）</h3>
+<ol><li><strong>强闯海峡成功</strong>（§6.4 / §10.1.1）：British Fortitude 未被降到 0 即抵达君堡 → Crushing Defeat（惨败）。</li><li><strong>战线攻入君士坦丁堡</strong>（§7.6 / §10.1.2）：按「未翻开的卡数 − 当前 National Will」查表定战败等级：<br>- ≤1 惨胜 Pyrrhic Victory｜2–10 战略僵局 Strategic Stalemate｜11–25 小败 Marginal Defeat｜26–35 战略失败 Strategic Defeat｜≥36 惨败 Crushing Defeat</li><li><strong>国家意志崩溃</strong>（&lt; −3）→ Crushing Defeat（惨败）（§10.1.3）。</li></ol>
+<h3 id="h3-14">获胜（唯一途径：撑过所有卡）</h3>
+<p>终局按 <strong>Victory Points（VP）</strong> 定级：</p>
+<ul><li>VP = 各在盘战线所在格编号之和 + 终局 National Will 实际值（可超 +5；负值则减）</li><li>奖励 VP：<strong>+2</strong> 若高加索战线因俄国革命未入场；<strong>+1</strong> 若曾尝试强闯海峡并被击退</li><li>等级：≤10 战术胜利 Tactical｜11–19 小胜 Marginal｜20–24 战役胜利 Operational｜25–28 战略胜利 Strategic｜≥29 国际胜利 International</li></ul>
+<hr>
+<h2 id="h2-15">11. 可选规则 ([12.0]，共 13 条；带 &#42; 为 Designer's Choice）</h2>
+<div class="tbl"><table><thead><tr><th>编号</th><th>名称</th><th>类型</th><th>要点</th></tr></thead><tbody><tr><td>12.1</td><td>Flanking the Gaza-Beersheba Line</td><td>Handicap</td><td>同盟国控 Tafilah(阿拉伯 3 格) 时西奈自动过要塞 Attrition；胜则 +1 VP</td></tr><tr><td>12.2</td><td>The Historical Game</td><td>Neutral</td><td>按 #1–#49 数字顺序打</td></tr><tr><td>12.3&#42;</td><td>Military Intelligence</td><td>Advantage</td><td>情报局在 Turkey 框时，对 1 格战线 Offensive +1 DRM（非 +2）</td></tr><tr><td>12.4&#42;</td><td>Arab Feints</td><td>Handicap</td><td>阿拉伯军在 3 格或更低时，须先攻阿拉伯军才能攻西奈</td></tr><tr><td>12.5</td><td>Lenin</td><td>Neutral</td><td>移除俄国革命随机性，可控高加索战线降级/撤出</td></tr><tr><td>12.6</td><td>Additional German Assistance</td><td>Advantage</td><td>新牌堆首卡揭示时免费得 1 Resources 标记</td></tr><tr><td>12.7</td><td>Persian Intervention</td><td>Advantage</td><td>可向 Persia Coup 框投 Resources，触发波斯干预检定</td></tr><tr><td>12.8</td><td>Mustafa Kemal</td><td>Advantage</td><td>每局最多 3 次，某 Offensive +1 DRM（历史限制：加里波利撤离前仅限该战线）</td></tr><tr><td>12.9</td><td>Capital Resilience</td><td>Advantage</td><td>君堡被陆军进入不自动败，改为回 1 格 + Victory 转 Defeat</td></tr><tr><td>12.10</td><td>Forcing the Narrows Redux</td><td>Handicap</td><td>允许第二次强闯；U 艇早到则起始 Fortitude 降为 3</td></tr><tr><td>12.11</td><td>British Submarines</td><td>Handicap</td><td>#9 触发，每回合末免费攻击英潜艇，失败则移除 1 Resources</td></tr><tr><td>12.12</td><td>Basra Landing</td><td>Advantage</td><td>美索不达米亚单位起始离盘，首次前进时放 Basra</td></tr><tr><td>12.13</td><td>Cannibalizing Narrows Artillery</td><td>Advantage</td><td>行动前移除 1 个已放 Gun Emplacement → 该 Offensive +1 DRM</td></tr></tbody></table></div>
+<blockquote><p>本剧本默认<strong>不含可选规则</strong>，以核心机制开局；可选规则在创建对局时勾选。</p></blockquote>
+<hr>
+<h2 id="h2-16">12. 卡牌索引（规则书中被引用的卡）</h2>
+<p>下列卡在规则正文被引用并描述机制。</p>
+<div class="tbl"><table><thead><tr><th>卡号</th><th>名称 / 作用（规则引用处）</th></tr></thead><tbody><tr><td>#1</td><td>Intelligence Bureau for the East（获得东方情报局标记，放 Turkey 框）</td></tr><tr><td>#3</td><td>红圈事件：将 Mid-Day 卡洗入抽牌堆</td></tr><tr><td>#5</td><td>Coup in India（印度政变）</td></tr><tr><td>#6</td><td>Coup in Persia（波斯政变）</td></tr><tr><td>#7</td><td>Turkish Minelaying（可免费放 1 Minefield）</td></tr><tr><td>#8</td><td>Forcing the Narrows（强闯海峡）</td></tr><tr><td>#9</td><td>Armenian Volunteer Units（触发 British Submarines 可选规则 12.11）</td></tr><tr><td>#11</td><td>Gallipoli Invasion（摧毁 Seddulbahir Gun Emplacement）</td></tr><tr><td>#14</td><td>German U-Boats in the Mediterranean（U 艇标记入 Narrows；使 #8 跳过；之后禁放 Narrows 防御）</td></tr><tr><td>#21</td><td>Coup in Afghanistan（阿富汗政变）</td></tr><tr><td>#22</td><td>Fortification Gaza-Beersheba（西奈 4 格要塞）</td></tr><tr><td>#23</td><td>红圈事件 + Sinai Pipeline（将 Dusk 卡洗入；建成免西奈 Attrition）</td></tr><tr><td>#24</td><td>Gallipoli Evacuation（加里波利撤离）</td></tr><tr><td>#30</td><td>Asia Korps（亚洲军团标记，Offensive +1 DRM）</td></tr><tr><td>#34</td><td>Yildirim（闪电，3 标记抵消前进）</td></tr><tr><td>#35</td><td>Provisional Government（俄国临时政府）</td></tr><tr><td>#41</td><td>War Weariness（战争疲态，−1 DRM）</td></tr><tr><td>#43</td><td>Bolshevik Revolution（布尔什维克革命）</td></tr><tr><td>#46</td><td>Kaiserschlacht（触发皇帝会战）</td></tr></tbody></table></div>
+
+<hr>
+<a class="top" href="#toc">↑ 目录</a>
+<p class="foot">内容以规则书原文与辅助卡第 1 页为准。</p>
+</body>
+</html>

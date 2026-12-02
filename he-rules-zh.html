@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>哈布斯堡的月蚀 · 中文规则</title>
+<style>
+body{margin:0;padding:18px 22px;background:whitesmoke;color:#1a1a1a;
+ font-family:"Microsoft YaHei","PingFang SC",sans-serif;font-size:14px;line-height:1.75}
+main{max-width:920px;margin:0 auto;background:#fff;border:1px solid #000;padding:16px 22px}
+h1{font-size:22px;margin:0 0 4px;border-bottom:2px solid #000;padding-bottom:6px}
+h2{font-size:17px;margin:22px 0 6px;border-bottom:1px solid #999;padding-bottom:3px}
+h3{font-size:15px;margin:14px 0 4px}
+p{margin:6px 0}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:13px}
+th,td{border:1px solid #999;padding:4px 7px;text-align:left;vertical-align:top}
+th{background:gainsboro}
+code{background:#eee;padding:0 3px}
+.note{background:#fffdf3;border:1px solid #999;padding:8px 10px;margin:10px 0}
+.warn{color:#7a5a00}
+ul{margin:6px 0;padding-left:22px}
+.small{font-size:12px;color:#555}
+</style>
+</head>
+<body><main>
+<h1>哈布斯堡的月蚀 · 中文规则</h1>
+<p class="small">Hapsburg Eclipse（Victory Point Games，设计 Darren Lemke，2013）· 单人 States of Siege 类兵棋。<br>
+规则编号沿用原书，便于回查。</p>
+<div class="note"><b>阅读提示</b>：卡名以英文原文为准，附中文对照译文；事件正文为中文译文，英文原文附在卡面下方。可选规则 [13.0] 七条见第 12 节，创建对局时勾选。</div>
+
+<h2>1. 游戏概览与组件</h2>
+<p>玩家执掌 1914–1918 年的奥匈帝国。五条协约国战线（Polish / Carpathian / Romanian / Balkan / Italian）从外围沿轨道向 Vienna 推进；帝国内部还有 Czechs / Croats / Hungarians 三条民族忠诚轨道，任一民族滑到 Revolt* 都会削弱攻势并计入国家意志。</p>
+<ul>
+<li>50 张事件卡：Morning 15 / Mid-Day 16 / Dusk 19，编号 #1–#50。</li>
+<li>National Will 轨道 −5 ~ 5+，最左另有 "Less = Defeat" 格（≤ −6 即败）。</li>
+<li>War Status 四级：Mobilization → Expanded War → Total War → Great War。</li>
+<li>三条离屏战区盒：Western、Naval、Eastern / Near East；另有 Serbian / Miscellaneous 类战斗。</li>
+</ul>
+
+<h2>2. 初始设置 [3.0]</h2>
+<table><tr><th>项目</th><th>初值</th></tr>
+<tr><td>Polish 战线</td><td>5 号格 Brest-Litovsk，Plehve 面 BV3（在盘）</td></tr>
+<tr><td>Carpathian 战线</td><td>6 号格 Rovno，Brusilov 面 BV4（在盘）</td></tr>
+<tr><td>Romanian / Italian / Balkan</td><td>暂置一旁，分别由 #22 / #15 / #17 入场</td></tr>
+<tr><td>Przemyśl 要塞</td><td>3/3，放 Carpathian 4 号格</td></tr>
+<tr><td>National Will</td><td>0</td></tr>
+<tr><td>民族忠诚</td><td>三族均在最右 Loyal 格（本电子版记 3/3）</td></tr>
+<tr><td>牌堆</td><td>仅 Morning 15 张洗混；Mid-Day / Dusk 分开放置，后续洗入</td></tr>
+<tr><td>War Status</td><td>Mobilization</td></tr>
+</table>
+<p>各战线初始 BV：<b>Polish 3 / Carpathian 4 / Romanian 2(Prezan) / Italian 2(Cadorna) / Balkan 2(Sarrail)</b>。变值上限：Romanian 2→4（Averescu）、Italian 2→3（Diaz）、Balkan 2→4（d'Esperey）。</p>
+
+<h2>3. 行动顺序 [4.0]：每回合 8 阶段</h2>
+<table><tr><th>#</th><th>阶段</th><th>内容</th></tr>
+<tr><td>1</td><td>Headline 头条</td><td>翻开 Draw Pile 顶牌，作为本回合事件卡</td></tr>
+<tr><td>2</td><td>Event Resolution 事件结算</td><td>结算卡面事件（离屏战斗、入场、加牌、标记等）</td></tr>
+<tr><td>3</td><td>Army Movement 军队移动</td><td>按卡面推进 / 后退各激活战线；进 Vienna(0) 立即败</td></tr>
+<tr><td>4</td><td>Loyalty Adjustment 忠诚调整</td><td>卡面指定民族做忠诚检定；三族全叛立即败</td></tr>
+<tr><td>5</td><td>Action 玩家行动</td><td>用卡授予的 Actions 发动攻势 / 调资源 / 提升忠诚 / 加固要塞 / 大撤退</td></tr>
+<tr><td>6</td><td>Kaiserschlacht 皇帝会战</td><td>标记触发后每回合打一次西线离屏战 [10.0]</td></tr>
+<tr><td>7</td><td>Fortress Reduction 要塞削弱</td><td>Carpathian 在 Przemyśl 之前则要塞降 1 级</td></tr>
+<tr><td>8</td><td>National Will 国家意志</td><td>结算 NW；≤ −6 立即败</td></tr>
+</table>
+
+<h2>4. 事件卡与时段 [5.0]</h2>
+<p>卡面符号严格按行动顺序执行。War Status 右移到 <b>Expanded War</b> 洗入 Mid-Day 卡，移到 <b>Great War</b> 洗入 Dusk 卡（与剩余 Draw Pile 洗混）。电子版按卡表明文：#15 → Expanded War；#17、#22 各右移 1 格。</p>
+
+<h2>5. 事件结算 [6.0]</h2>
+<h3>5.1 离屏战斗 [6.2]</h3>
+<p>掷一骰：该 Theater 盒内每 1 枚 Resources <b>+1 DRM（上限 +2）</b>；War Weariness（#45）生效则 <b>−1</b>。修正后与战斗 BV 比较：<b>&lt; BV 或自然 1 → Defeat</b>；<b>= BV → Stalemate</b>；<b>&gt; BV 或自然 6 → Victory</b>。DRM 战斗后不移除。</p>
+<h3>5.2 杂项 / 塞尔维亚战斗 [6.3]</h3>
+<p>Miscellaneous（绿标）与 Serbian（酒红标）<b>不能用 Resources 修正</b>，其余同 [6.2]，仍受 War Weariness −1。特伦蒂诺（#26）有地理修正：Italian 在 Udine(3) 之后（更靠维也纳）每格 +1，在 Udine 之前每格 −1。</p>
+<table><tr><th>战斗</th><th>战区</th><th>BV</th><th>战斗</th><th>战区</th><th>BV</th></tr>
+<tr><td>Tannenberg</td><td>Eastern</td><td>2</td><td>Gallipoli</td><td>Near East</td><td>3</td></tr>
+<tr><td>Lodz</td><td>Eastern</td><td>3</td><td>Ctesiphon</td><td>Near East</td><td>3</td></tr>
+<tr><td>Mons</td><td>Western</td><td>4</td><td>Palestine</td><td>Near East</td><td>5</td></tr>
+<tr><td>Nivelle</td><td>Western</td><td>3</td><td>Falklands</td><td>Naval</td><td>5</td></tr>
+<tr><td>Passchendaele</td><td>Western</td><td>4</td><td>Dogger Bank</td><td>Naval</td><td>4</td></tr>
+<tr><td>Cer</td><td>Serbian</td><td>5</td><td>Otranto</td><td>Naval</td><td>4</td></tr>
+<tr><td>Drina</td><td>Serbian</td><td>3</td><td>Danube Flotilla</td><td>Naval</td><td>4</td></tr>
+<tr><td>Belgrade</td><td>Serbian</td><td>4</td><td>Lettow-Vorbeck</td><td>Misc</td><td>2</td></tr>
+<tr><td>Trentino</td><td>Misc</td><td>3</td><td colspan="3" class="small">卡↔命名战斗按同名匹配</td></tr>
+</table>
+
+<h2>6. 军队移动 [7.0]</h2>
+<ul>
+<li><b>[7.1]</b> 未上场的战线忽略 Advance 指令；<b>[7.2]</b> 不得退过轨道最高编号格。</li>
+<li><b>[7.3] Przemyśl 要塞</b>：不挡路，控制权不因越过而转移；要塞在场时攻击处于 1/2/3 格的 Carpathian <b>+1 DRM</b>。Carpathian 在 Przemyśl 之前（1–3 格）→ 第 7 阶段降 1 级；降到 0 = Destroyed。占据该格在 NW 计算中算 <b>两个</b> Strategic Site（有条件）。</li>
+<li><b>[7.4] Bulgarian Trench Line</b>：Balkan 从 5(Salonika) 推进到 4(Veles) 时需掷骰；越过 Veles 且回合结束仍在其外，或抽到 #48 且 Balkan 不在 Salonika，则移除壕沟。触发条件：掷骰 <b>&lt; Balkan BV</b>。</li>
+<li><b>[7.5] Isonzo River Line</b>：Italian 从 3(Udine) 推进到 2(Gorizia) 需掷骰 <b>&lt; Front BV</b> 才发生。</li>
+<li><b>[7.6] Radio Intercepts</b>：#06 得 3 枚；军队移动阶段每枚可取消 Romanian / Italian / Polish / Carpathian 的一次 Advance（<b>不可用于 Balkan</b>），每战线每回合最多 1 枚。</li>
+<li><b>[7.7] Strategic Sites</b>：Debrecen(1) / Budapest(×2，Carpathian 与 Romanian 共享) / Przemyśl(×2，有条件) / Bucharest(1)。联军控制其所占格及编号更高的所有格。Vienna 不是 Site。</li>
+<li><b>[7.8]</b> 任一战线进入 0 格 Vienna → 立即判负 [12.1.2]。</li>
+</ul>
+
+<h2>7. 民族忠诚 [8.0]</h2>
+<p>三条轨道各 4 格，最右 Loyal、最左 Revolt*。NIR：Czechs <b>4</b> / Croats <b>3</b> / Hungarians <b>2</b>（规则书明文）。检定掷骰 <b>≤ NIR → 左移一格</b>，&gt; NIR 无影响，无 DRM。忠诚调整阶段不能提升忠诚，只能用 Action Points [9.6]。</p>
+<p>卡面 "Random" → 掷骰 1–3 Czechs / 4–5 Croats / 6 Hungarians；"All" 三族各检一次；被指定民族已 Revolt 则级联到下一档（Czech→Croat→Hungarian→Czech）。</p>
+<table><tr><th>Revolt</th><th>军事效果（Action 阶段有效）</th></tr>
+<tr><td>Czech</td><td>对 Polish / Carpathian 攻势 −1 DRM</td></tr>
+<tr><td>Croat</td><td>对 Balkan / Italian 攻势 −1 DRM；Italian / Balkan 推进尝试 −1 DRM（实物核对）</td></tr>
+<tr><td>Hungarian</td><td>对 Romanian / Carpathian 攻势 −1 DRM</td></tr>
+<tr><td>Bulgarian Entry</td><td>对 Romanian 攻势 +1 DRM（实物核对）</td></tr>
+</table>
+<p>三族同时 Revolt → 立即惨败 [12.1.1]；每个 Revolt 在 NW 阶段算 1 个 Defeat。</p>
+
+<h2>8. 玩家行动 [9.0]</h2>
+<ul>
+<li><b>[9.1]</b> DRM 累加，可 &lt;1 或 &gt;6；<b>自然 1 必败、自然 6 必胜</b>；各类 DRM 不跨类生效。</li>
+<li><b>[9.2] 攻势</b>：耗 1 Action，指定 Front 掷骰 + DRM；<b>&gt; BV</b> 成功使其后退 1 格（不可推出地图）。Italian 在 3(Udine) / 5(Piave) 格攻势耗 <b>2 Actions</b>。German Aid（#35，3 枚）每 Action 阶段每 Front 花 1 枚 <b>+2 DRM</b>；Mackensen（#16，5 枚）每攻势花 1 枚<b>掷两骰取优</b>（同回合不可用于不同 Front）。</li>
+<li><b>[9.3]</b> 每回合对某 Front 的攻势次数无上限。</li>
+<li><b>[9.4] Great Retreat</b>：War Status ≥ Expanded War 时，耗 2 Actions 或 1 离屏 Resource 永久移除 Polish；把 1 个 Victory 移入 Defeats，Polish 每超前 Brest-Litovsk 一格再把 1 个 Victory 移入 Stalemates；放 Russian Retreat 标记。之后 Polish 永不重入。</li>
+<li><b>[9.5] 调配资源</b>：2 Actions 放 1 枚 Resources 入 Western / Naval / Eastern 任一盒；每盒 ≤2，全局 ≤6，不可在盒间转移。</li>
+<li><b>[9.6] 提升忠诚</b>：1 Action 掷骰 <b>≥ NIR</b> 则右移一格，不超过 Loyal。</li>
+<li><b>[9.7] 加固 Przemyśl</b>：2 Actions 或 1 German Staff Operation 升 1 级（≤3）；Carpathian 占据 Przemyśl 或其前格时不合格。</li>
+<li><b>[9.8] German Staff Operations</b>：永久移除 1 枚盒内 Resources → 得 1 个额外 Reserve Action。</li>
+</ul>
+
+<h2>9. 皇帝会战 [10.0]</h2>
+<p>#42 抽出后放标记，之后每回合第 6 阶段打一次西线离屏战，对手为编号最小的未战标记；六战全打完后每回合掷骰决定重打哪一枚。六标记 BV 依次为 <b>德3 / 德3 / 法4 / 英4 / 美5 / 美5</b>。六标记全在同一盒（全 Victory / 全 Defeat）则游戏结束；全 Stalemates 持续重打。</p>
+
+<h2>10. 国家意志 [11.0]</h2>
+<p><code>NW = Victories − Defeats − 叛乱民族数 − 联军控制的 Strategic Sites 数</code>（忽略 Stalemates）。NW ≤ −6 立即判负 [12.1.3]。</p>
+
+<h2>11. 胜负与计分 [12.0]</h2>
+<p><b>三种即时败北</b>：三族全叛 [12.1.1] / 任一战线进 Vienna [12.1.2] / NW 崩溃 [12.1.3]。</p>
+<p><b>撑过全部卡</b>：VP = 各 Front 所占格编号之和（已移除者按其最高格计）+ 最终 NW + 每族距 Revolt 每格 +1。≤8 战术胜利 / 9–17 边际 / 18–22 战役 / 23–30 战略 / 31+ 国际胜利。</p>
+<p><b>Vienna 陷落败级</b>：<code>未翻开卡数 − NW + 每叛乱民族 +1（上限 2）</code>。≤3 惨胜 / 4–13 战略僵持 / 14–28 边际失败 / 29–39 战略失败 / 40+ 毁灭性失败。</p>
+
+<h2>12. 可选规则 [13.0]（创建页勾选，默认全关）</h2>
+<p>规则书 [13.0] 只列七条、未分条编号；下表 13.1–13.7 为本电子版为便于对照所加，类型 Handicap / Advantage / Neutral 沿用规则书标注。默认全不勾 = 核心规则局；勾选项会写进对局日志与「ⓘ 说明」。</p>
+<table>
+<tr><th>#</th><th>名称</th><th>类型</th><th>电子版实现</th></tr>
+<tr><td>13.1</td><td>The Historical Game</td><td>Neutral</td><td>50 张按编号 #1→#50 顺序打出，不洗混；War Status 加牌节点不再洗入 Mid-Day / Dusk，直接按编号顺延（[5.0] 的三时段门槛在此规则下被绕过）。</td></tr>
+<tr><td>13.2</td><td>Coalition Victory / Defeat</td><td>Neutral</td><td>皇帝会战六战全 Victory → 以 Coalition Victory 结束；六战全 Defeat → 以 Coalition Defeat 结束（与 [10.0] 的全同盒结束同一触发，仅改定级文案）。</td></tr>
+<tr><td>13.3</td><td>War Weariness（Handicap）</td><td>Handicap</td><td>所有 [8.1] 忠诚检定与 [9.6] 忠诚提升尝试 −1 DRM。与卡 #45 放置的 War Weariness 标记（离屏战斗 −1）是两回事，可叠加。</td></tr>
+<tr><td>13.4</td><td>Treaty of Spa（Handicap）</td><td>Handicap</td><td>「Kaiserschlacht Begins」(#42) 或「Peace Feelers」(#43) 抽出后，本局不可再使用 German Aid 标记（按钮不再出现，强制使用会被拒绝并写日志）。</td></tr>
+<tr><td>13.5</td><td>Emergency Aid（Advantage）</td><td>Advantage</td><td>国家意志阶段若将因 NW ≤ −6 崩溃，弹待决：耗 1 枚离屏 Resources 放入 Victories 盒（NW +1）以避免失败；仍不足时可继续使用，资源耗尽即判负。仅在「此举否则将败」时出现。</td></tr>
+<tr><td>13.6</td><td>Przemyśl Must Hold（Handicap）</td><td>Handicap</td><td>要塞一旦 Destroyed，Przemyśl 两枚 Strategic Site 标记全作 Defeats（记 2 个 Defeat），且本局不可再加固；该格此后不再计入 NW 的 Strategic Sites（避免与 Defeats 重复扣减）。陷落前仍可按 [9.7] 加固。</td></tr>
+<tr><td>13.7</td><td>Fair Weather Friends</td><td>Neutral</td><td>National Will &lt; −3 时 [8.1] 忠诚检定与 [9.6] 提升尝试 −1 DRM；NW &gt; 3 时 +1 DRM。按触发时的当前 NW 判定。</td></tr>
+</table>
+<p class="small">可选规则编号 13.1–13.7 为本电子版为便于对照所加，规则书 [13.0] 只列条目、未分条编号。</p>
+
+<h2>13. 本版处理约定</h2>
+<ul>
+<li><b>#48 循环</b>：推进 Balkan 1 格 → 给 1 AP → 若该行动未能击退 Balkan 则重复，上限 20 次。</li>
+<li><b>卡号口径</b>：一律以 #1–#50 为准。</li>
+<li><b>卡名与译文</b>：卡名以英文原文为准；事件正文为中文译文，英文原文附在卡面下方。</li>
+</ul>
+</main></body>
+</html>

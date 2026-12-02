@@ -1,0 +1,47 @@
+--- _work/bak/会话6-前/client.js	2026-11-14 17:27:00.261846800 +0800
++++ test-server/web/common/client.js	2026-11-14 17:39:47.189467300 +0800
+@@ -722,7 +722,7 @@
+ 				role.element.classList.remove("present")
+ 		if (view) {
+ 			view.actions = null
+-			on_update()
++			if (typeof on_update === "function") on_update()
+ 		}
+ 		show_toolbar_button("Reconnect", function (evt) {
+ 			reconnect_play()
+@@ -748,7 +748,7 @@
+ 			document.getElementById("prompt").textContent = arg
+ 			if (view) {
+ 				view.actions = null
+-				on_update()
++				if (typeof on_update === "function") on_update()
+ 			}
+ 			break
+ 
+@@ -805,7 +805,7 @@
+ 
+ 		case "presence":
+ 			for (let role of roles)
+-				role.element.classList.toggle("present", arg.includes(role.role))
++				role.element.classList.toggle("present", arg != null && typeof arg.includes === "function" && arg.includes(role.role))
+ 			break
+ 
+ 		case "state":
+@@ -997,7 +997,7 @@
+ 		button.addEventListener("click", callback)
+ 		document.getElementById("actions").prepend(button)
+ 	}
+-	if (view.actions && view.actions[verb] && view.actions[verb].includes(noun)) {
++	if (view.actions && view.actions[verb] && typeof view.actions[verb].includes === "function" && view.actions[verb].includes(noun)) {
+ 		button.hidden = false
+ 	} else {
+ 		button.hidden = true
+@@ -1052,7 +1052,7 @@
+ 	// Reset action list here so we don't send more than one action per server prompt!
+ 	if (noun !== undefined) {
+ 		let realnoun = Array.isArray(noun) ? noun[0] : noun
+-		if (view.actions && view.actions[verb] && view.actions[verb].includes(realnoun)) {
++		if (view.actions && view.actions[verb] && typeof view.actions[verb].includes === "function" && view.actions[verb].includes(realnoun)) {
+ 			view.actions = null
+ 			send_message("action", [ verb, noun, game_cookie ])
+ 			return true

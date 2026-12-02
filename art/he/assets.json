@@ -1,0 +1,9 @@
+{
+  "scenario": "he",
+  "board": "board.png",
+  "board_size": [900, 581],
+  "board_source": "哈布斯堡的月蚀/版图/新地图.png（实物扫描，唯一权威坐标源）",
+  "card_images": false,
+  "unit_images": false,
+  "note": "HE 卡面图与计数器贴图尚未导出，界面以文本卡 + CSS 算子呈现；不臆造素材。城市格心坐标见 he-data.js BOARD.fronts。"
+}

@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第一次吉哈德 · 玩家辅助卡（中文）</title>
+<style>
+:root{--paper:#fffdf8;--ink:#1b1b1b;--muted:#5c564c;--line:#9a9384;--soft:#f3efe2}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0 auto;padding:28px 20px 72px;max-width:920px;background:var(--paper);color:var(--ink);
+  font:16px/1.78 "Songti SC","Source Han Serif SC","Noto Serif CJK SC","Source Han Serif CN","STSong","SimSun",serif}
+h1,h2,h3{font-family:"PingFang SC","Microsoft YaHei","Source Han Sans SC","Noto Sans CJK SC",sans-serif;line-height:1.35}
+h1{font-size:25px;margin:0 0 18px;padding-bottom:8px;border-bottom:2px solid var(--ink)}
+h2{font-size:19px;margin:34px 0 12px;padding-bottom:5px;border-bottom:1px solid var(--line)}
+h3{font-size:16.5px;margin:22px 0 8px}
+p{margin:9px 0}
+strong{font-weight:700}
+em{font-style:normal;color:#7a4a00}
+code{font-family:"Cascadia Mono",Consolas,"Courier New",monospace;font-size:.92em;background:var(--soft);
+  padding:0 3px;border-radius:2px;word-break:break-all}
+hr{border:0;border-top:1px solid var(--line);margin:26px 0}
+blockquote{margin:12px 0;padding:7px 13px;border-left:3px solid #b9a887;background:#f8f5ea;color:#333}
+blockquote p{margin:5px 0}
+blockquote ul,blockquote ol{margin:5px 0 5px 20px}
+ul,ol{margin:9px 0;padding-left:26px}
+li{margin:4px 0}
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:13px 0;border:1px solid var(--line);background:#fff}
+table{border-collapse:collapse;min-width:100%;font-size:14.5px;line-height:1.55}
+th,td{border:1px solid #a9a294;padding:5px 8px;vertical-align:top;word-break:break-word}
+.tbl table td:first-child{min-width:78px}
+th{background:var(--soft);font-weight:700;white-space:nowrap}
+tbody tr:nth-child(even){background:#fbf9f2}
+#toc{columns:2;column-gap:28px;border:1px solid var(--line);background:#faf7ee;padding:10px 16px 12px;margin:20px 0 8px}
+#toc h2{column-span:all;font-size:16px;margin:2px 0 8px;border:0;padding:0}
+#toc ol{margin:0;padding-left:20px}
+#toc li{break-inside:avoid;margin:2px 0}
+#toc .toc-l1{font-weight:700;margin-top:7px;list-style:none;margin-left:-18px}
+#toc .toc-l2{padding-left:6px}
+#toc .toc-l3{padding-left:22px;font-size:.94em}
+#toc a{color:#1b3a5c;text-decoration:none}
+#toc a:hover{text-decoration:underline}
+a.top{position:fixed;right:14px;bottom:14px;z-index:9;display:inline-block;padding:7px 11px;
+  border:1px solid var(--line);background:#fffdf8;color:#333;text-decoration:none;font-size:13px;
+  font-family:"PingFang SC","Microsoft YaHei",sans-serif;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+a.top:hover{background:var(--soft)}
+.foot{margin-top:42px;padding-top:10px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+@media screen and (max-width:820px){
+  body{padding:18px 12px 64px;font-size:15.5px}
+  #toc{columns:1}
+  .tbl table{min-width:640px}
+  .tbl.wide table{min-width:760px}
+  table{font-size:13.5px}
+  a.top{right:8px;bottom:8px}
+}
+@media print{
+  @page{size:A4;margin:16mm 14mm}
+  body{max-width:none;padding:0;font-size:10.5pt;line-height:1.62;background:#fff}
+  #toc{columns:2;background:#fff}
+  a.top{display:none}
+  .tbl{overflow:visible;border:0}
+  table{font-size:9pt;min-width:0!important;width:100%}
+  .tbl.wide table{font-size:8.3pt}
+  th,td{padding:3px 4px}
+  h1,h2,h3{break-after:avoid}
+  tr,blockquote,#toc li{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<h1>第一次吉哈德（The First Jihad）· 玩家辅助卡（中文）</h1>
+<blockquote><p><strong>版本与选用说明（重要）</strong>本册收录两份来源不同、适用范围也不同的官方辅助卡：</p>
+<ul><li><strong>甲 = 原厂 Play Aid v1.1（2021-06-18，4 页）</strong>，标题为 <em>Advanced Game Sequence of Play</em>，即<strong>进阶游戏</strong>行动顺序，另含通用设置、裁决速查与胜负计分。</li><li><strong>乙 = vmod 内置 Player Aid Cards（2020 版，2 张图）</strong>，为<strong>基础游戏</strong>行动顺序 + 基础游戏设置 + 命中表 [7.2]。</li></ul>
+<p><strong>版本口径</strong>：<code>规则书》辅助卡》基础卡</code>。冲突处按此优先级定案，逐项结论见下方「版本口径裁决」。甲乙译文忠实各自原卡、不篡改；<strong>上桌采用值以裁决表为准</strong>。</p>
+<p><strong>依据</strong>：The First Jihad 官方玩家辅助卡（Play Aid v1.1, 2021-06-18）与规则书（Living Rules 2020-04-28）。<strong>术语</strong>沿用中文规则译名对照表；数值、AP 花费、格位一律照原卡。第 3 页的具名事件裁决见《事件描述卡》中译，此处只译符号与索引。版权：The First Jihad © 2020 Madison / Emri / White Dog Games。</p></blockquote>
+<hr>
+<nav id="toc"><h2>目录</h2><ol class="toc-list"><li class="toc-l2"><a href="#h2-1">版本口径裁决</a></li><li class="toc-l3"><a href="#h3-2">A. 真冲突 —— 按优先级定案</a></li><li class="toc-l3"><a href="#h3-3">B. 基础 / 进阶模式差异 —— 分别适用，不统一</a></li><li class="toc-l3"><a href="#h3-4">C. 规则书未给细节 → 按优先级下移到辅助卡 v1.1</a></li><li class="toc-l1"><a href="#h1-5">甲、原厂 Play Aid v1.1（2021-06-18）· 进阶游戏</a></li><li class="toc-l2"><a href="#h2-6">一、行动顺序（第 1–2 页）</a></li><li class="toc-l3"><a href="#h3-7">A. 事件阶段 (6.0)</a></li><li class="toc-l3"><a href="#h3-8">B. 伊斯兰之家阶段 (18.0)</a></li><li class="toc-l3"><a href="#h3-9">C. 阿拉伯阶段 (7.0)</a></li><li class="toc-l3"><a href="#h3-10">玩家攻击 (9.0)</a></li><li class="toc-l3"><a href="#h3-11">D. 行动阶段 (8.0)</a></li><li class="toc-l3"><a href="#h3-12">E. 回合结束阶段 (14.0)</a></li><li class="toc-l2"><a href="#h2-13">二、事件符号与裁决速查（第 3 页）</a></li><li class="toc-l2"><a href="#h2-14">三、进阶规则速查（第 4 页）</a></li><li class="toc-l3"><a href="#h3-15">巴格特 Baqt (16.3)</a></li><li class="toc-l3"><a href="#h3-16">圣战 Jihads (17.6)</a></li><li class="toc-l3"><a href="#h3-17">休战 Truce (22.0)</a></li><li class="toc-l3"><a href="#h3-18">大帝 Great King (16.5)</a></li><li class="toc-l3"><a href="#h3-19">叛乱 Revolt (16.4)</a></li><li class="toc-l3"><a href="#h3-20">叙利亚强度 Syrian Strength (17.2)</a></li><li class="toc-l3"><a href="#h3-21">坚定穆斯林土地 (10.5)</a></li><li class="toc-l3"><a href="#h3-22">胜负 Victory &amp; Defeat (5.0)</a></li><li class="toc-l2"><a href="#h2-23">四、游戏设置 Setup (3.1)（第 4 页）</a></li><li class="toc-l1"><a href="#h1-24">乙、vmod 内置 2020 版辅助卡 · 基础游戏</a></li><li class="toc-l2"><a href="#h2-25">卡一 · 行动顺序 [4.1]</a></li><li class="toc-l3"><a href="#h3-26">A. 事件阶段（6.0）</a></li><li class="toc-l3"><a href="#h3-27">B. 伊斯兰之家阶段（18.0）</a></li><li class="toc-l3"><a href="#h3-28">C. 阿拉伯阶段（7.0）</a></li><li class="toc-l3"><a href="#h3-29">D. 行动阶段（8.0）</a></li><li class="toc-l3"><a href="#h3-30">E. 回合结束阶段（14.0）</a></li><li class="toc-l3"><a href="#h3-31">F. 下一回合开始（14.11）</a></li><li class="toc-l2"><a href="#h2-32">卡二 · 游戏设置 [3.1] 与 命中表 [7.2]</a></li></ol></nav>
+<h2 id="h2-1">版本口径裁决</h2>
+<blockquote><p><strong>优先级：<code>规则书</code>（吉哈德规则.pdf / Living Rules 2020-04-28） ＞ <code>辅助卡</code>（Play Aid v1.1, 2021-06-18） ＞ <code>基础卡</code>（vmod 2020 Player Aid Cards）</strong></p></blockquote>
+<p><strong>执行规则</strong></p>
+<ol><li>规则书有明文 → 以规则书为准，辅助卡 / 基础卡与之抵触处不采用。</li><li>规则书未给细节 → 以辅助卡 v1.1 为准。规则书 <strong>[3.1]</strong>「游戏设置：见玩家帮助卡」、<strong>[4.1]</strong>「详细流程：见玩家帮助卡」、<strong>[16.1]</strong>（新国家列于 Player Aid Card 的 Game Setup）已把设置与详细流程<strong>明确转授</strong>给辅助卡，此时辅助卡即规则书口径的延伸。</li><li>前两者皆无 → 才参考基础卡。</li><li><strong>基础 / 进阶模式差异不强行统一</strong>：规则书 [16.1] 明确非洲、高加索两路径为进阶才加入，故路径数、伊斯兰标记数、穆斯林海军起始面等属模式差异，按各自模式分别采用。</li><li>甲乙译文忠实各自原卡、不篡改；上桌采用值以本表为准。</li></ol>
+<h3 id="h3-2">A. 真冲突 —— 按优先级定案</h3>
+<div class="tbl wide"><table><thead><tr><th>项目</th><th>规则书（最高优先级）</th><th>甲 v1.1</th><th>乙 基础卡</th><th><strong>上桌采用值</strong></th><th>依据</th></tr></thead><tbody><tr><td>红色事件 / 红星卡</td><td>[3.2.1] <strong>基础游戏把红星卡当普通卡处理</strong>；进阶游戏取出另置，待「正统引导之军」事件加入绿牌堆</td><td>黑红事件均生效；设置取 ★ 卡</td><td>基础游戏忽略红色事件</td><td><strong>基础游戏红色事件生效（当普通卡用）；进阶游戏取出另置</strong>。乙卡「忽略红色事件」不采用</td><td>规则书 [3.2.1]</td></tr><tr><td>回合流程 / B 阶段</td><td>[4.0] A 事件 → B 阿拉伯 → C 行动 → D 回合结束；伊斯兰之家属进阶 [18.0]</td><td>进阶顺序含 B (18.0)</td><td>B 印为「伊斯兰之家 <strong>(18.0)</strong>」但置于事件与阿拉伯之间</td><td><strong>基础四阶段按 [4.0]</strong>；乙卡 B 阶段在基础局<strong>不执行</strong>（原卡编号本就是 18.0，早前中文误录 8.0 已改；「位置在事件与阿拉伯之间」属原卡排版，不影响基础局）</td><td>规则书 [4.0]、[18.0]</td></tr><tr><td>地中海路径大城堡</td><td>[7.4] 例明写「Carthage 有一座 4 强度大城堡」；[8.8.2] 拜占庭首都可重建于迦太基</td><td>Carthage</td><td><strong>Carthage</strong>（原图实读，见下注）</td><td><strong>迦太基 Carthage</strong>（三源一致，无冲突）</td><td>规则书 [7.4] 例、[8.8.2]；vmod 卡二 v1/v2 原图</td></tr><tr><td>希腊舰队起始面</td><td>[12.1] 开局 <strong>+1</strong> 面，抽卡 #17 翻 +3</td><td>+1 面</td><td>「+ 桨帆船」面</td><td><strong>+1 面</strong>（旧卡「+ 桨帆船」为同面旧称）</td><td>规则书 [12.1]</td></tr><tr><td>胜负 OP 计分</td><td>[5.2] 已有完整计分（含叙利亚强度修正）</td><td>有</td><td>无</td><td><strong>两种模式都按规则书 [5.2] 计分</strong>；基础卡未印不等于无计分</td><td>规则书 [5.2]</td></tr><tr><td>事件符号含义</td><td>[6.2] 转授《事件描述卡》；[4.1] 转授玩家帮助卡</td><td>▲/●/▣/←</td><td>私有字形</td><td><strong>两版一致，无冲突</strong>：▲=行动阶段、●=回合结束阶段、▣=加叙利亚强度、←=小国左移（仅编号 8.0/14.0 → D/E）</td><td>规则书 [6.2]、[4.1]、两卡原图</td></tr></tbody></table></div>
+<h3 id="h3-3">B. 基础 / 进阶模式差异 —— 分别适用，不统一</h3>
+<div class="tbl"><table><thead><tr><th>项目</th><th>基础游戏</th><th>进阶游戏</th><th>说明</th></tr></thead><tbody><tr><td>路径数 / 麦加伊斯兰标记</td><td>4 条路径 / <strong>4 枚</strong></td><td>6 条路径 / <strong>6 枚</strong></td><td>规则书 [16.1]：非洲、高加索路径为进阶才加入；甲是进阶卡故写 6 枚</td></tr><tr><td>穆斯林海军起始面</td><td>「激活」（2020 版《事件描述卡》注：基础游戏始终活跃）</td><td>「无穆斯林海军」，耶路撒冷 / 亚历山大皈依后翻激活</td><td>规则书 [21.1] 属进阶章节；基础游戏不适用该条</td></tr><tr><td>阶段 B（伊斯兰之家）</td><td>不执行</td><td>执行 (18.0)</td><td>规则书 [4.0] / [18.0]</td></tr><tr><td>命中表详略</td><td>[7.2.1]/[7.2.2] 增减项 + 伊斯兰抵消地形</td><td>甲册「计算命中 / 施加命中」流程（含犹太人、军区、叙利亚强度修正）</td><td>两版为不同详略度速查，<strong>规则书 [7.2] 为准</strong></td></tr><tr><td>▲ / ● 事件推迟结算</td><td>有</td><td>有</td><td>规则书体系一致，仅符号形状不同</td></tr></tbody></table></div>
+<h3 id="h3-4">C. 规则书未给细节 → 按优先级下移到辅助卡 v1.1</h3>
+<div class="tbl"><table><thead><tr><th>项目</th><th><strong>上桌采用值</strong></th><th>依据</th></tr></thead><tbody><tr><td>大马士革起始算子</td><td>拜占庭军队 + 基督教大马士革 + 穆贾希丁（部落面）</td><td>规则书 [3.1] 转授 → 甲册「四、游戏设置」</td></tr><tr><td>Cyprus 起始格</td><td>「希腊」面、<strong>-1</strong> 格</td><td>同上（规则书 [13.2] 未写起始格）</td></tr><tr><td>波斯永生军起始面</td><td><strong>+2</strong> 面</td><td>同上（规则书 [9.5.1]/[12.2] 未写起始面）</td></tr><tr><td>牌堆首卡 / 末卡</td><td>绿 #1、黄 #13、红 #25、黑 #37；末卡 #50</td><td>规则书 [3.3.1]/[3.3.2] 有明文，与甲册一致</td></tr><tr><td>其余设置（各路径军队 / 城堡 / 首都 / 难民、技能轨、小国、神佑）</td><td>以甲册「四、游戏设置」为准</td><td>规则书 [3.1]、[16.1] 转授</td></tr></tbody></table></div>
+<blockquote><p><strong>符号体系</strong>：<strong>▲ = 行动阶段、● = 回合结束阶段、▣ = 加叙利亚强度、← = 小国左移一格</strong>；两版符号形状与含义完全相同，仅规则编号不同（8.0/14.0 → D/E）。</p></blockquote>
+<hr>
+<h1 id="h1-5">甲、原厂 Play Aid v1.1（2021-06-18）· 进阶游戏</h1>
+<h2 id="h2-6">一、行动顺序（第 1–2 页）</h2>
+<h3 id="h3-7">A. 事件阶段 (6.0)</h3>
+<ul><li>翻开顶端事件卡。</li><li>按自上而下顺序逐一结算每个事件。<strong>黑色与红色事件均生效</strong>。见《事件描述卡》(6.2)。</li><li><strong>▲ 事件</strong>在<strong>行动阶段 (D)</strong> 结算。</li><li><strong>● 事件</strong>在<strong>回合结束阶段 (E)</strong> 结算。（巴格特事件属 ● 事件。）</li><li><strong>在技能轨上调整行动点</strong><br>- 西方与东方战区按事件卡 (6.3) 获得行动点；若处于休战状态，则只获得 1 行动点。统治者可获得行动点的上限为其技能值 -1。<br>- 大帝获得 1 行动点，首回合除外。大帝最多可持有 6 行动点 (16.5)。<br>- 非洲路径与高加索路径各获得 1 行动点（不在技能轨上），除非处于<strong>完全巴格特</strong>状态。<br>- 若「基督教大马士革」标记位于大马士革、且大马士革由玩家控制，获得 <strong>2 枚紫色行动点标记</strong>。紫色行动点标记可用于任意路径 (6.3.3)。<br>- ⁕ 只要大马士革由玩家控制，这 2 枚紫色行动点标记<strong>每回合可在回合内任意时刻领取一次</strong>，不限此步骤 (21.2)。</li><li><strong>打破休战（可选）(22.4)</strong>：见休战 (22.0)、结束休战 (22.4)。</li></ul>
+<h3 id="h3-8">B. 伊斯兰之家阶段 (18.0)</h3>
+<p>自「伊斯兰法事件（#2）」发生、且「无伊斯兰法」标记被移除之后的<strong>下一回合起，每回合执行本阶段</strong>。投 <strong>2d6 并加上叙利亚强度 (17.2)</strong>，查地图上的伊斯兰之家表。效果细则：</p>
+<ul><li><strong>圣像 / 巴格特 (18.4)</strong>：若圣像棋子位于阿拉伯控制的土地，将其移出游戏。每条处于完全巴格特的路径获得 1 枚紫色行动点标记。</li><li><strong>哈瓦利吉派 N/S (18.6)</strong>：若任意处存在圣战，忽略此结果，改为执行<strong>马尔代特突袭</strong>。若指定路径（N = 帕提亚，S = 印度）上的伊斯兰标记为中断面，放置阿拉伯停止符 (15.5)；若未中断，翻到中断面。</li><li><strong>马尔代特突袭 (18.5)</strong>：若马尔代特难民棋子位于阿拉伯控制的土地，将伊斯兰标记翻到中断面。</li><li><strong>移动（摩尼教徒 / 马尔代特 / 帕西人移动）</strong>：若指定难民棋子位于阿拉伯控制的土地，将其朝<strong>远离麦加</strong>方向移动一块土地。</li><li><strong>扎布里斯坦 (18.3)</strong>：若地图上有波斯军队、或存在圣战，获得 1 枚红色行动点标记。若无圣战且扎布里斯坦标记在地图上为「桀骜」面，叙利亚强度 (17.2) <strong>-1</strong>。无论该标记状态如何，随后检查印度路径与帕提亚路径上的激活军队：<br>- 若两者都<strong>不在</strong>天涯海角，将扎布里斯坦标记翻到「桀骜」面。<br>- 若<strong>只有一个</strong>在天涯海角，翻到「归顺」面。<br>- 若<strong>两者都在</strong>天涯海角，移除扎布里斯坦标记。</li></ul>
+<h3 id="h3-9">C. 阿拉伯阶段 (7.0)</h3>
+<p>每条路径按<strong>逆时针</strong>顺序（自希腊路径起），依事件卡计算并施加命中。若路径上有<strong>阿拉伯停止符</strong>，忽略该路径——该路径上不发生任何阿拉伯活动。</p>
+<p><strong>计算命中</strong></p>
+<ul><li>黑色或红色数字为命中的基础值。</li><li><strong>F（菲特纳）</strong>：将伊斯兰标记翻到「中断」面。若该路径上有圣战，把阿拉伯停止符放在圣战标记上。</li><li><strong>F3</strong>：若该路径上有波斯军队，视为 <strong>3 次命中</strong>；若无波斯军队，视为菲特纳。</li><li>施加以下命中修正：<br>- 关联路径的<strong>小国 (13.1)</strong> 修正。<br>- <strong>+1</strong>：若入侵土地为穆斯林（含麦加），<strong>除非</strong>该土地含中断标记 (7.2.3)、或跨越山地通道 / 河流·海峡通道入侵 (7.2.2)。<br>- <strong>-1</strong>：若跨越<strong>山地通道</strong>入侵，且该土地非穆斯林或含中断标记 (7.2.3)。<br>- <strong>-2</strong>：若跨越<strong>河流 / 海峡通道</strong>入侵，且该土地非穆斯林或含中断标记 (7.2.3)。<br>- 若该路径上有<strong>穆贾希丁</strong>，加上叙利亚强度 (17.2)。<br>- <strong>+1</strong>：若入侵土地为麦加、或穆斯林首都大马士革，且麦加为「强大」。<br>- <strong>+1</strong>：若被入侵土地有「<strong>+1 犹太人</strong>」标记。<br>- <strong>-1</strong>：若被入侵土地有「<strong>-1 犹太人</strong>」标记。<br>- <strong>-1</strong>：若被入侵土地有<strong>军区 (Themes)</strong> 标记。</li></ul>
+<p><strong>施加命中 (7.4)</strong> — 可任意组合以下方式：</p>
+<ul><li>后退一块土地，吸收<strong>最多 2 次</strong>命中 (7.4.1)。</li><li>降低激活军队强度以吸收命中，采用以下之一 (7.3)：<br>- 将强大军队翻到虚弱面，吸收 1 次命中。<br>- 在虚弱军队上放置溃散标记，吸收 1 次命中。<br>- 若溃散军队因位于中立军队之上、或位于天涯海角而无法后退，将溃散标记翻到「受诅」面，吸收<strong>全部剩余</strong>命中。</li><li>若土地上有<strong>城堡</strong>，必须先摧毁 / 移除城堡，军队才能后退。吸收命中采用以下之一 (7.4.3.1)：<br>- 将军队置于城堡之下，吸收最多为城堡上所标数值的命中。<br>- 若军队在<strong>大城堡 (★★)</strong> 之下，翻到虚弱面以吸收<strong>最多 4 次</strong>命中。<br>- 若军队在<strong>小城堡 (★)</strong> 之下，移除城堡并后退一块土地以吸收<strong>最多 3 次</strong>命中；在后退的军队上放置受诅标记。<br>- ⁕ 城堡下的军队可以在把命中施加到城堡<strong>之前</strong>先承受命中。</li><li>若土地上有<strong>首都</strong>，必须先摧毁 / 移除首都，军队才能后退 (7.4.2)。吸收命中采用以下之一：<br>- 将首都翻到虚弱面，吸收 1 次命中。<br>- 移除虚弱首都，吸收 1 次命中。</li></ul>
+<p><strong>穆贾希丁</strong></p>
+<ul><li>若穆贾希丁位于被攻击的路径上，叙利亚强度 (17.2) <strong>-1</strong>。</li><li>若没有圣战，将穆贾希丁标记移到 <strong>Casbah（卡斯巴）</strong>。</li><li>若叙利亚强度降至 <strong>2</strong>，将穆贾希丁标记翻到「部落」面、移到 Casbah、并移除圣战标记（若有）。圣战结束。</li></ul>
+<h3 id="h3-10">玩家攻击 (9.0)</h3>
+<p>（第 1 页右栏，进阶游戏行动顺序的一部分）</p>
+<ul><li>指定要攻击的军队与被攻击的土地，然后计算并支付所需行动点：<br>- 若军队的<strong>军事心脏地带（马）</strong>&amp;#x4E3A;穆斯林 (21.5)，任何攻击<strong>恰好花费 2 行动点</strong>。<br>- 跨越<strong>普通或山地通道</strong>攻击花费 1 行动点。<br>- 跨越<strong>河流通道</strong>攻击花费 2 行动点。<br>- 跨越<strong>海峡通道</strong>攻击的行动点按塞浦路斯标记的位置决定。</li><li><strong>攻击限制</strong><br>- 麦加、以及作为伊斯兰首都的大马士革，<strong>永远不可被攻击</strong>。<br>- 溃散或受诅的军队不能攻击。<br>- 城堡下的军队只能攻击该城堡所在的土地，以移动到城堡之上。</li><li><strong>骰值修正</strong>：攻击前，玩家先决定是否使用神佑修正骰值。<br>- 若<strong>希腊舰队</strong>可用、且塞浦路斯标记位于 <strong>-1</strong> 格，希腊舰队可为西方战区任意攻击 <strong>+1</strong> (8.5.3)。花费 <strong>0</strong> 行动点，但把标记移到「已使用」格。不能支援柏柏尔人，除非其为天主教。<br>- 若<strong>波斯永生军</strong>可用，可为东方战区任意攻击加上其标面数值 (9.5.1)。花费 <strong>0</strong> 行动点，但移到「已使用」格。<br>- 若永生军在 <strong>+2</strong> 面且攻击失败，翻到 <strong>+1</strong> 面。<br>- 若永生军在 +2 面，玩家可选择只 +1；此时攻击失败不翻面。<br>- 支援<strong>非波斯</strong>军队时，永生军只能 +1。</li><li><strong>掷骰</strong><br>- 若军队为<strong>非宗教 (❂)</strong>，只投 <strong>1d6</strong>。<br>- 否则按被攻击土地的<strong>颜色</strong>判定其宗教；若土地处于未中断的伊斯兰标记之下，该土地为穆斯林。<br>- 若军队与被攻击土地<strong>宗教相同</strong>，只投 1d6。<br>- 若<strong>宗教不同</strong>，投 <strong>2d6 并去掉较高的一颗</strong>。<br>- 加上骰值修正。</li><li><strong>判定成败</strong><br>- 若修正后骰值 <strong>&gt; 军队数值</strong>，战斗获胜：军队朝麦加前进一块土地；若军队在城堡之下，则改为放到城堡之上。若该土地上有伊斯兰标记，翻到中断面。<br>- 若修正后骰值 <strong>≤ 军队数值</strong>，战斗失败，无事发生。</li><li><strong>劫掠</strong>：若<strong>虚弱</strong>军队赢得战斗，可选择劫掠——将军队翻到强大面，并在其上放置受诅标记。</li></ul>
+<h3 id="h3-11">D. 行动阶段 (8.0)</h3>
+<ul><li>每条路径按<strong>逆时针</strong>顺序（自希腊路径起）执行行动。</li><li>在行动点与单位允许范围内，任何行动都可<strong>多次</strong>执行。</li><li>若战区<strong>统一</strong> (8.2.1)，行动点可按任意顺序用于两条路径。</li><li>若战区<strong>分裂</strong> (8.2.2)，行动点必须按逆时针顺序花费，且<strong>至少 1 点</strong>须花在蛮族路径（无统治者的路径）。以下任一行动可满足此要求：蛮族军队攻击阿拉伯人 / 蛮族军队整备 / 在蛮族路径上执行海岸或骑兵突袭 / 影响与该蛮族路径相关的小国。</li></ul>
+<p><strong>可执行的行动（任意顺序，按标注支付行动点）</strong></p>
+<ol><li><strong>攻击阿拉伯军队</strong> (8.3, 9.0) — <strong>1–3 AP</strong>。执行方式见上文「玩家攻击 (9.0)」。</li><li><strong>整备军队</strong> (8.4) — <strong>1–2 AP</strong>。花 1 AP 将军队自虚弱翻到强大面，或移除溃散标记；军队带受诅标记时不可整备。若军队的<strong>宗教心脏地带（神庙）</strong>&amp;#x4E3A;穆斯林 (21.5)，整备花费 <strong>2 AP</strong>。</li><li><strong>塞浦路斯海战</strong> (8.5.1) — <strong>1 AP</strong>。花 1 AP 投 1d6 并施加修正：希腊舰队可用则加上其修正（+1 或 +3）并移到「已使用」盒；马尔代特人由玩家控制则 +1。若结果 <strong>≥6</strong>，塞浦路斯标记右移一格。</li><li><strong>海岸突袭</strong> (8.5.2) — <strong>1 AP</strong>。仅限希腊或地中海路径；若希腊舰队可用，移到「已使用」盒，花 1 AP 并将相应伊斯兰标记翻到中断面。</li><li><strong>骑兵突袭</strong> (8.6) — <strong>1 AP</strong>。仅限印度或帕提亚路径；若波斯永生军可用，移到「已使用」盒，花 1 AP 并将相应伊斯兰标记翻到中断面。</li><li><strong>建造或修复首都</strong> (8.8) — <strong>2 AP</strong>。修复首都并翻到强大面，或以虚弱面重建首都。限制：首都只能在被摧毁后重建；拜占庭首都只能在君士坦丁堡、罗马或迦太基（且该土地非穆斯林）重建；波斯首都只能在非穆斯林的<strong>琐罗亚斯德教</strong>土地重建。</li><li><strong>建造或修复城堡</strong> (8.7) — <strong>4 AP</strong>。建造小城堡 (★)，或修复大城堡 (★★) 并翻到强大面。限制：一块土地只能有一座城堡；行动点须由城堡所在的路径或战区支付；军队在城堡之下时不能修复大城堡；建造 / 修复所在地的<strong>统治者技能须 ≥5</strong>；大城堡被摧毁后，可先以小城堡面放置、日后再升级 / 修复；大城堡只能建在拜占庭控制的土地（上埃及与 Nisibis 除外）；小城堡不能建在非洲或高加索路径。</li><li><strong>安抚保加利亚</strong> (8.9) — <strong>1–2 AP</strong>。按保加利亚标记上所标数值，从西方战区支付行动点后，将其标记右移一格。</li><li><strong>安抚吐蕃</strong> (8.10) — <strong>1–2 AP</strong>。若摩尼教徒由玩家控制，花东方战区 1 AP 将吐蕃标记右移一格；否则按吐蕃标记上所标数值从东方战区支付后右移一格。</li><li><strong>索科特拉海战</strong> (8.11) — <strong>1 AP</strong>。从索科特拉标记所指路径花 1 AP，投 1d6 并施加修正：帕西人由玩家控制 <strong>+1</strong>；Adulis 由阿克苏姆控制 <strong>+1</strong>。若结果 <strong>≥6</strong>，索科特拉标记右移一格。</li><li><strong>购买战象</strong> (8.12) — <strong>1 AP</strong>。若印度路径上有波斯军队，花 1 AP 将永生军翻到 <strong>+2</strong> 面。</li><li><strong>打出 ▲ 事件</strong> (8.13)：见《事件描述卡》(6.2)。</li><li><strong>兑现背水一战标记</strong> (8.12)：花费该标记以获得收益。（原卡此处编号亦为 8.12，与上一项重复）</li><li><strong>通过贸易发送行动点</strong> (21.4.2)：行动点可沿<strong>开放</strong>的贸易路线，在任意两个战区（东、西、高加索、非洲）之间、顺时针或逆时针、跨任意距离发送。只有有统治者的战区能发送行动点；无统治者的战区视为蛮族，不能发送。蛮族战区收到的行动点<strong>只能立即用于整备军队</strong>；有统治者的战区可立即用于整备军队，或在统治者技能上限内加入其行动点总额。<br>- 贸易路线限制：<br>- 交易当下，路线两端均由玩家控制或由中立军队控制时，视为<strong>开放</strong>。<br>- <strong>本都贸易路线</strong>：可发送任意数量行动点。<br>- <strong>索科特拉贸易路线</strong>：可发送数量由索科特拉标记在轨道上的位置决定；若有限额，配额用尽后在此放置「贸易路线关闭」标记。<br>- <strong>丝绸之路</strong>：上限 1 行动点；用尽后放置「贸易路线关闭」标记。<br>- <strong>尼罗河贸易路线</strong>：上限 1 行动点；用尽后放置「贸易路线关闭」标记。</li></ol>
+<h3 id="h3-12">E. 回合结束阶段 (14.0)</h3>
+<p><strong>按以下顺序执行：</strong></p>
+<ol><li><strong>叙利亚复仇步骤</strong> (14.1, 17.4)：若存在圣战，<strong>跳过本步骤</strong>。否则：<br>- 按逆时针自希腊路径起检查每条路径。若有玩家军队位于 <strong>■ 土地</strong> (21.3)，将穆贾希丁标记放在该路径上最靠近麦加的土地。<br>- 若未放置穆贾希丁标记，再按同样方式检查每条路径：若有玩家军队位于<strong>坚定穆斯林土地</strong> (10.5)，将穆贾希丁标记放在该路径最靠近麦加的土地。<br>- ⁕ 有阿拉伯停止符的路径跳过。<br>- ⁕ 若 Vaspurakan 处于完全巴格特标记下，忽略之。</li><li><strong>移除诅咒步骤</strong> (14.2)：若军队上有受诅标记，移除该标记并执行：<br>- 若该路径上的伊斯兰标记未中断，将其朝<strong>远离麦加</strong>方向移动一块土地（不论该土地由谁控制）并翻到中断面；<strong>不能进入天涯海角或巴格特</strong>。<br>- 若该路径上的伊斯兰标记已中断且不在玩家控制下，翻回正面。<br>- ⁕ 柏柏尔军队位于柏柏尔叛乱状态盒内时，<strong>永不</strong>移除其受诅标记。</li><li><strong>皈依步骤</strong> (14.3)：每条路径各执行一次：<br>- 若伊斯兰标记未中断、且自该标记往远离麦加方向的下一块土地为阿拉伯控制；或该路径没有伊斯兰标记、而紧邻麦加的土地为阿拉伯控制——投 <strong>1d6</strong>。<br>- 若结果 <strong>≤ 该土地的叛教倾向值</strong>（左下角），则放置 / 推进伊斯兰标记到该土地。<br>- ⁕ 若新皈依土地上有圣像，移出游戏。<br>- ⁕ 若新皈依土地上有军区，取消该次皈依并将军区移出游戏。<br>- 若玩家控制坚定穆斯林土地 (10.5)，投 1d6；若结果为 <strong>6</strong>，将伊斯兰标记朝麦加后退一块土地。<br>- 若有<strong>里达</strong>事件，按《事件描述卡》(6.2) 执行。</li><li><strong>伊斯兰恢复步骤</strong> (14.4)：将所有中断的伊斯兰标记翻回正面，<strong>除非</strong>：<br>- 任意路径上穆贾希丁标记为「部落」面；<br>- 伊斯兰标记位于玩家控制的土地；<br>- 圣像标记位于玩家控制、且紧邻该伊斯兰标记的土地；<br>- 该伊斯兰标记所在路径上有阿拉伯停止符。</li><li><strong>巴黎与柏柏尔步骤</strong> (14.5)：若柏柏尔军队在柏柏尔叛乱状态盒、且法兰克军队在巴黎，对柏柏尔军队施加 <strong>1 次命中</strong>。若柏柏尔军队已受诅，将其移出游戏。</li><li><strong>投降步骤</strong> (14.6)：位于中立军队之上的任何军队移出游戏，该中立军队成为新的激活军队。<br>- 若被移除的是<strong>拜占庭</strong>军队，西方战区<strong>分裂</strong>，将西方行动点标记翻到「分裂」面。<br>- 若被移除的是<strong>波斯</strong>军队、但另一条路径上仍有波斯军队，东方战区<strong>分裂</strong>，将东方行动点标记翻到「分裂」面。<br>- 若被移除的是地图上<strong>最后一支</strong>波斯军队，波斯帝国崩溃：移除波斯沙阿、波斯首都、波斯永生军、波斯背水一战棋子；将麦加标记翻到「强大」面；在扎布里斯坦盒放置「桀骜」面的扎布里斯坦标记。</li><li><strong>圣像移动步骤</strong> (14.7)：若圣像棋子在可用神佑盒、或拜占庭控制的土地，可移动到一块拜占庭控制的土地，也可放回可用神佑盒。</li><li><strong>储蓄步骤</strong> (14.8)：若相应首都已不存在，技能轨上未花费的行动点作废。任何未花费的蓝色或红色行动点标记作废。<strong>大帝</strong>在此步骤中永不损失剩余行动点。移除所有「贸易关闭」标记。</li><li><strong>神佑恢复步骤</strong> (14.9)：将已使用的希腊舰队与波斯永生军放回可用盒。若有阿拉伯停止符，移除之。</li><li><strong>外交步骤</strong> (14.10)：<br>- <strong>贸易路线检查</strong><br>- <em>本都贸易路线</em>：若君士坦丁堡或 Balanjar 任一为阿拉伯控制，将希腊舰队标记翻到 <strong>+1</strong> 面 (12.1)。<br>- <em>索科特拉贸易路线</em>：若 Adulis 为阿拉伯控制、或非洲路径上有完全巴格特，将索科特拉标记翻到「印度路径」面；否则置于「非洲路径」面。<br>- <strong>穆斯林海军状态检查</strong>：若本回合耶路撒冷或亚历山大皈依伊斯兰，将穆斯林海军状态盒中的标记翻到「穆斯林海军激活」面。<br>- <strong>大马士革状态检查</strong>：若本回合大马士革皈依伊斯兰，将基督教大马士革标记翻到「伊斯兰首都」面。叙利亚人自此<strong>激活</strong>，克尔白标记可放入麦加。大马士革视为麦加的延伸，<strong>不可被攻击或突袭</strong>，并在施加命中时获得「麦加强大」加成。<br>- <strong>休战检查</strong>：若事件卡上有休战事件，见《事件描述卡》(6.2) 中相应的休战事件。<br>- <strong>圣战重定向检查</strong>：<br>- 若单线圣战的目标路径上、或交替圣战的两条路径上<strong>都没有</strong>目标帝国军队，圣战结束：移除圣战标记，穆贾希丁标记移到 Casbah。<br>- 若交替圣战<strong>只有一条</strong>路径上没有目标帝国军队，将圣战标记翻到「单线」面，并把穆贾希丁移到有目标帝国军队的那条路径。<br>- 若交替圣战<strong>两条</strong>路径上都有目标帝国军队，将穆贾希丁标记移到另一条路径，除非圣战标记上有阿拉伯停止符；若有，移除之。<br>- <strong>巴格特决议</strong>：若事件卡上有巴格特事件，按《事件描述卡》(6.2) 的巴格特条目结算。</li></ol>
+<blockquote><p>v1.1 未单列「F. 下一回合开始」步骤；基础游戏卡的 F 步骤见下文乙·卡一。</p></blockquote>
+<hr>
+<h2 id="h2-13">二、事件符号与裁决速查（第 3 页）</h2>
+<ul><li><strong>▲ 事件</strong>在<strong>行动阶段 (D)</strong> 结算。</li><li><strong>● 事件</strong>在<strong>回合结束阶段 (E)</strong> 结算。（巴格特事件属 ● 事件。）</li><li><strong>▣</strong> 将所标数值加到<strong>叙利亚强度</strong>，见叙利亚强度 (17.2)。</li><li><strong>🡄</strong> 将指定<strong>小国</strong>标记<strong>左移一格</strong> (13.0)。例外：<br>- 后接 "if" 短语时，仅当指定土地为阿拉伯控制才移动标记。<br>- 塞浦路斯的移动仅在<strong>穆斯林海军激活</strong>时发生 (21.1)。<br>- 若君士坦丁堡为阿拉伯控制、或拜占庭军队位于君士坦丁堡城堡之下，保加利亚的移动<strong>方向反转（右移）</strong> (13.3)。</li></ul>
+<p>第 3 页其余部分为《事件描述卡》(6.2) 的<strong>具名事件裁决速查</strong>（BAQT 至 TIBET BADASS/BUDDHIST 等），此处不重复。符号口径：<strong>▲=行动阶段、●=回合结束阶段、▣=叙利亚强度、←=小国左移</strong>，两版一致。</p>
+<hr>
+<h2 id="h2-14">三、进阶规则速查（第 4 页）</h2>
+<h3 id="h3-15">巴格特 Baqt (16.3)</h3>
+<ul><li><strong>巴格特：非洲</strong> 影响努比亚军队；<strong>巴格特：高加索</strong> 影响亚美尼亚军队。</li><li>若相应军队位于旗标土地（🏳 或 🏳🏳），可签订巴格特。玩家<strong>可以无代价拒绝</strong>签订。</li><li>相应军队在 <strong>🏳</strong> 土地 → 可签订<strong>完全巴格特</strong>；在 <strong>🏳🏳</strong> 土地 → 可签订<strong>部分巴格特</strong>。</li><li><strong>完全巴格特 (16.3.2)</strong>：在 🏳 土地放置「完全」面朝上的巴格特标记；将相应军队放入未上场棋子盒；把更远处的军队（非洲路径的阿克苏姆、高加索路径的可萨）翻到虚弱面。<br>- 该路径上<strong>不发生命中与行动</strong>。<br>- 该路径<strong>不收集也不花费</strong>行动点，且行动点不能发送往 / 接收自该路径。</li><li><strong>部分巴格特 (16.3.3)</strong>：在 🏳🏳 土地放置「部分」面朝上的巴格特标记；将相应军队放入未上场棋子盒；把更远处的军队（阿克苏姆 / 可萨）移到 🏳🏳🏳 土地。<br>- 更远处的军队成为<strong>激活军队</strong>。<br>- 伊斯兰标记<strong>不能越过或移动到</strong>巴格特标记之上。</li><li>若指定路径上的旗标土地为穆斯林，<strong>不能签订巴格特</strong> (16.3.1)，忽略该事件。巴格特于回合结束阶段的外交步骤 (14.10) 签订。</li></ul>
+<h3 id="h3-16">圣战 Jihads (17.6)</h3>
+<ul><li><strong>开始圣战 (17.6.1)</strong>：结束任何其他圣战（不论位置）。若没有目标帝国军队，则不发生圣战。若与目标帝国处于休战，结束该休战（见休战 22.0、结束休战 22.4）。</li><li><strong>单线圣战 (17.6.2)</strong>：在圣战状态盒放置「单线」圣战标记；把穆贾希丁标记放在目标路径的第一块土地。</li><li><strong>交替战线圣战 (17.6.2)</strong>：若该战区两条路径上都有目标帝国军队，放置「交替战线」标记；否则放置「单线」标记并按单线圣战处理。对波斯的交替圣战始于<strong>帕提亚路径</strong>，对拜占庭的始于<strong>希腊路径</strong>。把穆贾希丁标记放在目标路径的第一块土地。</li></ul>
+<h3 id="h3-17">休战 Truce (22.0)</h3>
+<ul><li>将处于休战状态帝国的统治者翻到「休战」面；该帝国每回合<strong>只获得 1 行动点</strong>；<strong>不能攻击阿拉伯人</strong>；<strong>可照常发动突袭</strong>（拜占庭为海上突袭，波斯为骑兵突袭）；拜占庭可发动塞浦路斯海战，波斯在索科特拉标记位于「印度路径」面时可发动索科特拉海战；该帝国<strong>忽略两条路径上的阿拉伯命中</strong>。</li><li><strong>结束休战 (22.4)</strong>：将统治者翻回非休战面；若波斯仍存续，将麦加棋子翻到「虚弱」面。若玩家在事件阶段结束时主动打破休战，还要：叙利亚强度 (17.2) <strong>+1</strong>；并从事件卡获得行动点。</li></ul>
+<h3 id="h3-18">大帝 Great King (16.5)</h3>
+<ul><li>移除技能轨上现有的任何大帝，其全部行动点作废——即使新大帝位于同一路径，或玩家因完全巴格特而选择不放置大帝，亦然。</li><li>将新大帝以相应面、按标示的行动点放在西方行动点轨上。</li><li>大帝的行动点可花在相应路径的激活军队上，即使那是拜占庭驻军。</li><li>大帝可用于在完全巴格特的路径上引发叛乱（见《事件描述卡》的「叛乱」条目）。</li><li>若大帝出现在有<strong>部分巴格特</strong>的路径，其加成适用于该路径的激活军队（阿克苏姆或可萨）。</li></ul>
+<h3 id="h3-19">叛乱 Revolt (16.4)</h3>
+<ul><li><strong>叛乱：非洲</strong> 影响努比亚军队；<strong>叛乱：高加索</strong> 影响亚美尼亚军队。</li><li><strong>完全巴格特下的叛乱 (16.4.1)</strong>：玩家<strong>可以选择忽略</strong>。若选择叛乱并打破巴格特，叛乱军队以强大面放在 🏳 土地，成为该路径的激活军队；在西方技能轨放置「叛乱路径」面朝上、带 <strong>3 行动点</strong>的大帝。</li><li><strong>部分巴格特下的叛乱 (16.4.2)</strong>：玩家<strong>不能忽略</strong>。若激活军队在 🏳🏳 土地或更靠近麦加，把叛乱军队放在该土地、被替换的军队移到 🏳🏳🏳 土地；叛乱军队成为激活军队；同样放置带 3 行动点的大帝。</li><li><strong>无巴格特时的叛乱 (16.4.4)</strong>：放置带 3 行动点的大帝；<strong>仅当叛乱军队已是该指定路径的激活军队时</strong>才可执行。</li></ul>
+<h3 id="h3-20">叙利亚强度 Syrian Strength (17.2)</h3>
+<ul><li>叙利亚强度等于克尔白棋子的数值；加减叙利亚强度时相应调整克尔白棋子。克尔白棋子放在麦加。</li><li>叙利亚强度 <strong>&gt; 2</strong> 时，将穆贾希丁标记翻到「叙利亚人」面。</li><li>叙利亚强度 <strong>= 2</strong> 时，将穆贾希丁标记翻到「部落」面，并移除麦加的克尔白棋子。</li></ul>
+<h3 id="h3-21">坚定穆斯林土地 (10.5)</h3>
+<p>坚定穆斯林土地 = 伊斯兰标记与麦加之间、但<strong>不含</strong>伊斯兰标记所在格的任何土地。坚定穆斯林土地<strong>始终视为穆斯林</strong>，无论该路径上的伊斯兰标记是否中断。</p>
+<h3 id="h3-22">胜负 Victory &amp; Defeat (5.0)</h3>
+<ul><li><strong>突然死亡失败 (5.1)</strong>：若拜占庭军队被迫从罗马撤退，游戏立即结束，按下方 <strong>56+ OP</strong> 判定结果。</li><li><strong>计分 (5.2)</strong>：抽到事件卡 <strong>#50</strong> 时游戏结束。结局分（OP）计算：<br>- 累加有伊斯兰标记的土地中<strong>棕色圆圈内的数字</strong>。<br>- 加上阿拉伯控制土地的总数（每块土地 1 OP）。<br>- 按各小国轨道上其标记所在格的数值（+1 / 0 / -1）加减。<br>- <strong>减去</strong>（中立军队同样计入）：<br>- 方形土地上每支强大军队 <strong>3</strong>（含中立）<br>- 方形土地上每支虚弱军队 <strong>2</strong>（含中立）<br>- 方形土地上每支溃散军队 <strong>1</strong>（含中立）<br>- 天涯海角土地上每支强大军队 <strong>1</strong>（含中立）<br>- 剩余城堡上的数值<br>- 每个强大首都 <strong>2</strong>、每个虚弱首都 <strong>1</strong><br>- 再按<strong>叙利亚强度</strong>加减 OP：</li></ul>
+<div class="tbl wide"><table><thead><tr><th>叙利亚强度</th><th>8</th><th>7</th><th>6</th><th>5</th><th>4</th><th>3</th><th>2</th></tr></thead><tbody><tr><td>OP 修正</td><td>+20</td><td>+15</td><td>+10</td><td>+5</td><td>0</td><td>-5</td><td>-10</td></tr></tbody></table></div>
+<p>- <strong>结果对照</strong>：</p>
+<div class="tbl"><table><thead><tr><th>OP 合计</th><th>结局</th></tr></thead><tbody><tr><td>≤ -15</td><td>伊斯兰仍是域外小教派</td></tr><tr><td>-14 ~ 0</td><td>伊斯兰被局限在其控制的少数地区</td></tr><tr><td>1 ~ 15</td><td>伊斯兰成为重要的地区性宗教</td></tr><tr><td>16 ~ 25</td><td>伊斯兰成为中东的主导宗教</td></tr><tr><td>26 ~ 40</td><td>中东、印度与欧洲大部皈依伊斯兰</td></tr><tr><td>41 ~ 55</td><td>伊斯兰成为世界主导宗教</td></tr><tr><td>56+</td><td>伊斯兰成为全人类普世宗教</td></tr></tbody></table></div>
+<hr>
+<h2 id="h2-23">四、游戏设置 Setup (3.1)（第 4 页）</h2>
+<ul><li>取出 <strong>★ 事件卡</strong>置于一旁。取出各彩色牌堆的<strong>首张卡</strong> (3.3.1) 与<strong>最终卡 #50</strong> (3.3.2)，然后分别洗各牌堆，再把首张卡与最终卡放回相应位置。牌堆首卡：绿 <strong>#1</strong>、黄 <strong>#13</strong>、红 <strong>#25</strong>、黑 <strong>#37</strong>。</li><li>在版图上放置标记。所有军队、首都与城堡在可行时起始为<strong>强大</strong>面。</li></ul>
+<div class="tbl"><table><thead><tr><th>路径</th><th>土地</th><th>起始算子</th></tr></thead><tbody><tr><td>希腊路径</td><td>Damascus（大马士革）</td><td>拜占庭军队、基督教大马士革、穆贾希丁（部落面朝上）</td></tr><tr><td></td><td>Jerusalem（耶路撒冷）</td><td>拜占庭小城堡、马尔代特难民</td></tr><tr><td></td><td>Constantinople（君士坦丁堡）</td><td>拜占庭首都、拜占庭大城堡</td></tr><tr><td>地中海路径</td><td>Alexandria（亚历山大）</td><td>拜占庭军队叠放在拜占庭小城堡之上</td></tr><tr><td></td><td><strong>Carthage（迦太基）</strong></td><td>拜占庭大城堡</td></tr><tr><td></td><td>Tingitana</td><td>总督区军队</td></tr><tr><td></td><td>Hispania</td><td>西哥特军队</td></tr><tr><td></td><td>Aquitaine</td><td>法兰克军队</td></tr><tr><td>非洲路径</td><td>Upper Egypt（上埃及）</td><td>拜占庭驻军</td></tr><tr><td></td><td>Nobatia</td><td>努比亚军队</td></tr><tr><td></td><td>Adulis</td><td>阿克苏姆军队</td></tr><tr><td>印度路径</td><td>Khuzestan</td><td>波斯军队</td></tr><tr><td></td><td><strong>Yezd</strong></td><td>帕西人难民</td></tr><tr><td></td><td>Sindh</td><td>普拉提哈拉军队（Pratihara）</td></tr><tr><td>帕提亚路径</td><td>Ctesiphon（泰西封）</td><td>波斯军队、波斯首都、摩尼教徒难民</td></tr><tr><td></td><td>Transoxiana</td><td>索格迪军队</td></tr><tr><td></td><td><strong>Kushiññe</strong></td><td>中国军队</td></tr><tr><td>高加索路径</td><td>Nisibis</td><td>拜占庭驻军</td></tr><tr><td></td><td>Vaspurakan</td><td>亚美尼亚军队</td></tr><tr><td></td><td>Balanjar</td><td>可萨军队</td></tr></tbody></table></div>
+<p><strong>其他标记</strong></p>
+<ul><li><strong>技能轨</strong>：拜占庭皇帝在 <strong>6</strong>，波斯沙阿在 <strong>4</strong>，东西方行动点标记均在 <strong>零</strong>。拜占庭与波斯的背水一战标记以「<strong>+2 AP</strong>」面朝上。</li><li><strong>麦加</strong>：麦加「虚弱」标记，以及 <strong>6 枚</strong>伊斯兰标记。</li><li><strong>拜占庭宗教</strong>：非分裂面，置于「东正教」格。</li><li>柏柏尔军队置于柏柏尔叛乱状态盒；穆斯林海军以「无穆斯林海军」面置于穆斯林海军状态盒；克尔白棋子置于未上场棋子盒；「无伊斯兰法」标记置于伊斯兰之家表上。</li><li><strong>小国</strong>：Cyprus「希腊」面朝上、置于 <strong>-1</strong> 格；Bulgars「温顺」面朝上、<strong>+0</strong> 格；Tibet「强悍」面朝上、<strong>+0</strong> 格；Socotra「非洲路径」面朝上、<strong>+0</strong> 格。</li><li><strong>神佑</strong>：圣像、希腊舰队（<strong>+1</strong> 面朝上）、波斯永生军（<strong>+2</strong> 面朝上）置于可用神佑盒。</li></ul>
+<hr>
+<h1 id="h1-24">乙、vmod 内置 2020 版辅助卡 · 基础游戏</h1>
+<blockquote><p>来源：<code>WDG-FirstJihad-v1.1 - 副本/images/cht_PAC1-SoPv2.JPG</code>（行动顺序）与 <code>cht_PAC2-Setupv2.JPG</code>（设置 + 命中表）。<strong>适用于基础游戏</strong>；与甲册的差异见文首「版本口径裁决」。</p>
+
+<blockquote><p>⚠️ <strong>本卡以下 2 处经裁决不采用</strong>（<code>规则书》辅助卡》基础卡</code>，详见文首 A 表）——译文照录原卡以便核对，但<strong>上桌请勿照做</strong>：</p>
+<ol><li>卡一 A-2「基础游戏中忽略红色事件」→ 按规则书 [3.2.1]，基础游戏红星卡<strong>当普通卡处理（生效）</strong>。</li><li>卡一 B「伊斯兰之家阶段 (18.0)」的<strong>执行条件</strong> → 按规则书 [4.0]，基础游戏为 A 事件 → B 阿拉伯 → C 行动 → D 回合结束；伊斯兰之家仅进阶 [18.0] 执行（原卡此处编号本就是 18.0，早前误录为 8.0，已改）。</li></ol>
+<p>其余基础游戏专属内容（4 条路径 / 4 枚伊斯兰标记、穆斯林海军「激活」起始面、[7.2.1]/[7.2.2] 命中表）属<strong>模式差异</strong>，基础游戏仍按本卡执行。<strong>命中表数值以本节表格为准。</strong></p></blockquote>
+<h2 id="h2-25">卡一 · 行动顺序 [4.1]</h2>
+<p><strong>The First Jihad – 玩家辅助卡 – [4.1] 详细行动顺序</strong></p>
+<h3 id="h3-26">A. 事件阶段（6.0）</h3>
+<p>翻开抽牌堆顶的一张卡，将其正面朝上放入<strong>激活牌堆</strong>。作为激活牌堆顶的卡，该事件卡成为你本回合要解决的新的「当前事件」：</p>
+<ol><li>按卡上自上而下的顺序逐一结算每个事件。各事件的细则见单独的《事件卡表》（6.2）。<strong>但：</strong></li><li>在基础游戏中，<strong>忽略红色事件</strong>。</li><li>▲ 事件留到<strong>行动阶段（D）</strong>稍后结算。</li><li>● 事件留到<strong>回合结束阶段（E）</strong>稍后结算。</li><li>清点<strong>行动点（6.1）</strong>：取自命中与行动玫瑰图中央的六边形，分别清点西方与东方战区的行动点。<br><em>高加索路径与非洲路径各获得 1 行动点（16.1）。</em></li><li>打破一项<strong>休战（22.4）</strong>。</li></ol>
+<h3 id="h3-27">B. 伊斯兰之家阶段（18.0）</h3>
+<p>投 <strong>2d6 并加上叙利亚强度</strong>，应用结果。<strong>仅在进阶游戏中执行此阶段，且须满足「无伊斯兰法（沙里亚）标记」（6.2）已被移除。</strong></p>
+<h3 id="h3-28">C. 阿拉伯阶段（7.0）</h3>
+<p>使用命中与行动玫瑰图的<strong>外环六边形</strong>，计算并对每条路径施加相应数量的<strong>阿拉伯命中</strong>。流程见卡二背面的 [7.2.1]。按<strong>逆时针</strong>顺序逐条路径进行（7.1.1）：</p>
+<ul><li>希腊路径（王冠标记）</li><li>地中海路径</li><li>非洲路径</li><li>印度路径</li><li>帕提亚路径</li><li>高加索路径</li><li>若某条路径上有<strong>菲特纳（Fitna，F 或 F3）</strong>，见 7.1.2。</li><li>若某条路径上有<strong>阿拉伯停止符</strong>，见 7.1.2。</li><li>在<strong>基础游戏</strong>中（仅限），若对应某条路径的六边形里是<strong>红色数字</strong>，取该数字并外加一次骰值（1d6）；总和构成该路径命中的基础值。</li><li>（在<strong>进阶游戏</strong>中，将红色数字视为普通的黑色数字；不再外加骰值。）</li></ul>
+<h3 id="h3-29">D. 行动阶段（8.0）</h3>
+<p>玩家现在可以执行以下任意或全部行动，其中多数需要花费行动点。在每条路径上的行动按<strong>逆时针</strong>顺序进行（8.1）：</p>
+<ul><li>希腊路径 &#42;</li><li>地中海路径 &#42;</li><li>非洲路径</li><li>印度路径 &#42;&#42;</li><li>帕提亚路径 &#42;&#42;</li><li>高加索路径</li></ul>
+<p>&#42; 若拜占庭帝国同时控制希腊路径与地中海路径，则西方战区<strong>统一</strong>，所有地中海路径的行动可与希腊路径行动<strong>同时进行</strong>（8.2.1）。&#42;&#42; 若波斯帝国同时控制帕提亚路径与印度路径，则东方战区<strong>统一</strong>，所有帕提亚路径的行动可与印度路径行动<strong>同时进行</strong>（8.2.1）。</p>
+<p><strong>玩家行动（不分先后顺序）：</strong></p>
+<ol><li>攻击阿拉伯军队（8.3；9.0）= 花费 <strong>1 / 2 / 3</strong> 行动点。</li><li>整备一支虚弱或溃散的军队（8.4）= <strong>1</strong> 行动点。</li><li>希腊针对塞浦路斯的海上战斗（8.5.1）= <strong>1</strong> 行动点。</li><li>希腊海岸突袭（8.5.2）= <strong>1</strong> 行动点。</li><li>希腊两栖登陆（8.5.3）= <strong>0</strong> 行动点。</li><li>波斯骑兵突袭（8.6）= <strong>1</strong> 行动点。</li><li>建造或修复城堡（8.7）= <strong>4</strong> 行动点。</li><li>建造或修复首都（8.8）= <strong>2</strong> 行动点。</li><li>安抚保加利亚（8.9）= <strong>1 或 2</strong> 行动点。</li><li>安抚吐蕃（8.10）= <strong>1 或 2</strong> 行动点。</li><li>索科特拉海上战斗（8.11）= <strong>1</strong> 行动点。</li><li>从印度购买战象（8.12）= <strong>1</strong> 行动点。</li><li>结算当前事件卡上的 ▲ 事件（8.13）。</li><li>兑现「背水一战」棋子（8.14）以换取 <strong>2</strong> 行动点，<strong>或</strong>将统治者技能值 <strong>+1</strong>。</li><li>花费奖励行动点（8.15）。</li><li>在贸易中花费行动点（21.4.2）。</li></ol>
+<h3 id="h3-30">E. 回合结束阶段（14.0）</h3>
+<blockquote><p>※ 原卡此处<strong>只列 10 个步骤标题</strong>；下面各步的细节是据规则书 [14.1]–[14.10] 补注的，便于上桌，不属于原卡文字。</p></blockquote>
+<ol><li><strong>叙利亚复仇步骤</strong>（14.1；17.4）：检查绿框与坚定穆斯林土地。</li><li><strong>移除诅咒步骤</strong>（14.2）。</li><li><strong>皈依步骤</strong>（14.3）及任何里达 ● 事件；检查是否发生宗教复兴（14.3.3）。</li><li><strong>伊斯兰恢复步骤</strong>（14.4）。</li><li><strong>巴黎与柏柏尔步骤</strong>（14.5）。</li><li><strong>投降步骤</strong>（14.6）。</li><li><strong>圣像移动步骤</strong>（14.7）。</li><li><strong>储蓄步骤</strong>（14.8）；移除「贸易关闭」标记。</li><li><strong>神佑恢复步骤</strong>（14.9）。</li><li><strong>外交步骤</strong>（14.10）：<br>- ◆ 贸易路线检查<br>- ◆ 穆斯林海军检查<br>- ◆ 大马士革状态检查<br>- ◆ 休战 ● 检查（波斯 及/或 希腊）<br>- ◆ 圣战重定向检查<br>- ◆ 巴格特决议</li></ol>
+<h3 id="h3-31">F. 下一回合开始（14.11）</h3>
+<p>抽取下一张事件卡并回到步骤「A」。若上一回合你抽到了某个彩色牌堆的最后一张，现在抽取下一个彩色牌堆顶的（固定首卡，3.3.1）卡（6.0.1）。</p>
+<hr>
+<h2 id="h2-32">卡二 · 游戏设置 [3.1] 与 命中表 [7.2]</h2>
+<p><strong>The First Jihad – 玩家辅助卡 [3.1] 游戏设置</strong></p>
+<p>黑色字样的设置说明同时适用于基础游戏与进阶游戏。黄色高亮字样的设置说明<strong>仅</strong>适用于进阶游戏——在基础游戏中忽略它们。</p>
+<ul><li>将 <strong>◆ 红色星卡</strong> 放在一旁。按规则 3.3 洗<strong>绿色牌堆</strong>。然后洗其余各牌堆并置于一旁。每个牌堆中，务必把对应的固定起始/结束卡放到其应在的位置（3.3.1）。</li><li>在地图上，将各<strong>棋子</strong>放到正确位置。所有军队、首都与城堡在可行时起始为「<strong>强大</strong>」（满强度）。</li></ul>
+<blockquote><p><strong>基础 / 进阶标识</strong>：<strong>〔进阶〕= 原卡黄底，基础游戏不放 / 不执行</strong>；无标记 = 基础与进阶都用。</p></blockquote>
+<p><strong>希腊路径</strong>：在 Damascus（大马士革）放 1 支拜占庭军队，在 Jerusalem（耶路撒冷）放 1 座拜占庭小城堡，在 Constantinople（君士坦丁堡）放 1 座大城堡与 1 座首都。〔进阶〕将 <strong>Mujahideen（穆贾希丁）</strong>单位以「部落面朝上」、并将「<strong>Christian Damascus（基督教大马士革）</strong>」标记放在大马士革。〔进阶〕马尔代特（Mardaites）难民设于耶路撒冷。</p>
+<p><strong>地中海路径</strong>：在 Alexandria（亚历山大）将 1 支拜占庭军队叠放在 1 座拜占庭小城堡上。在 <strong>Carthage（迦太基）</strong> 放 1 座拜占庭大城堡。将总督区（Exarchate）军队放在 Tingitana，西哥特（Visigothic）军队放在 Hispania，法兰克（Frankish）军队放在 Aquitaine。</p>
+<p><strong>〔进阶〕非洲路径</strong>：在上埃及放 1 支拜占庭驻军，努比亚人放在 Nobatia，阿克苏姆（Axum）军队放在 Adulis。</p>
+<p><strong>印度路径</strong>：在 Khuzestan 放 1 支波斯军队，普拉提哈拉（Pratihara）军队放在 Sindh。〔进阶〕帕西人（Parsees）难民放在 <strong>Yezd</strong>。</p>
+<p><strong>帕提亚路径</strong>：在 Ctesiphon（泰西封）放 1 支波斯军队与波斯首都。索格迪（Sogdian）军队放在 Transoxiana，中国军队放在 <strong>Kushiññe</strong>。〔进阶〕摩尼教徒（Manichaeans）难民放在泰西封。</p>
+<p><strong>〔进阶〕高加索路径</strong>：在 Nisibis 放 1 支拜占庭驻军，亚美尼亚人放在 Vaspurakan，可萨（Khazars）人放在 Balanjar。</p>
+<p><strong>标记</strong>：在技能轨上，将拜占庭皇帝（希拉克略 Heraclius）放在「6」格，波斯万王之王（伊嗣俟三世 Yazdegird III）放在「4」格。同样在技能轨上，东西方两个行动点标记各自以其对应颜色从「零」格起步。拜占庭信仰标记放在「正教（Orthodox）」格。柏柏尔军队放在柏柏尔叛乱状态格。穆斯林海军标记放在穆斯林海军状态格（基础游戏中「穆斯林海军激活」面朝上；进阶游戏中「无穆斯林海军」面朝上）。</p>
+<p>拜占庭与波斯在游戏开始时各拥有 1 枚「<strong>背水一战</strong>」棋子（8.4），以「<strong>+2 AP</strong>」面朝上放置。将「<strong>虚弱麦加</strong>」棋子放在麦加。〔进阶〕同时放「<strong>叙利亚非激活</strong>」棋子。〔进阶〕全部六枚<strong>克尔白（Ka'aba）棋子</strong>放入未上场棋子盒。</p>
+<p>在<strong>麦加盒</strong>中正面朝上放置 <strong>4</strong> 枚「伊斯兰」标记（进阶游戏中为 <strong>6</strong> 枚）。每枚都准备在该路径上发生皈依时（规则 14.3）跃入其路径上的第一块土地。</p>
+<p><strong>小国</strong>：将塞浦路斯标记（「希腊」面朝上）放在塞浦路斯轨道的「<strong>-1</strong>」格。将保加利亚标记（「温顺 Docile」）放在保加利亚轨道的「0」格。将吐蕃标记（「强悍 Badass」）放在吐蕃帝国轨道的「0」格。</p>
+<blockquote><p>※ <strong>原卡只有这三个小国</strong>（塞浦路斯 / 保加利亚 / 吐蕃）；<strong>索科特拉是进阶专属，基础设置不放</strong>。塞浦路斯起始格原卡直接印 <strong>-1</strong>。</p></blockquote>
+<p><strong>神佑</strong>：将圣像标记（圣像面朝上）、希腊舰队（「+ 桨帆船 Dromons」面朝上）与波斯永生军（「+ 战象 Elephant」面朝上）放入可用神佑盒。将「<strong>无伊斯兰法</strong>」标记放在伊斯兰之家表上（提醒你不要使用该表）。</p>
+<hr>
+<p><strong>[7.2.1] 命中表</strong></p>
+
+<p>在给定的一条路径上，阿拉伯命中的数量等于以下各项的总和：</p>
+<p><strong>1. 命中总数可能的增加项：</strong></p>
+<ul><li>玫瑰图上对应这条路径所给出的数字。（注意该数字可能为零；这仅表示下面各项命中都加到零上。）若玫瑰图上的数字是「F」或「<strong>F3</strong>」（菲特纳），见规则 7.1.2。</li><li>若玫瑰图上的命中数字是<strong>红色</strong>，且你只玩<strong>基础游戏</strong>，则额外加 <strong>1d6</strong> 命中（见 7.1）。〔进阶〕在进阶游戏中，将这些红色数字视为普通的黑色数字。</li><li>依该路径上每个小国（13.1）（保加利亚、塞浦路斯、吐蕃；〔进阶〕索科特拉）而定，<strong>+1 或 +0</strong>（标记在绿格 +1、白格 +0）。</li><li>若<strong>入侵土地</strong>（含麦加）已是穆斯林（10.3），额外 <strong>+1</strong> 命中（但若是从一块带有<strong>中断伊斯兰标记</strong>的土地发起入侵，则为 +0）。</li><li>若<strong>麦加为「强大」</strong>且被入侵土地与麦加相邻，则 <strong>+1</strong>。〔进阶〕若穆斯林首都位于大马士革，则大马士革视同麦加（21.2）。</li><li>若被入侵土地上有「<strong>+1 犹太人</strong>」标记，则 <strong>+1</strong>。</li><li>〔进阶〕若<strong>穆贾希丁</strong>（<strong>17.4–17.6</strong>）在该路径上活跃，则 <strong>+2（最高可达 +8）</strong>。</li></ul>
+<p><strong>2. 命中总数可能的减少项：</strong></p>
+<ul><li>依该路径上每个小国（13.1）而定，<strong>-1</strong>（标记在红格 -1）。</li><li>若阿拉伯人跨越<strong>山地通道</strong>入侵，则 <strong>-1</strong>。</li><li>若跨越<strong>河流 / 海峡通道</strong>入侵，则 <strong>-2</strong>。</li><li>若被入侵土地上有「<strong>-1 犹太人</strong>」标记，则 <strong>-1</strong>。</li><li>若被入侵土地上有<strong>拜占庭军区</strong>标记，则 <strong>-1</strong>。</li></ul>
+<blockquote><p>※ 小国标记只有一格位置：<strong>绿格 +1 / 白格 0 / 红格 -1</strong>，三条是同一项在三种格位下的取值，不要叠加。</p></blockquote>
+<p><strong>麦加与伊斯兰</strong>：始终注意，麦加本身即穆斯林区域，因此任何与麦加相邻的土地，在被麦加本身（或在进阶游戏中被伊斯兰的大马士革，规则 2.2）攻击时，都会承受 +1 命中。当麦加「虚弱」时（麦加处的 +0），来自麦加的总体效果为 +1 命中（因为麦加是穆斯林）；当麦加「强大」时（麦加处的 +1），来自麦加的总体效果为 +2 命中。</p>
+<blockquote><p>译注：原卡此处写「rule 2.2」，按规则书体系应为 <strong>[21.2]</strong>（伊斯兰首都大马士革，进阶规则）；原卡编号是旧编号，照录并加注。</p></blockquote>
+<hr>
+<p><strong>[7.2.2] 伊斯兰抵消地形！</strong>若某块入侵土地已皈依伊斯兰（0.3），且自身<strong>不</strong>带有<strong>中断（翻面）的伊斯兰标记</strong>，则任何因跨越山地、海峡或河流通道入侵而产生的 +2 命中地形惩罚都被<strong>抵消</strong>。但与此同时，因入侵土地在宗教上属穆斯林而产生的 +1 命中也一并被抵消。</p>
+<p><strong>命中总数为零或更低，始终意味着「无命中」。</strong></p>
+<hr>
+<p><em>The First Jihad © 2020 Madison / Emri / White Dog Games</em></p>
+<a class="top" href="#toc">↑ 目录</a>
+<p class="foot">内容以规则书原文与官方辅助卡为准。</p>
+</body>
+</html>

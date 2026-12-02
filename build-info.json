@@ -1,0 +1,16 @@
+{
+ "version": "0.12.85",
+ "built_at": "2026-12-01 21:34",
+ "files": 807,
+ "size_mb": 62.55,
+ "scenarios": [
+  "soviet-dawn",
+  "first-jihad",
+  "ottoman-sunset",
+  "wmte",
+  "he",
+  "he-os-combined",
+  "cruel-necessity"
+ ],
+ "note": "由 _work/tools/build_deploy_zip.py 自动生成，勿手改"
+}

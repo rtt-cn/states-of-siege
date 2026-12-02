@@ -1,0 +1,4203 @@
+{
+ "generated": "2026-11-18T18:08:32",
+ "method": "v9 两步重切：v7 src_box 外扩粗切 → 逐行切痕扫描（形态A 纸→灰带→墨 / 形态B 墨→凹点→墨） → 中位投票(rect)/包络(hex·circle·cross) → 兜底链 override>scan>mirror>median>v8",
+ "canon_sizes": {
+  "portrait": [
+   60,
+   54
+  ],
+  "hex": [
+   58,
+   52
+  ],
+  "rect": [
+   46,
+   46
+  ],
+  "army": [
+   100,
+   52
+  ],
+  "cross": [
+   78,
+   66
+  ],
+  "card": [
+   44,
+   74
+  ],
+  "circle": [
+   44,
+   40
+  ],
+  "bigcard": [
+   56,
+   74
+  ]
+ },
+ "count": 197,
+ "counters": [
+  {
+   "id": "cn.af.01",
+   "file": "cn.af.01.png",
+   "plate": "A_front",
+   "face": "front",
+   "category": "portrait",
+   "size": [
+    60,
+    54
+   ],
+   "src_box": [
+    4,
+    27,
+    60,
+    84
+   ],
+   "semantic": "待核",
+   "pair": "cn.ab.07",
+   "pair_iou": 0.8,
+   "geometry": "v9-cutline"
+  },
+  {
+   "id": "cn.af.02",
+   "file": "cn.af.02.png",
+   "plate": "A_front",
+   "face": "front",
+   "category": "portrait",
+   "size": [
+    60,
+    54
+   ],
+   "src_box": [
+    60,
+    27,
+    116,
+    84
+   ],
+   "semantic": "待核",
+   "pair": "cn.ab.06",
+   "pair_iou": 0.79,
+   "geometry": "v9-cutline"
+  },
+  {
+   "id": "cn.af.03",
+   "file": "cn.af.03.png",
+   "plate": "A_front",
+   "face": "front",
+   "category": "portrait",
+   "size": [
+    60,
+    54
+   ],
+   "src_box": [
+    116,
+    27,
+    172,
+    84
+   ],
+   "semantic": "待核",
+   "pair": "cn.ab.05",
+   "pair_iou": 0.78,
+   "geometry": "v9-cutline"
+  },
+  {
+   "id": "cn.af.04",
+   "file": "cn.af.04.png",
+   "plate": "A_front",
+   "face": "front",
+   "category": "hex",
+   "size": [
+    58,
+    52
+   ],
+   "src_box": [
+    174,
+    30,
+    224,
+    84
+   ],
+   "semantic": "待核",
+   "pair": null,
+   "pair_iou": null,
+   "geometry": "v9-cutline"
+  },
+  {
+   "id": "cn.af.05",
+   "file": "cn.af.05.png",
+   "plate": "A_front",
+   "face": "front",
+   "category": "portrait",
+   "size": [
+    60,
+    54
+   ],
+   "src_box": [
+    225,
+    31,
+    278,
+    81
+   ],
+   "semantic": "待核",
+   "pair": "cn.ab.04",
+   "pair_iou": 0.75,
+   "geometry": "v9-cutline"
+  },
+  {
+   "id": "cn.af.06",
+   "file": "cn.af.06.png",
+   "plate": "A_front",
+   "face": "front",
+   "category": "portrait",
+   "size": [
+    60,
+    54
+   ],
+   "src_box": [
+    277,
+    32,
+    333,
+    81
+   ],
+   "semantic": "待核",
+   "pair": "cn.ab.01",
+   "pair_iou": 0.72,
+   "geometry": "v9-cutline"
+  },
+  {
+   "id": "cn.af.07",
+   "file": "cn.af.07.png",
+   "plate": "A_front",
+   "face": "front",
+   "category": "hex",
+   "size": [
+    58,
+    52
+   ],
+   "src_box": [
+    340,
+    32,
+    387,
+    80
+   ],
+   "semantic": "待核",
+   "pair": "cn.ab.02",
+   "pair_iou": 0.88,
+   "geometry": "v9-cutline"
+  },
+  {
+   "id": "cn.af.08",
+   "file": "cn.af.08.png",
+   "plate": "A_front",
+   "face": "front",
+   "category": "hex",
+   "size": [
+    58,
+    52
+   ],
+   "src_box": [
+    395,
+    32,
+    444,
+    79
+   ],
+   "semantic": "待核",
+   "pair": "cn.ab.03",
+   "pair_iou": 0.86,
+   "geometry": "v9-cutline"
+  },
+  {
+   "id": "cn.af.09",
+   "file": "cn.af.09.png",
+   "plate": "A_front",
+   "face": "front",
+   "category": "portrait",
+   "size": [
+    60,
+    54
+   ],
+   "src_box": [
+    310,
+    98,
+    367,
+    148
+   ],
+   "semantic": "待核",
+   "pair": "cn.ab.08",
+   "pair_iou": 0.85,
+   "geometry": "v9-cutline"
+  },
+  {
+   "id": "cn.af.10",
+   "file": "cn.af.10.png",
+   "plate": "A_front",
+   "face": "front",
+   "category": "portrait",
+   "size": [
+    60,
+    54
+   ],
+   "src_box": [
+    384,
+    98,
+    441,
+    149
+   ],
+   "semantic": "待核",
+   "pair": "cn.ab.09",
+   "pair_iou": 0.88,
+   "geometry": "v9-cutline"
+  },
+  {
+   "id": "cn.af.11",
+   "file": "cn.af.11.png",
+   "plate": "A_front",
+   "face": "front",
+   "category": "rect",
+   "size": [
+    46,
+    46
+   ],
+   "src_box": [
+    8,
+    100,
+    50,
+    143
+   ],
+   "semantic": "待核",
+   "pair": "cn.ab.16",
+   "pair_iou": 0.85,
+   "geometry": "v9-cutline"
+  },
+  {
+   "id": "cn.af.12",
+   "file": "cn.af.12.png",
+   "plate": "A_front",
+   "face": "front",
+   "category": "rect",
+   "size": [
+    46,
+    46
+   ],
+   "src_box": [
+    50,
+    100,
+    93,
+    143
+   ],
+   "semantic": "待核",
+   "pair": "cn.ab.15",
+   "pair_iou": 0.85,
+   "geometry": "v9-cutline"
+  },
+  {
+   "id": "cn.af.13",
+   "file": "cn.af.13.png",
+   "plate": "A_front",
+   "face": "front",
+   "category": "rect",
+   "size": [
+    46,
+    46
+   ],
+   "src_box": [
+    93,
+    100,
+    135,
+    143
+   ],
+   "semantic": "待核",
+   "pair": "cn.ab.14",
+   "pair_iou": 0.85,
+   "geometry": "v9-cutline"
+  },
+  {
+   "id": "cn.af.14",
+   "file": "cn.af.14.png",
+   "plate": "A_front",
+   "face": "front",
+   "category": "rect",
+   "size": [
+    46,
+    46
+   ],
+   "src_box": [
+    135,
+    100,
+    177,
+    143
+   ],
+   "semantic": "待核",
+   "pair": "cn.ab.13",
+   "pair_iou": 0.85,
+   "geometry": "v9-cutline"
+  },
+  {
+   "id": "cn.af.15",
+   "file": "cn.af.15.png",
+   "plate": "A_front",
+   "face": "front",
+   "category": "rect",
+   "size": [
+    46,
+    46
+   ],
+   "src_box": [
+    177,
+    100,
+    219,
+    143
+   ],
+   "semantic": "待核",
+   "pair": "cn.ab.12",
+   "pair_iou": 0.85,
+   "geometry": "v9-cutline"
+  },
+  {
+   "id": "cn.af.16",
+   "file": "cn.af.16.png",
+   "plate": "A_front",
+   "face": "front",
+   "category": "rect",
+   "size": [
+    46,
+    46
+   ],
+   "src_box": [
+    219,
+    100,
+    262,
+    143
+   ],
+   "semantic": "待核",
+   "pair": "cn.ab.11",
+   "pair_iou": 0.85,
+   "geometry": "v9-cutline"
+  },
+  {
+   "id": "cn.af.17",
+   "file": "cn.af.17.png",
+   "plate": "A_front",
+   "face": "front",
+   "category": "rect",
+   "size": [
+    46,
+    46
+   ],
+   "src_box": [
+    262,
+    100,
+    304,
+    143
+   ],
+   "semantic": "待核",
+   "pair": "cn.ab.10",
+   "pair_iou": 0.85,
+   "geometry": "v9-cutline"
+  },
+  {
+   "id": "cn.af.18",
+   "file": "cn.af.18.png",
+   "plate": "A_front",
+   "face": "front",
+   "category": "army",
+   "size": [
+    100,
+    52
+   ],
+   "src_box": [
+    211,
+    162,
+    308,
+    218
+   ],
+   "semantic": "待核",
+   "pair": "cn.ab.18",
+   "pair_iou": 0.91,
+   "geometry": "v9-cutline"
+  },
+  {
+   "id": "cn.af.19",
+   "file": "cn.af.19.png",
+   "plate": "A_front",
+   "face": "front",
+   "category": "army",
+   "size": [
+    100,
+    52
+   ],
+   "src_box": [
+    313,
+    163,
+    408,
+    218
+   ],
+   "semantic": "待核",
+   "pair": "cn.ab.17",
+   "pair_iou": 0.92,
+   "geometry": "v9-cutline"
+  },
+  {
+   "id": "cn.af.20",
+   "file": "cn.af.20.png",
+   "plate": "A_front",
+   "face": "front",
+   "category": "army",
+   "size": [
+    100,
+    52
+   ],
+   "src_box": [
+    108,
+    164,
+    207,
+    218
+   ],
+   "semantic": "待核",
+   "pair": "cn.ab.19",
+   "pair_iou": 0.91,
+   "geometry": "v9-cutline"
+  },
+  {
+   "id": "cn.af.21",
+   "file": "cn.af.21.png",
+   "plate": "A_front",
+   "face": "front",
+   "category": "army",
+   "size": [
+    100,
+    52
+   ],
+   "src_box": [
+    4,
+    165,
+    99,
+    218
+   ],
+   "semantic": "待核",
+   "pair": "cn.ab.20",
+   "pair_iou": 0.93,
+   "geometry": "v9-cutline"
+  },
+  {
+   "id": "cn.af.22",
+   "file": "cn.af.22.png",
+   "plate": "A_front",
+   "face": "front",
+   "category": "cross",
+   "size": [
+    78,
+    66
+   ],
+   "src_box": [
+    352,
+    221,
+    426,
+    284
+   ],
+   "semantic": "待核",
+   "pair": "cn.ab.21",
+   "pair_iou": 0.91,
+   "geometry": "v9-cutline"
+  },
+  {
+   "id": "cn.af.23",
+   "file": "cn.af.23.png",
+   "plate": "A_front",
+   "face": "front",
+   "category": "cross",
+   "size": [
+    78,
+    66
+   ],
+   "src_box": [
+    352,
+    284,
+    426,
+    348
+   ],
+   "semantic": "待核",
+   "pair": "cn.ab.22",
+   "pair_iou": 0.92,
+   "geometry": "v9-cutline"
+  },
+  {
+   "id": "cn.af.24",
+   "file": "cn.af.24.png",
+   "plate": "A_front",
+   "face": "front",
+   "category": "cross",
+   "size": [
+    78,
+    66
+   ],
+   "src_box": [
+    352,
+    348,
+    426,
+    411
+   ],
+   "semantic": "待核",
+   "pair": "cn.ab.23",
+   "pair_iou": 0.94,
+   "geometry": "v9-cutline"
+  },
+  {
+   "id": "cn.af.25",
+   "file": "cn.af.25.png",
+   "plate": "A_front",
+   "face": "front",
+   "category": "hex",
+   "size": [
+    58,
+    52
+   ],
+   "src_box": [
+    11,
+    232,
+    60,
+    282
+   ],
+   "semantic": "待核",
+   "pair": "cn.ab.27",
+   "pair_iou": 0.78,
+   "geometry": "v9-cutline"
+  },
+  {
+   "id": "cn.af.26",
+   "file": "cn.af.26.png",
+   "plate": "A_front",
+   "face": "front",
+   "category": "hex",
+   "size": [
+    58,
+    52
+   ],
+   "src_box": [
+    66,
+    232,
+    115,
+    282
+   ],
+   "semantic": "待核",
+   "pair": "cn.ab.26",
+   "pair_iou": 0.77,
+   "geometry": "v9-cutline"
+  },
+  {
+   "id": "cn.af.27",
+   "file": "cn.af.27.png",
+   "plate": "A_front",
+   "face": "front",
+   "category": "hex",
+   "size": [
+    58,
+    52
+   ],
+   "src_box": [
+    121,
+    232,
+    172,
+    282
+   ],
+   "semantic": "待核",
+   "pair": "cn.ab.25",
+   "pair_iou": 0.81,
+   "geometry": "v9-cutline"
+  },
+  {
+   "id": "cn.af.28",
+   "file": "cn.af.28.png",
+   "plate": "A_front",
+   "face": "front",
+   "category": "hex",
+   "size": [
+    58,
+    52
+   ],
+   "src_box": [
+    176,
+    232,
+    227,
+    283
+   ],
+   "semantic": "待核",
+   "pair": "cn.ab.28",
+   "pair_iou": 0.44,
+   "geometry": "v9-cutline"
+  },
+  {
+   "id": "cn.af.29",
+   "file": "cn.af.29.png",
+   "plate": "A_front",
+   "face": "front",
+   "category": "hex",
+   "size": [
+    58,
+    52
+   ],
+   "src_box": [
+    232,
+    232,
+    282,
+    284
+   ],
+   "semantic": "待核",
+   "pair": "cn.ab.24",
+   "pair_iou": 0.73,
+   "geometry": "v9-cutline"
+  },
+  {
+   "id": "cn.af.30",
+   "file": "cn.af.30.png",
+   "plate": "A_front",
+   "face": "front",
+   "category": "card",
+   "size": [
+    44,
+    74
+   ],
+   "src_box": [
+    177,
+    300,
+    214,
+    372
+   ],
+   "semantic": "待核",
+   "pair": "cn.ab.31",
+   "pair_iou": 0.78,
+   "geometry": "v9-cutline"
+  },
+  {
+   "id": "cn.af.31",
+   "file": "cn.af.31.png",
+   "plate": "A_front",
+   "face": "front",
+   "category": "card",
+   "size": [
+    44,
+    74
+   ],
+   "src_box": [
+    121,
+    302,
+    158,
+    372
+   ],
+   "semantic": "待核",
+   "pair": "cn.ab.32",
+   "pair_iou": 0.8,
+   "geometry": "v9-cutline"
+  },
+  {
+   "id": "cn.af.32",
+   "file": "cn.af.32.png",
+   "plate": "A_front",
+   "face": "front",
+   "category": "card",
+   "size": [
+    44,
+    74
+   ],
+   "src_box": [
+    10,
+    303,
+    47,
+    372
+   ],
+   "semantic": "待核",
+   "pair": "cn.ab.34",
+   "pair_iou": 0.78,
+   "geometry": "v9-cutline"
+  },
+  {
+   "id": "cn.af.33",
+   "file": "cn.af.33.png",
+   "plate": "A_front",
+   "face": "front",
+   "category": "card",
+   "size": [
+    44,
+    74
+   ],
+   "src_box": [
+    66,
+    303,
+    102,
+    372
+   ],
+   "semantic": "待核",
+   "pair": "cn.ab.33",
+   "pair_iou": 0.75,
+   "geometry": "v9-cutline"
+  },
+  {
+   "id": "cn.af.34",
+   "file": "cn.af.34.png",
+   "plate": "A_front",
+   "face": "front",
+   "category": "card",
+   "size": [
+    44,
+    74
+   ],
+   "src_box": [
+    232,
+    303,
+    269,
+    372
+   ],
+   "semantic": "待核",
+   "pair": "cn.ab.30",
+   "pair_iou": 0.78,
+   "geometry": "v9-cutline"
+  },
+  {
+   "id": "cn.af.35",
+   "file": "cn.af.35.png",
+   "plate": "A_front",
+   "face": "front",
+   "category": "card",
+   "size": [
+    44,
+    74
+   ],
+   "src_box": [
+    287,
+    303,
+    324,
+    372
+   ],
+   "semantic": "待核",
+   "pair": "cn.ab.29",
+   "pair_iou": 0.76,
+   "geometry": "v9-cutline"
+  },
+  {
+   "id": "cn.af.36",
+   "file": "cn.af.36.png",
+   "plate": "A_front",
+   "face": "front",
+   "category": "card",
+   "size": [
+    44,
+    74
+   ],
+   "src_box": [
+    232,
+    388,
+    270,
+    461
+   ],
+   "semantic": "待核",
+   "pair": "cn.ab.35",
+   "pair_iou": 0.77,
+   "geometry": "v9-cutline"
+  },
+  {
+   "id": "cn.af.37",
+   "file": "cn.af.37.png",
+   "plate": "A_front",
+   "face": "front",
+   "category": "card",
+   "size": [
+    44,
+    74
+   ],
+   "src_box": [
+    10,
+    392,
+    47,
+    462
+   ],
+   "semantic": "待核",
+   "pair": "cn.ab.39",
+   "pair_iou": 0.8,
+   "geometry": "v9-cutline"
+  },
+  {
+   "id": "cn.af.38",
+   "file": "cn.af.38.png",
+   "plate": "A_front",
+   "face": "front",
+   "category": "card",
+   "size": [
+    44,
+    74
+   ],
+   "src_box": [
+    66,
+    392,
+    103,
+    461
+   ],
+   "semantic": "待核",
+   "pair": "cn.ab.38",
+   "pair_iou": 0.79,
+   "geometry": "v9-cutline"
+  },
+  {
+   "id": "cn.af.39",
+   "file": "cn.af.39.png",
+   "plate": "A_front",
+   "face": "front",
+   "category": "card",
+   "size": [
+    44,
+    74
+   ],
+   "src_box": [
+    121,
+    392,
+    158,
+    462
+   ],
+   "semantic": "待核",
+   "pair": "cn.ab.37",
+   "pair_iou": 0.82,
+   "geometry": "v9-cutline"
+  },
+  {
+   "id": "cn.af.40",
+   "file": "cn.af.40.png",
+   "plate": "A_front",
+   "face": "front",
+   "category": "card",
+   "size": [
+    44,
+    74
+   ],
+   "src_box": [
+    176,
+    392,
+    215,
+    461
+   ],
+   "semantic": "待核",
+   "pair": "cn.ab.36",
+   "pair_iou": 0.82,
+   "geometry": "v9-cutline"
+  },
+  {
+   "id": "cn.af.41",
+   "file": "cn.af.41.png",
+   "plate": "A_front",
+   "face": "front",
+   "category": "card",
+   "size": [
+    44,
+    74
+   ],
+   "src_box": [
+    285,
+    392,
+    324,
+    462
+   ],
+   "semantic": "待核",
+   "pair": "cn.ab.40",
+   "pair_iou": 0.53,
+   "geometry": "v9-cutline"
+  },
+  {
+   "id": "cn.af.42",
+   "file": "cn.af.42.png",
+   "plate": "A_front",
+   "face": "front",
+   "category": "hex",
+   "size": [
+    58,
+    52
+   ],
+   "src_box": [
+    363,
+    416,
+    413,
+    466
+   ],
+   "semantic": "待核",
+   "pair": "cn.ab.41",
+   "pair_iou": 0.85,
+   "geometry": "v9-cutline"
+  },
+  {
+   "id": "cn.af.43",
+   "file": "cn.af.43.png",
+   "plate": "A_front",
+   "face": "front",
+   "category": "card",
+   "size": [
+    44,
+    74
+   ],
+   "src_box": [
+    175,
+    480,
+    213,
+    552
+   ],
+   "semantic": "待核",
+   "pair": "cn.ab.49",
+   "pair_iou": 0.82,
+   "geometry": "v9-cutline"
+  },
+  {
+   "id": "cn.af.44",
+   "file": "cn.af.44.png",
+   "plate": "A_front",
+   "face": "front",
+   "category": "card",
+   "size": [
+    44,
+    74
+   ],
+   "src_box": [
+    287,
+    480,
+    324,
+    551
+   ],
+   "semantic": "待核",
+   "pair": "cn.ab.44",
+   "pair_iou": 0.79,
+   "geometry": "v9-cutline"
+  },
+  {
+   "id": "cn.af.45",
+   "file": "cn.af.45.png",
+   "plate": "A_front",
+   "face": "front",
+   "category": "card",
+   "size": [
+    44,
+    74
+   ],
+   "src_box": [
+    10,
+    481,
+    48,
+    551
+   ],
+   "semantic": "待核",
+   "pair": "cn.ab.47",
+   "pair_iou": 0.8,
+   "geometry": "v9-cutline"
+  },
+  {
+   "id": "cn.af.46",
+   "file": "cn.af.46.png",
+   "plate": "A_front",
+   "face": "front",
+   "category": "card",
+   "size": [
+    44,
+    74
+   ],
+   "src_box": [
+    121,
+    481,
+    158,
+    552
+   ],
+   "semantic": "待核",
+   "pair": "cn.ab.45",
+   "pair_iou": 0.8,
+   "geometry": "v9-cutline"
+  },
+  {
+   "id": "cn.af.47",
+   "file": "cn.af.47.png",
+   "plate": "A_front",
+   "face": "front",
+   "category": "card",
+   "size": [
+    44,
+    74
+   ],
+   "src_box": [
+    65,
+    482,
+    102,
+    551
+   ],
+   "semantic": "待核",
+   "pair": "cn.ab.46",
+   "pair_iou": 0.79,
+   "geometry": "v9-cutline"
+  },
+  {
+   "id": "cn.af.48",
+   "file": "cn.af.48.png",
+   "plate": "A_front",
+   "face": "front",
+   "category": "card",
+   "size": [
+    44,
+    74
+   ],
+   "src_box": [
+    231,
+    482,
+    268,
+    552
+   ],
+   "semantic": "待核",
+   "pair": "cn.ab.48",
+   "pair_iou": 0.69,
+   "geometry": "v9-cutline"
+  },
+  {
+   "id": "cn.af.49",
+   "file": "cn.af.49.png",
+   "plate": "A_front",
+   "face": "front",
+   "category": "card",
+   "size": [
+    44,
+    74
+   ],
+   "src_box": [
+    341,
+    482,
+    379,
+    551
+   ],
+   "semantic": "待核",
+   "pair": "cn.ab.43",
+   "pair_iou": 0.73,
+   "geometry": "v9-cutline"
+  },
+  {
+   "id": "cn.af.50",
+   "file": "cn.af.50.png",
+   "plate": "A_front",
+   "face": "front",
+   "category": "card",
+   "size": [
+    44,
+    74
+   ],
+   "src_box": [
+    398,
+    482,
+    434,
+    551
+   ],
+   "semantic": "待核",
+   "pair": "cn.ab.42",
+   "pair_iou": 0.72,
+   "geometry": "v9-cutline"
+  },
+  {
+   "id": "cn.ab.01",
+   "file": "cn.ab.01.png",
+   "plate": "A_back",
+   "face": "back",
+   "category": "rect",
+   "size": [
+    46,
+    46
+   ],
+   "src_box": [
+    130,
+    29,
+    175,
+    78
+   ],
+   "semantic": "待核",
+   "pair": "cn.af.06",
+   "pair_iou": 0.72,
+   "geometry": "v9-cutline"
+  },
+  {
+   "id": "cn.ab.02",
+   "file": "cn.ab.02.png",
+   "plate": "A_back",
+   "face": "back",
+   "category": "rect",
+   "size": [
+    46,
+    46
+   ],
+   "src_box": [
+    75,
+    30,
+    120,
+    80
+   ],
+   "semantic": "待核",
+   "pair": "cn.af.07",
+   "pair_iou": 0.88,
+   "geometry": "v9-cutline"
+  },
+  {
+   "id": "cn.ab.03",
+   "file": "cn.ab.03.png",
+   "plate": "A_back",
+   "face": "back",
+   "category": "rect",
+   "size": [
+    46,
+    46
+   ],
+   "src_box": [
+    21,
+    32,
+    65,
+    77
+   ],
+   "semantic": "待核",
+   "pair": "cn.af.08",
+   "pair_iou": 0.86,
+   "geometry": "v9-cutline"
+  },
+  {
+   "id": "cn.ab.04",
+   "file": "cn.ab.04.png",
+   "plate": "A_back",
+   "face": "back",
+   "category": "rect",
+   "size": [
+    46,
+    46
+   ],
+   "src_box": [
+    185,
+    33,
+    230,
+    77
+   ],
+   "semantic": "待核",
+   "pair": "cn.af.05",
+   "pair_iou": 0.75,
+   "geometry": "v9-cutline"
+  },
+  {
+   "id": "cn.ab.05",
+   "file": "cn.ab.05.png",
+   "plate": "A_back",
+   "face": "back",
+   "category": "portrait",
+   "size": [
+    60,
+    54
+   ],
+   "src_box": [
+    289,
+    36,
+    345,
+    85
+   ],
+   "semantic": "待核",
+   "pair": "cn.af.03",
+   "pair_iou": 0.78,
+   "geometry": "v9-cutline"
+  },
+  {
+   "id": "cn.ab.06",
+   "file": "cn.ab.06.png",
+   "plate": "A_back",
+   "face": "back",
+   "category": "portrait",
+   "size": [
+    60,
+    54
+   ],
+   "src_box": [
+    345,
+    36,
+    402,
+    85
+   ],
+   "semantic": "待核",
+   "pair": "cn.af.02",
+   "pair_iou": 0.79,
+   "geometry": "v9-cutline"
+  },
+  {
+   "id": "cn.ab.07",
+   "file": "cn.ab.07.png",
+   "plate": "A_back",
+   "face": "back",
+   "category": "portrait",
+   "size": [
+    60,
+    54
+   ],
+   "src_box": [
+    402,
+    36,
+    458,
+    85
+   ],
+   "semantic": "待核",
+   "pair": "cn.af.01",
+   "pair_iou": 0.8,
+   "geometry": "v9-cutline"
+  },
+  {
+   "id": "cn.ab.08",
+   "file": "cn.ab.08.png",
+   "plate": "A_back",
+   "face": "back",
+   "category": "portrait",
+   "size": [
+    60,
+    54
+   ],
+   "src_box": [
+    93,
+    95,
+    151,
+    149
+   ],
+   "semantic": "待核",
+   "pair": "cn.af.09",
+   "pair_iou": 0.85,
+   "geometry": "v9-cutline"
+  },
+  {
+   "id": "cn.ab.09",
+   "file": "cn.ab.09.png",
+   "plate": "A_back",
+   "face": "back",
+   "category": "portrait",
+   "size": [
+    60,
+    54
+   ],
+   "src_box": [
+    19,
+    96,
+    77,
+    149
+   ],
+   "semantic": "待核",
+   "pair": "cn.af.10",
+   "pair_iou": 0.88,
+   "geometry": "v9-cutline"
+  },
+  {
+   "id": "cn.ab.10",
+   "file": "cn.ab.10.png",
+   "plate": "A_back",
+   "face": "back",
+   "category": "rect",
+   "size": [
+    46,
+    46
+   ],
+   "src_box": [
+    157,
+    100,
+    199,
+    140
+   ],
+   "semantic": "待核",
+   "pair": "cn.af.17",
+   "pair_iou": 0.85,
+   "geometry": "v9-cutline"
+  },
+  {
+   "id": "cn.ab.11",
+   "file": "cn.ab.11.png",
+   "plate": "A_back",
+   "face": "back",
+   "category": "rect",
+   "size": [
+    46,
+    46
+   ],
+   "src_box": [
+    199,
+    100,
+    242,
+    140
+   ],
+   "semantic": "待核",
+   "pair": "cn.af.16",
+   "pair_iou": 0.85,
+   "geometry": "v9-cutline"
+  },
+  {
+   "id": "cn.ab.12",
+   "file": "cn.ab.12.png",
+   "plate": "A_back",
+   "face": "back",
+   "category": "rect",
+   "size": [
+    46,
+    46
+   ],
+   "src_box": [
+    242,
+    100,
+    284,
+    140
+   ],
+   "semantic": "待核",
+   "pair": "cn.af.15",
+   "pair_iou": 0.85,
+   "geometry": "v9-cutline"
+  },
+  {
+   "id": "cn.ab.13",
+   "file": "cn.ab.13.png",
+   "plate": "A_back",
+   "face": "back",
+   "category": "rect",
+   "size": [
+    46,
+    46
+   ],
+   "src_box": [
+    284,
+    100,
+    326,
+    140
+   ],
+   "semantic": "待核",
+   "pair": "cn.af.14",
+   "pair_iou": 0.85,
+   "geometry": "v9-cutline"
+  },
+  {
+   "id": "cn.ab.14",
+   "file": "cn.ab.14.png",
+   "plate": "A_back",
+   "face": "back",
+   "category": "rect",
+   "size": [
+    46,
+    46
+   ],
+   "src_box": [
+    326,
+    100,
+    368,
+    140
+   ],
+   "semantic": "待核",
+   "pair": "cn.af.13",
+   "pair_iou": 0.85,
+   "geometry": "v9-cutline"
+  },
+  {
+   "id": "cn.ab.15",
+   "file": "cn.ab.15.png",
+   "plate": "A_back",
+   "face": "back",
+   "category": "rect",
+   "size": [
+    46,
+    46
+   ],
+   "src_box": [
+    368,
+    100,
+    411,
+    140
+   ],
+   "semantic": "待核",
+   "pair": "cn.af.12",
+   "pair_iou": 0.85,
+   "geometry": "v9-cutline"
+  },
+  {
+   "id": "cn.ab.16",
+   "file": "cn.ab.16.png",
+   "plate": "A_back",
+   "face": "back",
+   "category": "rect",
+   "size": [
+    46,
+    46
+   ],
+   "src_box": [
+    411,
+    100,
+    453,
+    140
+   ],
+   "semantic": "待核",
+   "pair": "cn.af.11",
+   "pair_iou": 0.85,
+   "geometry": "v9-cutline"
+  },
+  {
+   "id": "cn.ab.17",
+   "file": "cn.ab.17.png",
+   "plate": "A_back",
+   "face": "back",
+   "category": "army",
+   "size": [
+    100,
+    52
+   ],
+   "src_box": [
+    53,
+    163,
+    146,
+    217
+   ],
+   "semantic": "待核",
+   "pair": "cn.af.19",
+   "pair_iou": 0.92,
+   "geometry": "v9-cutline"
+  },
+  {
+   "id": "cn.ab.18",
+   "file": "cn.ab.18.png",
+   "plate": "A_back",
+   "face": "back",
+   "category": "army",
+   "size": [
+    100,
+    52
+   ],
+   "src_box": [
+    153,
+    165,
+    250,
+    218
+   ],
+   "semantic": "待核",
+   "pair": "cn.af.18",
+   "pair_iou": 0.91,
+   "geometry": "v9-cutline"
+  },
+  {
+   "id": "cn.ab.19",
+   "file": "cn.ab.19.png",
+   "plate": "A_back",
+   "face": "back",
+   "category": "army",
+   "size": [
+    100,
+    52
+   ],
+   "src_box": [
+    254,
+    165,
+    351,
+    217
+   ],
+   "semantic": "待核",
+   "pair": "cn.af.20",
+   "pair_iou": 0.91,
+   "geometry": "v9-cutline"
+  },
+  {
+   "id": "cn.ab.20",
+   "file": "cn.ab.20.png",
+   "plate": "A_back",
+   "face": "back",
+   "category": "army",
+   "size": [
+    100,
+    52
+   ],
+   "src_box": [
+    363,
+    165,
+    455,
+    219
+   ],
+   "semantic": "待核",
+   "pair": "cn.af.21",
+   "pair_iou": 0.93,
+   "geometry": "v9-cutline"
+  },
+  {
+   "id": "cn.ab.21",
+   "file": "cn.ab.21.png",
+   "plate": "A_back",
+   "face": "back",
+   "category": "cross",
+   "size": [
+    78,
+    66
+   ],
+   "src_box": [
+    34,
+    222,
+    109,
+    285
+   ],
+   "semantic": "待核",
+   "pair": "cn.af.22",
+   "pair_iou": 0.91,
+   "geometry": "v9-cutline"
+  },
+  {
+   "id": "cn.ab.22",
+   "file": "cn.ab.22.png",
+   "plate": "A_back",
+   "face": "back",
+   "category": "cross",
+   "size": [
+    78,
+    66
+   ],
+   "src_box": [
+    34,
+    285,
+    109,
+    348
+   ],
+   "semantic": "待核",
+   "pair": "cn.af.23",
+   "pair_iou": 0.92,
+   "geometry": "v9-cutline"
+  },
+  {
+   "id": "cn.ab.23",
+   "file": "cn.ab.23.png",
+   "plate": "A_back",
+   "face": "back",
+   "category": "cross",
+   "size": [
+    78,
+    66
+   ],
+   "src_box": [
+    34,
+    348,
+    109,
+    411
+   ],
+   "semantic": "待核",
+   "pair": "cn.af.24",
+   "pair_iou": 0.94,
+   "geometry": "v9-cutline"
+  },
+  {
+   "id": "cn.ab.24",
+   "file": "cn.ab.24.png",
+   "plate": "A_back",
+   "face": "back",
+   "category": "hex",
+   "size": [
+    58,
+    52
+   ],
+   "src_box": [
+    175,
+    231,
+    232,
+    275
+   ],
+   "semantic": "待核",
+   "pair": "cn.af.29",
+   "pair_iou": 0.73,
+   "geometry": "v9-cutline"
+  },
+  {
+   "id": "cn.ab.25",
+   "file": "cn.ab.25.png",
+   "plate": "A_back",
+   "face": "back",
+   "category": "portrait",
+   "size": [
+    60,
+    54
+   ],
+   "src_box": [
+    288,
+    231,
+    343,
+    288
+   ],
+   "semantic": "待核",
+   "pair": "cn.af.27",
+   "pair_iou": 0.81,
+   "geometry": "v9-cutline"
+  },
+  {
+   "id": "cn.ab.26",
+   "file": "cn.ab.26.png",
+   "plate": "A_back",
+   "face": "back",
+   "category": "portrait",
+   "size": [
+    60,
+    54
+   ],
+   "src_box": [
+    343,
+    231,
+    399,
+    288
+   ],
+   "semantic": "待核",
+   "pair": "cn.af.26",
+   "pair_iou": 0.77,
+   "geometry": "v9-cutline"
+  },
+  {
+   "id": "cn.ab.27",
+   "file": "cn.ab.27.png",
+   "plate": "A_back",
+   "face": "back",
+   "category": "portrait",
+   "size": [
+    60,
+    54
+   ],
+   "src_box": [
+    399,
+    231,
+    454,
+    288
+   ],
+   "semantic": "待核",
+   "pair": "cn.af.25",
+   "pair_iou": 0.78,
+   "geometry": "v9-cutline"
+  },
+  {
+   "id": "cn.ab.28",
+   "file": "cn.ab.28.png",
+   "plate": "A_back",
+   "face": "back",
+   "category": "circle",
+   "size": [
+    44,
+    40
+   ],
+   "src_box": [
+    244,
+    240,
+    275,
+    277
+   ],
+   "semantic": "待核",
+   "pair": "cn.af.28",
+   "pair_iou": 0.44,
+   "geometry": "v9-cutline"
+  },
+  {
+   "id": "cn.ab.29",
+   "file": "cn.ab.29.png",
+   "plate": "A_back",
+   "face": "back",
+   "category": "card",
+   "size": [
+    44,
+    74
+   ],
+   "src_box": [
+    132,
+    301,
+    177,
+    376
+   ],
+   "semantic": "待核",
+   "pair": "cn.af.35",
+   "pair_iou": 0.76,
+   "geometry": "v9-cutline"
+  },
+  {
+   "id": "cn.ab.30",
+   "file": "cn.ab.30.png",
+   "plate": "A_back",
+   "face": "back",
+   "category": "card",
+   "size": [
+    44,
+    74
+   ],
+   "src_box": [
+    189,
+    301,
+    232,
+    377
+   ],
+   "semantic": "待核",
+   "pair": "cn.af.34",
+   "pair_iou": 0.78,
+   "geometry": "v9-cutline"
+  },
+  {
+   "id": "cn.ab.31",
+   "file": "cn.ab.31.png",
+   "plate": "A_back",
+   "face": "back",
+   "category": "card",
+   "size": [
+    44,
+    74
+   ],
+   "src_box": [
+    244,
+    301,
+    288,
+    377
+   ],
+   "semantic": "待核",
+   "pair": "cn.af.30",
+   "pair_iou": 0.78,
+   "geometry": "v9-cutline"
+  },
+  {
+   "id": "cn.ab.32",
+   "file": "cn.ab.32.png",
+   "plate": "A_back",
+   "face": "back",
+   "category": "card",
+   "size": [
+    44,
+    74
+   ],
+   "src_box": [
+    300,
+    302,
+    343,
+    377
+   ],
+   "semantic": "待核",
+   "pair": "cn.af.31",
+   "pair_iou": 0.8,
+   "geometry": "v9-cutline"
+  },
+  {
+   "id": "cn.ab.33",
+   "file": "cn.ab.33.png",
+   "plate": "A_back",
+   "face": "back",
+   "category": "card",
+   "size": [
+    44,
+    74
+   ],
+   "src_box": [
+    355,
+    302,
+    399,
+    377
+   ],
+   "semantic": "待核",
+   "pair": "cn.af.33",
+   "pair_iou": 0.75,
+   "geometry": "v9-cutline"
+  },
+  {
+   "id": "cn.ab.34",
+   "file": "cn.ab.34.png",
+   "plate": "A_back",
+   "face": "back",
+   "category": "card",
+   "size": [
+    44,
+    74
+   ],
+   "src_box": [
+    411,
+    302,
+    454,
+    378
+   ],
+   "semantic": "待核",
+   "pair": "cn.af.32",
+   "pair_iou": 0.78,
+   "geometry": "v9-cutline"
+  },
+  {
+   "id": "cn.ab.35",
+   "file": "cn.ab.35.png",
+   "plate": "A_back",
+   "face": "back",
+   "category": "card",
+   "size": [
+    44,
+    74
+   ],
+   "src_box": [
+    188,
+    391,
+    232,
+    467
+   ],
+   "semantic": "待核",
+   "pair": "cn.af.36",
+   "pair_iou": 0.77,
+   "geometry": "v9-cutline"
+  },
+  {
+   "id": "cn.ab.36",
+   "file": "cn.ab.36.png",
+   "plate": "A_back",
+   "face": "back",
+   "category": "card",
+   "size": [
+    44,
+    74
+   ],
+   "src_box": [
+    244,
+    391,
+    287,
+    467
+   ],
+   "semantic": "待核",
+   "pair": "cn.af.40",
+   "pair_iou": 0.82,
+   "geometry": "v9-cutline"
+  },
+  {
+   "id": "cn.ab.37",
+   "file": "cn.ab.37.png",
+   "plate": "A_back",
+   "face": "back",
+   "category": "card",
+   "size": [
+    44,
+    74
+   ],
+   "src_box": [
+    300,
+    392,
+    342,
+    467
+   ],
+   "semantic": "待核",
+   "pair": "cn.af.39",
+   "pair_iou": 0.82,
+   "geometry": "v9-cutline"
+  },
+  {
+   "id": "cn.ab.38",
+   "file": "cn.ab.38.png",
+   "plate": "A_back",
+   "face": "back",
+   "category": "card",
+   "size": [
+    44,
+    74
+   ],
+   "src_box": [
+    355,
+    392,
+    398,
+    467
+   ],
+   "semantic": "待核",
+   "pair": "cn.af.38",
+   "pair_iou": 0.79,
+   "geometry": "v9-cutline"
+  },
+  {
+   "id": "cn.ab.39",
+   "file": "cn.ab.39.png",
+   "plate": "A_back",
+   "face": "back",
+   "category": "card",
+   "size": [
+    44,
+    74
+   ],
+   "src_box": [
+    411,
+    392,
+    454,
+    467
+   ],
+   "semantic": "待核",
+   "pair": "cn.af.37",
+   "pair_iou": 0.8,
+   "geometry": "v9-cutline"
+  },
+  {
+   "id": "cn.ab.40",
+   "file": "cn.ab.40.png",
+   "plate": "A_back",
+   "face": "back",
+   "category": "card",
+   "size": [
+    44,
+    74
+   ],
+   "src_box": [
+    143,
+    397,
+    166,
+    460
+   ],
+   "semantic": "待核",
+   "pair": "cn.af.41",
+   "pair_iou": 0.53,
+   "geometry": "v9-cutline"
+  },
+  {
+   "id": "cn.ab.41",
+   "file": "cn.ab.41.png",
+   "plate": "A_back",
+   "face": "back",
+   "category": "hex",
+   "size": [
+    58,
+    52
+   ],
+   "src_box": [
+    46,
+    416,
+    96,
+    466
+   ],
+   "semantic": "待核",
+   "pair": "cn.af.42",
+   "pair_iou": 0.85,
+   "geometry": "v9-cutline"
+  },
+  {
+   "id": "cn.ab.42",
+   "file": "cn.ab.42.png",
+   "plate": "A_back",
+   "face": "back",
+   "category": "card",
+   "size": [
+    44,
+    74
+   ],
+   "src_box": [
+    21,
+    480,
+    64,
+    556
+   ],
+   "semantic": "待核",
+   "pair": "cn.af.50",
+   "pair_iou": 0.72,
+   "geometry": "v9-cutline"
+  },
+  {
+   "id": "cn.ab.43",
+   "file": "cn.ab.43.png",
+   "plate": "A_back",
+   "face": "back",
+   "category": "card",
+   "size": [
+    44,
+    74
+   ],
+   "src_box": [
+    77,
+    480,
+    120,
+    556
+   ],
+   "semantic": "待核",
+   "pair": "cn.af.49",
+   "pair_iou": 0.73,
+   "geometry": "v9-cutline"
+  },
+  {
+   "id": "cn.ab.44",
+   "file": "cn.ab.44.png",
+   "plate": "A_back",
+   "face": "back",
+   "category": "card",
+   "size": [
+    44,
+    74
+   ],
+   "src_box": [
+    132,
+    480,
+    176,
+    556
+   ],
+   "semantic": "待核",
+   "pair": "cn.af.44",
+   "pair_iou": 0.79,
+   "geometry": "v9-cutline"
+  },
+  {
+   "id": "cn.ab.45",
+   "file": "cn.ab.45.png",
+   "plate": "A_back",
+   "face": "back",
+   "category": "card",
+   "size": [
+    44,
+    74
+   ],
+   "src_box": [
+    299,
+    481,
+    343,
+    556
+   ],
+   "semantic": "待核",
+   "pair": "cn.af.46",
+   "pair_iou": 0.8,
+   "geometry": "v9-cutline"
+  },
+  {
+   "id": "cn.ab.46",
+   "file": "cn.ab.46.png",
+   "plate": "A_back",
+   "face": "back",
+   "category": "card",
+   "size": [
+    44,
+    74
+   ],
+   "src_box": [
+    355,
+    481,
+    398,
+    556
+   ],
+   "semantic": "待核",
+   "pair": "cn.af.47",
+   "pair_iou": 0.79,
+   "geometry": "v9-cutline"
+  },
+  {
+   "id": "cn.ab.47",
+   "file": "cn.ab.47.png",
+   "plate": "A_back",
+   "face": "back",
+   "category": "card",
+   "size": [
+    44,
+    74
+   ],
+   "src_box": [
+    410,
+    482,
+    453,
+    557
+   ],
+   "semantic": "待核",
+   "pair": "cn.af.45",
+   "pair_iou": 0.8,
+   "geometry": "v9-cutline"
+  },
+  {
+   "id": "cn.ab.48",
+   "file": "cn.ab.48.png",
+   "plate": "A_back",
+   "face": "back",
+   "category": "card",
+   "size": [
+    44,
+    74
+   ],
+   "src_box": [
+    192,
+    486,
+    225,
+    550
+   ],
+   "semantic": "待核",
+   "pair": "cn.af.48",
+   "pair_iou": 0.69,
+   "geometry": "v9-cutline"
+  },
+  {
+   "id": "cn.ab.49",
+   "file": "cn.ab.49.png",
+   "plate": "A_back",
+   "face": "back",
+   "category": "card",
+   "size": [
+    44,
+    74
+   ],
+   "src_box": [
+    249,
+    487,
+    287,
+    549
+   ],
+   "semantic": "待核",
+   "pair": "cn.af.43",
+   "pair_iou": 0.82,
+   "geometry": "v9-cutline"
+  },
+  {
+   "id": "cn.bf.01",
+   "file": "cn.bf.01.png",
+   "plate": "B_front",
+   "face": "front",
+   "category": "portrait",
+   "size": [
+    60,
+    54
+   ],
+   "src_box": [
+    7,
+    26,
+    62,
+    83
+   ],
+   "semantic": "待核",
+   "pair": "cn.bb.05",
+   "pair_iou": 0.78,
+   "geometry": "v9-cutline"
+  },
+  {
+   "id": "cn.bf.02",
+   "file": "cn.bf.02.png",
+   "plate": "B_front",
+   "face": "front",
+   "category": "portrait",
+   "size": [
+    60,
+    54
+   ],
+   "src_box": [
+    62,
+    26,
+    117,
+    83
+   ],
+   "semantic": "待核",
+   "pair": "cn.bb.04",
+   "pair_iou": 0.75,
+   "geometry": "v9-cutline"
+  },
+  {
+   "id": "cn.bf.03",
+   "file": "cn.bf.03.png",
+   "plate": "B_front",
+   "face": "front",
+   "category": "portrait",
+   "size": [
+    60,
+    54
+   ],
+   "src_box": [
+    172,
+    26,
+    228,
+    83
+   ],
+   "semantic": "待核",
+   "pair": "cn.bb.01",
+   "pair_iou": 0.88,
+   "geometry": "v9-cutline"
+  },
+  {
+   "id": "cn.bf.04",
+   "file": "cn.bf.04.png",
+   "plate": "B_front",
+   "face": "front",
+   "category": "hex",
+   "size": [
+    58,
+    52
+   ],
+   "src_box": [
+    118,
+    30,
+    169,
+    80
+   ],
+   "semantic": "待核",
+   "pair": "cn.bb.07",
+   "pair_iou": 0.53,
+   "geometry": "v9-cutline"
+  },
+  {
+   "id": "cn.bf.05",
+   "file": "cn.bf.05.png",
+   "plate": "B_front",
+   "face": "front",
+   "category": "hex",
+   "size": [
+    58,
+    52
+   ],
+   "src_box": [
+    231,
+    31,
+    277,
+    79
+   ],
+   "semantic": "待核",
+   "pair": "cn.bb.06",
+   "pair_iou": 0.82,
+   "geometry": "v9-cutline"
+  },
+  {
+   "id": "cn.bf.06",
+   "file": "cn.bf.06.png",
+   "plate": "B_front",
+   "face": "front",
+   "category": "hex",
+   "size": [
+    58,
+    52
+   ],
+   "src_box": [
+    286,
+    31,
+    332,
+    78
+   ],
+   "semantic": "待核",
+   "pair": "cn.bb.03",
+   "pair_iou": 0.76,
+   "geometry": "v9-cutline"
+  },
+  {
+   "id": "cn.bf.07",
+   "file": "cn.bf.07.png",
+   "plate": "B_front",
+   "face": "front",
+   "category": "hex",
+   "size": [
+    58,
+    52
+   ],
+   "src_box": [
+    341,
+    31,
+    387,
+    78
+   ],
+   "semantic": "待核",
+   "pair": "cn.bb.02",
+   "pair_iou": 0.82,
+   "geometry": "v9-cutline"
+  },
+  {
+   "id": "cn.bf.08",
+   "file": "cn.bf.08.png",
+   "plate": "B_front",
+   "face": "front",
+   "category": "hex",
+   "size": [
+    58,
+    52
+   ],
+   "src_box": [
+    396,
+    32,
+    443,
+    84
+   ],
+   "semantic": "待核",
+   "pair": "cn.bb.08",
+   "pair_iou": 0.53,
+   "geometry": "v9-cutline"
+  },
+  {
+   "id": "cn.bf.09",
+   "file": "cn.bf.09.png",
+   "plate": "B_front",
+   "face": "front",
+   "category": "portrait",
+   "size": [
+    60,
+    54
+   ],
+   "src_box": [
+    310,
+    97,
+    367,
+    147
+   ],
+   "semantic": "待核",
+   "pair": "cn.bb.09",
+   "pair_iou": 0.87,
+   "geometry": "v9-cutline"
+  },
+  {
+   "id": "cn.bf.10",
+   "file": "cn.bf.10.png",
+   "plate": "B_front",
+   "face": "front",
+   "category": "portrait",
+   "size": [
+    60,
+    54
+   ],
+   "src_box": [
+    385,
+    98,
+    441,
+    147
+   ],
+   "semantic": "待核",
+   "pair": "cn.bb.10",
+   "pair_iou": 0.84,
+   "geometry": "v9-cutline"
+  },
+  {
+   "id": "cn.bf.11",
+   "file": "cn.bf.11.png",
+   "plate": "B_front",
+   "face": "front",
+   "category": "rect",
+   "size": [
+    46,
+    46
+   ],
+   "src_box": [
+    8,
+    100,
+    50,
+    145
+   ],
+   "semantic": "待核",
+   "pair": "cn.bb.17",
+   "pair_iou": 0.83,
+   "geometry": "v9-cutline"
+  },
+  {
+   "id": "cn.bf.12",
+   "file": "cn.bf.12.png",
+   "plate": "B_front",
+   "face": "front",
+   "category": "rect",
+   "size": [
+    46,
+    46
+   ],
+   "src_box": [
+    50,
+    100,
+    93,
+    145
+   ],
+   "semantic": "待核",
+   "pair": "cn.bb.16",
+   "pair_iou": 0.83,
+   "geometry": "v9-cutline"
+  },
+  {
+   "id": "cn.bf.13",
+   "file": "cn.bf.13.png",
+   "plate": "B_front",
+   "face": "front",
+   "category": "rect",
+   "size": [
+    46,
+    46
+   ],
+   "src_box": [
+    93,
+    100,
+    135,
+    145
+   ],
+   "semantic": "待核",
+   "pair": "cn.bb.15",
+   "pair_iou": 0.83,
+   "geometry": "v9-cutline"
+  },
+  {
+   "id": "cn.bf.14",
+   "file": "cn.bf.14.png",
+   "plate": "B_front",
+   "face": "front",
+   "category": "rect",
+   "size": [
+    46,
+    46
+   ],
+   "src_box": [
+    135,
+    100,
+    178,
+    145
+   ],
+   "semantic": "待核",
+   "pair": "cn.bb.14",
+   "pair_iou": 0.85,
+   "geometry": "v9-cutline"
+  },
+  {
+   "id": "cn.bf.15",
+   "file": "cn.bf.15.png",
+   "plate": "B_front",
+   "face": "front",
+   "category": "rect",
+   "size": [
+    46,
+    46
+   ],
+   "src_box": [
+    178,
+    100,
+    220,
+    145
+   ],
+   "semantic": "待核",
+   "pair": "cn.bb.13",
+   "pair_iou": 0.87,
+   "geometry": "v9-cutline"
+  },
+  {
+   "id": "cn.bf.16",
+   "file": "cn.bf.16.png",
+   "plate": "B_front",
+   "face": "front",
+   "category": "rect",
+   "size": [
+    46,
+    46
+   ],
+   "src_box": [
+    220,
+    100,
+    263,
+    145
+   ],
+   "semantic": "待核",
+   "pair": "cn.bb.12",
+   "pair_iou": 0.87,
+   "geometry": "v9-cutline"
+  },
+  {
+   "id": "cn.bf.17",
+   "file": "cn.bf.17.png",
+   "plate": "B_front",
+   "face": "front",
+   "category": "rect",
+   "size": [
+    46,
+    46
+   ],
+   "src_box": [
+    263,
+    100,
+    305,
+    145
+   ],
+   "semantic": "待核",
+   "pair": "cn.bb.11",
+   "pair_iou": 0.87,
+   "geometry": "v9-cutline"
+  },
+  {
+   "id": "cn.bf.18",
+   "file": "cn.bf.18.png",
+   "plate": "B_front",
+   "face": "front",
+   "category": "army",
+   "size": [
+    100,
+    52
+   ],
+   "src_box": [
+    5,
+    163,
+    99,
+    216
+   ],
+   "semantic": "待核",
+   "pair": "cn.bb.21",
+   "pair_iou": 0.93,
+   "geometry": "v9-cutline"
+  },
+  {
+   "id": "cn.bf.19",
+   "file": "cn.bf.19.png",
+   "plate": "B_front",
+   "face": "front",
+   "category": "army",
+   "size": [
+    100,
+    52
+   ],
+   "src_box": [
+    108,
+    163,
+    202,
+    216
+   ],
+   "semantic": "待核",
+   "pair": "cn.bb.20",
+   "pair_iou": 0.94,
+   "geometry": "v9-cutline"
+  },
+  {
+   "id": "cn.bf.20",
+   "file": "cn.bf.20.png",
+   "plate": "B_front",
+   "face": "front",
+   "category": "army",
+   "size": [
+    100,
+    52
+   ],
+   "src_box": [
+    211,
+    163,
+    305,
+    216
+   ],
+   "semantic": "待核",
+   "pair": "cn.bb.19",
+   "pair_iou": 0.94,
+   "geometry": "v9-cutline"
+  },
+  {
+   "id": "cn.bf.21",
+   "file": "cn.bf.21.png",
+   "plate": "B_front",
+   "face": "front",
+   "category": "army",
+   "size": [
+    100,
+    52
+   ],
+   "src_box": [
+    314,
+    163,
+    408,
+    216
+   ],
+   "semantic": "待核",
+   "pair": "cn.bb.18",
+   "pair_iou": 0.95,
+   "geometry": "v9-cutline"
+  },
+  {
+   "id": "cn.bf.22",
+   "file": "cn.bf.22.png",
+   "plate": "B_front",
+   "face": "front",
+   "category": "cross",
+   "size": [
+    78,
+    66
+   ],
+   "src_box": [
+    350,
+    220,
+    425,
+    283
+   ],
+   "semantic": "待核",
+   "pair": "cn.bb.22",
+   "pair_iou": 0.87,
+   "geometry": "v9-cutline"
+  },
+  {
+   "id": "cn.bf.23",
+   "file": "cn.bf.23.png",
+   "plate": "B_front",
+   "face": "front",
+   "category": "cross",
+   "size": [
+    78,
+    66
+   ],
+   "src_box": [
+    350,
+    283,
+    425,
+    346
+   ],
+   "semantic": "待核",
+   "pair": "cn.bb.23",
+   "pair_iou": 0.88,
+   "geometry": "v9-cutline"
+  },
+  {
+   "id": "cn.bf.24",
+   "file": "cn.bf.24.png",
+   "plate": "B_front",
+   "face": "front",
+   "category": "cross",
+   "size": [
+    78,
+    66
+   ],
+   "src_box": [
+    350,
+    346,
+    425,
+    409
+   ],
+   "semantic": "待核",
+   "pair": "cn.bb.24",
+   "pair_iou": 0.9,
+   "geometry": "v9-cutline"
+  },
+  {
+   "id": "cn.bf.25",
+   "file": "cn.bf.25.png",
+   "plate": "B_front",
+   "face": "front",
+   "category": "hex",
+   "size": [
+    58,
+    52
+   ],
+   "src_box": [
+    233,
+    231,
+    282,
+    282
+   ],
+   "semantic": "待核",
+   "pair": "cn.bb.25",
+   "pair_iou": 0.77,
+   "geometry": "v9-cutline"
+  },
+  {
+   "id": "cn.bf.26",
+   "file": "cn.bf.26.png",
+   "plate": "B_front",
+   "face": "front",
+   "category": "hex",
+   "size": [
+    58,
+    52
+   ],
+   "src_box": [
+    10,
+    232,
+    60,
+    282
+   ],
+   "semantic": "待核",
+   "pair": "cn.bb.29",
+   "pair_iou": 0.77,
+   "geometry": "v9-cutline"
+  },
+  {
+   "id": "cn.bf.27",
+   "file": "cn.bf.27.png",
+   "plate": "B_front",
+   "face": "front",
+   "category": "hex",
+   "size": [
+    58,
+    52
+   ],
+   "src_box": [
+    65,
+    232,
+    116,
+    282
+   ],
+   "semantic": "待核",
+   "pair": "cn.bb.28",
+   "pair_iou": 0.79,
+   "geometry": "v9-cutline"
+  },
+  {
+   "id": "cn.bf.28",
+   "file": "cn.bf.28.png",
+   "plate": "B_front",
+   "face": "front",
+   "category": "hex",
+   "size": [
+    58,
+    52
+   ],
+   "src_box": [
+    121,
+    232,
+    171,
+    282
+   ],
+   "semantic": "待核",
+   "pair": "cn.bb.27",
+   "pair_iou": 0.76,
+   "geometry": "v9-cutline"
+  },
+  {
+   "id": "cn.bf.29",
+   "file": "cn.bf.29.png",
+   "plate": "B_front",
+   "face": "front",
+   "category": "portrait",
+   "size": [
+    60,
+    54
+   ],
+   "src_box": [
+    174,
+    233,
+    226,
+    284
+   ],
+   "semantic": "待核",
+   "pair": "cn.bb.26",
+   "pair_iou": 0.73,
+   "geometry": "v9-cutline"
+  },
+  {
+   "id": "cn.bf.30",
+   "file": "cn.bf.30.png",
+   "plate": "B_front",
+   "face": "front",
+   "category": "card",
+   "size": [
+    44,
+    74
+   ],
+   "src_box": [
+    174,
+    301,
+    212,
+    373
+   ],
+   "semantic": "待核",
+   "pair": "cn.bb.32",
+   "pair_iou": 0.65,
+   "geometry": "v9-cutline"
+  },
+  {
+   "id": "cn.bf.31",
+   "file": "cn.bf.31.png",
+   "plate": "B_front",
+   "face": "front",
+   "category": "card",
+   "size": [
+    44,
+    74
+   ],
+   "src_box": [
+    230,
+    301,
+    268,
+    373
+   ],
+   "semantic": "待核",
+   "pair": "cn.bb.31",
+   "pair_iou": 0.83,
+   "geometry": "v9-cutline"
+  },
+  {
+   "id": "cn.bf.32",
+   "file": "cn.bf.32.png",
+   "plate": "B_front",
+   "face": "front",
+   "category": "card",
+   "size": [
+    44,
+    74
+   ],
+   "src_box": [
+    121,
+    302,
+    158,
+    372
+   ],
+   "semantic": "待核",
+   "pair": "cn.bb.33",
+   "pair_iou": 0.78,
+   "geometry": "v9-cutline"
+  },
+  {
+   "id": "cn.bf.33",
+   "file": "cn.bf.33.png",
+   "plate": "B_front",
+   "face": "front",
+   "category": "card",
+   "size": [
+    44,
+    74
+   ],
+   "src_box": [
+    9,
+    303,
+    47,
+    372
+   ],
+   "semantic": "待核",
+   "pair": "cn.bb.35",
+   "pair_iou": 0.76,
+   "geometry": "v9-cutline"
+  },
+  {
+   "id": "cn.bf.34",
+   "file": "cn.bf.34.png",
+   "plate": "B_front",
+   "face": "front",
+   "category": "card",
+   "size": [
+    44,
+    74
+   ],
+   "src_box": [
+    65,
+    303,
+    102,
+    372
+   ],
+   "semantic": "待核",
+   "pair": "cn.bb.34",
+   "pair_iou": 0.71,
+   "geometry": "v9-cutline"
+  },
+  {
+   "id": "cn.bf.35",
+   "file": "cn.bf.35.png",
+   "plate": "B_front",
+   "face": "front",
+   "category": "card",
+   "size": [
+    44,
+    74
+   ],
+   "src_box": [
+    65,
+    391,
+    103,
+    461
+   ],
+   "semantic": "待核",
+   "pair": "cn.bb.40",
+   "pair_iou": 0.81,
+   "geometry": "v9-cutline"
+  },
+  {
+   "id": "cn.bf.36",
+   "file": "cn.bf.36.png",
+   "plate": "B_front",
+   "face": "front",
+   "category": "card",
+   "size": [
+    44,
+    74
+   ],
+   "src_box": [
+    10,
+    392,
+    47,
+    461
+   ],
+   "semantic": "待核",
+   "pair": "cn.bb.41",
+   "pair_iou": 0.73,
+   "geometry": "v9-cutline"
+  },
+  {
+   "id": "cn.bf.37",
+   "file": "cn.bf.37.png",
+   "plate": "B_front",
+   "face": "front",
+   "category": "card",
+   "size": [
+    44,
+    74
+   ],
+   "src_box": [
+    121,
+    392,
+    159,
+    461
+   ],
+   "semantic": "待核",
+   "pair": "cn.bb.39",
+   "pair_iou": 0.77,
+   "geometry": "v9-cutline"
+  },
+  {
+   "id": "cn.bf.38",
+   "file": "cn.bf.38.png",
+   "plate": "B_front",
+   "face": "front",
+   "category": "card",
+   "size": [
+    44,
+    74
+   ],
+   "src_box": [
+    232,
+    392,
+    269,
+    461
+   ],
+   "semantic": "待核",
+   "pair": "cn.bb.38",
+   "pair_iou": 0.75,
+   "geometry": "v9-cutline"
+  },
+  {
+   "id": "cn.bf.39",
+   "file": "cn.bf.39.png",
+   "plate": "B_front",
+   "face": "front",
+   "category": "card",
+   "size": [
+    44,
+    74
+   ],
+   "src_box": [
+    287,
+    392,
+    324,
+    461
+   ],
+   "semantic": "待核",
+   "pair": "cn.bb.36",
+   "pair_iou": 0.72,
+   "geometry": "v9-cutline"
+  },
+  {
+   "id": "cn.bf.40",
+   "file": "cn.bf.40.png",
+   "plate": "B_front",
+   "face": "front",
+   "category": "card",
+   "size": [
+    44,
+    74
+   ],
+   "src_box": [
+    174,
+    393,
+    212,
+    463
+   ],
+   "semantic": "待核",
+   "pair": "cn.bb.37",
+   "pair_iou": 0.75,
+   "geometry": "v9-cutline"
+  },
+  {
+   "id": "cn.bf.41",
+   "file": "cn.bf.41.png",
+   "plate": "B_front",
+   "face": "front",
+   "category": "rect",
+   "size": [
+    46,
+    46
+   ],
+   "src_box": [
+    367,
+    417,
+    410,
+    461
+   ],
+   "semantic": "待核",
+   "pair": null,
+   "pair_iou": null,
+   "geometry": "v9-cutline"
+  },
+  {
+   "id": "cn.bf.42",
+   "file": "cn.bf.42.png",
+   "plate": "B_front",
+   "face": "front",
+   "category": "card",
+   "size": [
+    44,
+    74
+   ],
+   "src_box": [
+    118,
+    480,
+    159,
+    553
+   ],
+   "semantic": "待核",
+   "pair": "cn.bb.47",
+   "pair_iou": 0.85,
+   "geometry": "v9-cutline"
+  },
+  {
+   "id": "cn.bf.43",
+   "file": "cn.bf.43.png",
+   "plate": "B_front",
+   "face": "front",
+   "category": "card",
+   "size": [
+    44,
+    74
+   ],
+   "src_box": [
+    173,
+    480,
+    214,
+    553
+   ],
+   "semantic": "待核",
+   "pair": "cn.bb.46",
+   "pair_iou": 0.84,
+   "geometry": "v9-cutline"
+  },
+  {
+   "id": "cn.bf.44",
+   "file": "cn.bf.44.png",
+   "plate": "B_front",
+   "face": "front",
+   "category": "card",
+   "size": [
+    44,
+    74
+   ],
+   "src_box": [
+    65,
+    481,
+    101,
+    551
+   ],
+   "semantic": "待核",
+   "pair": "cn.bb.48",
+   "pair_iou": 0.77,
+   "geometry": "v9-cutline"
+  },
+  {
+   "id": "cn.bf.45",
+   "file": "cn.bf.45.png",
+   "plate": "B_front",
+   "face": "front",
+   "category": "card",
+   "size": [
+    44,
+    74
+   ],
+   "src_box": [
+    287,
+    481,
+    323,
+    551
+   ],
+   "semantic": "待核",
+   "pair": "cn.bb.45",
+   "pair_iou": 0.75,
+   "geometry": "v9-cutline"
+  },
+  {
+   "id": "cn.bf.46",
+   "file": "cn.bf.46.png",
+   "plate": "B_front",
+   "face": "front",
+   "category": "card",
+   "size": [
+    44,
+    74
+   ],
+   "src_box": [
+    398,
+    481,
+    434,
+    551
+   ],
+   "semantic": "待核",
+   "pair": "cn.bb.43",
+   "pair_iou": 0.72,
+   "geometry": "v9-cutline"
+  },
+  {
+   "id": "cn.bf.47",
+   "file": "cn.bf.47.png",
+   "plate": "B_front",
+   "face": "front",
+   "category": "card",
+   "size": [
+    44,
+    74
+   ],
+   "src_box": [
+    9,
+    482,
+    47,
+    551
+   ],
+   "semantic": "待核",
+   "pair": "cn.bb.49",
+   "pair_iou": 0.72,
+   "geometry": "v9-cutline"
+  },
+  {
+   "id": "cn.bf.48",
+   "file": "cn.bf.48.png",
+   "plate": "B_front",
+   "face": "front",
+   "category": "card",
+   "size": [
+    44,
+    74
+   ],
+   "src_box": [
+    228,
+    482,
+    268,
+    553
+   ],
+   "semantic": "待核",
+   "pair": "cn.bb.42",
+   "pair_iou": 0.76,
+   "geometry": "v9-cutline"
+  },
+  {
+   "id": "cn.bf.49",
+   "file": "cn.bf.49.png",
+   "plate": "B_front",
+   "face": "front",
+   "category": "card",
+   "size": [
+    44,
+    74
+   ],
+   "src_box": [
+    342,
+    482,
+    379,
+    551
+   ],
+   "semantic": "待核",
+   "pair": "cn.bb.44",
+   "pair_iou": 0.76,
+   "geometry": "v9-cutline"
+  },
+  {
+   "id": "cn.bb.01",
+   "file": "cn.bb.01.png",
+   "plate": "B_back",
+   "face": "back",
+   "category": "portrait",
+   "size": [
+    60,
+    54
+   ],
+   "src_box": [
+    232,
+    27,
+    288,
+    83
+   ],
+   "semantic": "待核",
+   "pair": "cn.bf.03",
+   "pair_iou": 0.88,
+   "geometry": "v9-cutline"
+  },
+  {
+   "id": "cn.bb.02",
+   "file": "cn.bb.02.png",
+   "plate": "B_back",
+   "face": "back",
+   "category": "rect",
+   "size": [
+    46,
+    46
+   ],
+   "src_box": [
+    76,
+    32,
+    118,
+    74
+   ],
+   "semantic": "待核",
+   "pair": "cn.bf.07",
+   "pair_iou": 0.82,
+   "geometry": "v9-cutline"
+  },
+  {
+   "id": "cn.bb.03",
+   "file": "cn.bb.03.png",
+   "plate": "B_back",
+   "face": "back",
+   "category": "circle",
+   "size": [
+    44,
+    40
+   ],
+   "src_box": [
+    133,
+    32,
+    172,
+    74
+   ],
+   "semantic": "待核",
+   "pair": "cn.bf.06",
+   "pair_iou": 0.76,
+   "geometry": "v9-cutline"
+  },
+  {
+   "id": "cn.bb.04",
+   "file": "cn.bb.04.png",
+   "plate": "B_back",
+   "face": "back",
+   "category": "portrait",
+   "size": [
+    60,
+    54
+   ],
+   "src_box": [
+    341,
+    32,
+    397,
+    82
+   ],
+   "semantic": "待核",
+   "pair": "cn.bf.02",
+   "pair_iou": 0.75,
+   "geometry": "v9-cutline"
+  },
+  {
+   "id": "cn.bb.05",
+   "file": "cn.bb.05.png",
+   "plate": "B_back",
+   "face": "back",
+   "category": "portrait",
+   "size": [
+    60,
+    54
+   ],
+   "src_box": [
+    397,
+    32,
+    453,
+    82
+   ],
+   "semantic": "待核",
+   "pair": "cn.bf.01",
+   "pair_iou": 0.78,
+   "geometry": "v9-cutline"
+  },
+  {
+   "id": "cn.bb.06",
+   "file": "cn.bb.06.png",
+   "plate": "B_back",
+   "face": "back",
+   "category": "rect",
+   "size": [
+    46,
+    46
+   ],
+   "src_box": [
+    186,
+    33,
+    228,
+    76
+   ],
+   "semantic": "待核",
+   "pair": "cn.bf.05",
+   "pair_iou": 0.82,
+   "geometry": "v9-cutline"
+  },
+  {
+   "id": "cn.bb.07",
+   "file": "cn.bb.07.png",
+   "plate": "B_back",
+   "face": "back",
+   "category": "circle",
+   "size": [
+    44,
+    40
+   ],
+   "src_box": [
+    295,
+    33,
+    336,
+    66
+   ],
+   "semantic": "待核",
+   "pair": "cn.bf.04",
+   "pair_iou": 0.53,
+   "geometry": "v9-cutline"
+  },
+  {
+   "id": "cn.bb.08",
+   "file": "cn.bb.08.png",
+   "plate": "B_back",
+   "face": "back",
+   "category": "circle",
+   "size": [
+    44,
+    40
+   ],
+   "src_box": [
+    22,
+    36,
+    56,
+    74
+   ],
+   "semantic": "待核",
+   "pair": "cn.bf.08",
+   "pair_iou": 0.53,
+   "geometry": "v9-cutline"
+  },
+  {
+   "id": "cn.bb.09",
+   "file": "cn.bb.09.png",
+   "plate": "B_back",
+   "face": "back",
+   "category": "portrait",
+   "size": [
+    60,
+    54
+   ],
+   "src_box": [
+    93,
+    96,
+    150,
+    148
+   ],
+   "semantic": "待核",
+   "pair": "cn.bf.09",
+   "pair_iou": 0.87,
+   "geometry": "v9-cutline"
+  },
+  {
+   "id": "cn.bb.10",
+   "file": "cn.bb.10.png",
+   "plate": "B_back",
+   "face": "back",
+   "category": "portrait",
+   "size": [
+    60,
+    54
+   ],
+   "src_box": [
+    17,
+    97,
+    75,
+    148
+   ],
+   "semantic": "待核",
+   "pair": "cn.bf.10",
+   "pair_iou": 0.84,
+   "geometry": "v9-cutline"
+  },
+  {
+   "id": "cn.bb.11",
+   "file": "cn.bb.11.png",
+   "plate": "B_back",
+   "face": "back",
+   "category": "rect",
+   "size": [
+    46,
+    46
+   ],
+   "src_box": [
+    156,
+    99,
+    198,
+    144
+   ],
+   "semantic": "待核",
+   "pair": "cn.bf.17",
+   "pair_iou": 0.87,
+   "geometry": "v9-cutline"
+  },
+  {
+   "id": "cn.bb.12",
+   "file": "cn.bb.12.png",
+   "plate": "B_back",
+   "face": "back",
+   "category": "rect",
+   "size": [
+    46,
+    46
+   ],
+   "src_box": [
+    198,
+    99,
+    241,
+    144
+   ],
+   "semantic": "待核",
+   "pair": "cn.bf.16",
+   "pair_iou": 0.87,
+   "geometry": "v9-cutline"
+  },
+  {
+   "id": "cn.bb.13",
+   "file": "cn.bb.13.png",
+   "plate": "B_back",
+   "face": "back",
+   "category": "rect",
+   "size": [
+    46,
+    46
+   ],
+   "src_box": [
+    241,
+    99,
+    283,
+    144
+   ],
+   "semantic": "待核",
+   "pair": "cn.bf.15",
+   "pair_iou": 0.87,
+   "geometry": "v9-cutline"
+  },
+  {
+   "id": "cn.bb.14",
+   "file": "cn.bb.14.png",
+   "plate": "B_back",
+   "face": "back",
+   "category": "rect",
+   "size": [
+    46,
+    46
+   ],
+   "src_box": [
+    283,
+    99,
+    325,
+    144
+   ],
+   "semantic": "待核",
+   "pair": "cn.bf.14",
+   "pair_iou": 0.85,
+   "geometry": "v9-cutline"
+  },
+  {
+   "id": "cn.bb.15",
+   "file": "cn.bb.15.png",
+   "plate": "B_back",
+   "face": "back",
+   "category": "rect",
+   "size": [
+    46,
+    46
+   ],
+   "src_box": [
+    325,
+    99,
+    367,
+    144
+   ],
+   "semantic": "待核",
+   "pair": "cn.bf.13",
+   "pair_iou": 0.83,
+   "geometry": "v9-cutline"
+  },
+  {
+   "id": "cn.bb.16",
+   "file": "cn.bb.16.png",
+   "plate": "B_back",
+   "face": "back",
+   "category": "rect",
+   "size": [
+    46,
+    46
+   ],
+   "src_box": [
+    367,
+    99,
+    410,
+    144
+   ],
+   "semantic": "待核",
+   "pair": "cn.bf.12",
+   "pair_iou": 0.83,
+   "geometry": "v9-cutline"
+  },
+  {
+   "id": "cn.bb.17",
+   "file": "cn.bb.17.png",
+   "plate": "B_back",
+   "face": "back",
+   "category": "rect",
+   "size": [
+    46,
+    46
+   ],
+   "src_box": [
+    410,
+    99,
+    452,
+    144
+   ],
+   "semantic": "待核",
+   "pair": "cn.bf.11",
+   "pair_iou": 0.83,
+   "geometry": "v9-cutline"
+  },
+  {
+   "id": "cn.bb.18",
+   "file": "cn.bb.18.png",
+   "plate": "B_back",
+   "face": "back",
+   "category": "army",
+   "size": [
+    100,
+    52
+   ],
+   "src_box": [
+    53,
+    163,
+    146,
+    216
+   ],
+   "semantic": "待核",
+   "pair": "cn.bf.21",
+   "pair_iou": 0.95,
+   "geometry": "v9-cutline"
+  },
+  {
+   "id": "cn.bb.19",
+   "file": "cn.bb.19.png",
+   "plate": "B_back",
+   "face": "back",
+   "category": "army",
+   "size": [
+    100,
+    52
+   ],
+   "src_box": [
+    155,
+    163,
+    249,
+    216
+   ],
+   "semantic": "待核",
+   "pair": "cn.bf.20",
+   "pair_iou": 0.94,
+   "geometry": "v9-cutline"
+  },
+  {
+   "id": "cn.bb.20",
+   "file": "cn.bb.20.png",
+   "plate": "B_back",
+   "face": "back",
+   "category": "army",
+   "size": [
+    100,
+    52
+   ],
+   "src_box": [
+    258,
+    163,
+    352,
+    216
+   ],
+   "semantic": "待核",
+   "pair": "cn.bf.19",
+   "pair_iou": 0.94,
+   "geometry": "v9-cutline"
+  },
+  {
+   "id": "cn.bb.21",
+   "file": "cn.bb.21.png",
+   "plate": "B_back",
+   "face": "back",
+   "category": "army",
+   "size": [
+    100,
+    52
+   ],
+   "src_box": [
+    361,
+    163,
+    454,
+    216
+   ],
+   "semantic": "待核",
+   "pair": "cn.bf.18",
+   "pair_iou": 0.93,
+   "geometry": "v9-cutline"
+  },
+  {
+   "id": "cn.bb.22",
+   "file": "cn.bb.22.png",
+   "plate": "B_back",
+   "face": "back",
+   "category": "cross",
+   "size": [
+    78,
+    66
+   ],
+   "src_box": [
+    35,
+    221,
+    108,
+    284
+   ],
+   "semantic": "待核",
+   "pair": "cn.bf.22",
+   "pair_iou": 0.87,
+   "geometry": "v9-cutline"
+  },
+  {
+   "id": "cn.bb.23",
+   "file": "cn.bb.23.png",
+   "plate": "B_back",
+   "face": "back",
+   "category": "cross",
+   "size": [
+    78,
+    66
+   ],
+   "src_box": [
+    35,
+    284,
+    108,
+    346
+   ],
+   "semantic": "待核",
+   "pair": "cn.bf.23",
+   "pair_iou": 0.88,
+   "geometry": "v9-cutline"
+  },
+  {
+   "id": "cn.bb.24",
+   "file": "cn.bb.24.png",
+   "plate": "B_back",
+   "face": "back",
+   "category": "cross",
+   "size": [
+    78,
+    66
+   ],
+   "src_box": [
+    35,
+    346,
+    108,
+    409
+   ],
+   "semantic": "待核",
+   "pair": "cn.bf.24",
+   "pair_iou": 0.9,
+   "geometry": "v9-cutline"
+  },
+  {
+   "id": "cn.bb.25",
+   "file": "cn.bb.25.png",
+   "plate": "B_back",
+   "face": "back",
+   "category": "portrait",
+   "size": [
+    60,
+    54
+   ],
+   "src_box": [
+    174,
+    228,
+    230,
+    286
+   ],
+   "semantic": "待核",
+   "pair": "cn.bf.25",
+   "pair_iou": 0.77,
+   "geometry": "v9-cutline"
+  },
+  {
+   "id": "cn.bb.26",
+   "file": "cn.bb.26.png",
+   "plate": "B_back",
+   "face": "back",
+   "category": "portrait",
+   "size": [
+    60,
+    54
+   ],
+   "src_box": [
+    230,
+    228,
+    286,
+    286
+   ],
+   "semantic": "待核",
+   "pair": "cn.bf.29",
+   "pair_iou": 0.73,
+   "geometry": "v9-cutline"
+  },
+  {
+   "id": "cn.bb.27",
+   "file": "cn.bb.27.png",
+   "plate": "B_back",
+   "face": "back",
+   "category": "portrait",
+   "size": [
+    60,
+    54
+   ],
+   "src_box": [
+    286,
+    228,
+    343,
+    286
+   ],
+   "semantic": "待核",
+   "pair": "cn.bf.28",
+   "pair_iou": 0.76,
+   "geometry": "v9-cutline"
+  },
+  {
+   "id": "cn.bb.28",
+   "file": "cn.bb.28.png",
+   "plate": "B_back",
+   "face": "back",
+   "category": "portrait",
+   "size": [
+    60,
+    54
+   ],
+   "src_box": [
+    343,
+    228,
+    399,
+    286
+   ],
+   "semantic": "待核",
+   "pair": "cn.bf.27",
+   "pair_iou": 0.79,
+   "geometry": "v9-cutline"
+  },
+  {
+   "id": "cn.bb.29",
+   "file": "cn.bb.29.png",
+   "plate": "B_back",
+   "face": "back",
+   "category": "portrait",
+   "size": [
+    60,
+    54
+   ],
+   "src_box": [
+    399,
+    228,
+    455,
+    286
+   ],
+   "semantic": "待核",
+   "pair": "cn.bf.26",
+   "pair_iou": 0.77,
+   "geometry": "v9-cutline"
+  },
+  {
+   "id": "cn.bb.30",
+   "file": "cn.bb.30.png",
+   "plate": "B_back",
+   "face": "back",
+   "category": "card",
+   "size": [
+    44,
+    74
+   ],
+   "src_box": [
+    133,
+    299,
+    177,
+    375
+   ],
+   "semantic": "待核",
+   "pair": null,
+   "pair_iou": null,
+   "geometry": "v9-cutline"
+  },
+  {
+   "id": "cn.bb.31",
+   "file": "cn.bb.31.png",
+   "plate": "B_back",
+   "face": "back",
+   "category": "card",
+   "size": [
+    44,
+    74
+   ],
+   "src_box": [
+    189,
+    300,
+    233,
+    375
+   ],
+   "semantic": "待核",
+   "pair": "cn.bf.31",
+   "pair_iou": 0.83,
+   "geometry": "v9-cutline"
+  },
+  {
+   "id": "cn.bb.32",
+   "file": "cn.bb.32.png",
+   "plate": "B_back",
+   "face": "back",
+   "category": "bigcard",
+   "size": [
+    56,
+    74
+   ],
+   "src_box": [
+    234,
+    300,
+    289,
+    376
+   ],
+   "semantic": "待核",
+   "pair": "cn.bf.30",
+   "pair_iou": 0.65,
+   "geometry": "v9-cutline"
+  },
+  {
+   "id": "cn.bb.33",
+   "file": "cn.bb.33.png",
+   "plate": "B_back",
+   "face": "back",
+   "category": "card",
+   "size": [
+    44,
+    74
+   ],
+   "src_box": [
+    300,
+    300,
+    344,
+    375
+   ],
+   "semantic": "待核",
+   "pair": "cn.bf.32",
+   "pair_iou": 0.78,
+   "geometry": "v9-cutline"
+  },
+  {
+   "id": "cn.bb.34",
+   "file": "cn.bb.34.png",
+   "plate": "B_back",
+   "face": "back",
+   "category": "bigcard",
+   "size": [
+    56,
+    74
+   ],
+   "src_box": [
+    351,
+    300,
+    399,
+    375
+   ],
+   "semantic": "待核",
+   "pair": "cn.bf.34",
+   "pair_iou": 0.71,
+   "geometry": "v9-cutline"
+  },
+  {
+   "id": "cn.bb.35",
+   "file": "cn.bb.35.png",
+   "plate": "B_back",
+   "face": "back",
+   "category": "bigcard",
+   "size": [
+    56,
+    74
+   ],
+   "src_box": [
+    411,
+    300,
+    457,
+    375
+   ],
+   "semantic": "待核",
+   "pair": "cn.bf.33",
+   "pair_iou": 0.76,
+   "geometry": "v9-cutline"
+  },
+  {
+   "id": "cn.bb.36",
+   "file": "cn.bb.36.png",
+   "plate": "B_back",
+   "face": "back",
+   "category": "bigcard",
+   "size": [
+    56,
+    74
+   ],
+   "src_box": [
+    131,
+    388,
+    177,
+    465
+   ],
+   "semantic": "待核",
+   "pair": "cn.bf.39",
+   "pair_iou": 0.72,
+   "geometry": "v9-cutline"
+  },
+  {
+   "id": "cn.bb.37",
+   "file": "cn.bb.37.png",
+   "plate": "B_back",
+   "face": "back",
+   "category": "card",
+   "size": [
+    44,
+    74
+   ],
+   "src_box": [
+    244,
+    388,
+    288,
+    465
+   ],
+   "semantic": "待核",
+   "pair": "cn.bf.40",
+   "pair_iou": 0.75,
+   "geometry": "v9-cutline"
+  },
+  {
+   "id": "cn.bb.38",
+   "file": "cn.bb.38.png",
+   "plate": "B_back",
+   "face": "back",
+   "category": "card",
+   "size": [
+    44,
+    74
+   ],
+   "src_box": [
+    188,
+    389,
+    233,
+    465
+   ],
+   "semantic": "待核",
+   "pair": "cn.bf.38",
+   "pair_iou": 0.75,
+   "geometry": "v9-cutline"
+  },
+  {
+   "id": "cn.bb.39",
+   "file": "cn.bb.39.png",
+   "plate": "B_back",
+   "face": "back",
+   "category": "card",
+   "size": [
+    44,
+    74
+   ],
+   "src_box": [
+    299,
+    389,
+    344,
+    465
+   ],
+   "semantic": "待核",
+   "pair": "cn.bf.37",
+   "pair_iou": 0.77,
+   "geometry": "v9-cutline"
+  },
+  {
+   "id": "cn.bb.40",
+   "file": "cn.bb.40.png",
+   "plate": "B_back",
+   "face": "back",
+   "category": "card",
+   "size": [
+    44,
+    74
+   ],
+   "src_box": [
+    356,
+    389,
+    399,
+    465
+   ],
+   "semantic": "待核",
+   "pair": "cn.bf.35",
+   "pair_iou": 0.81,
+   "geometry": "v9-cutline"
+  },
+  {
+   "id": "cn.bb.41",
+   "file": "cn.bb.41.png",
+   "plate": "B_back",
+   "face": "back",
+   "category": "bigcard",
+   "size": [
+    56,
+    74
+   ],
+   "src_box": [
+    410,
+    389,
+    456,
+    465
+   ],
+   "semantic": "待核",
+   "pair": "cn.bf.36",
+   "pair_iou": 0.73,
+   "geometry": "v9-cutline"
+  },
+  {
+   "id": "cn.bb.42",
+   "file": "cn.bb.42.png",
+   "plate": "B_back",
+   "face": "back",
+   "category": "card",
+   "size": [
+    44,
+    74
+   ],
+   "src_box": [
+    189,
+    478,
+    233,
+    555
+   ],
+   "semantic": "待核",
+   "pair": "cn.bf.48",
+   "pair_iou": 0.76,
+   "geometry": "v9-cutline"
+  },
+  {
+   "id": "cn.bb.43",
+   "file": "cn.bb.43.png",
+   "plate": "B_back",
+   "face": "back",
+   "category": "bigcard",
+   "size": [
+    56,
+    74
+   ],
+   "src_box": [
+    21,
+    479,
+    67,
+    555
+   ],
+   "semantic": "待核",
+   "pair": "cn.bf.46",
+   "pair_iou": 0.72,
+   "geometry": "v9-cutline"
+  },
+  {
+   "id": "cn.bb.44",
+   "file": "cn.bb.44.png",
+   "plate": "B_back",
+   "face": "back",
+   "category": "card",
+   "size": [
+    44,
+    74
+   ],
+   "src_box": [
+    78,
+    479,
+    122,
+    555
+   ],
+   "semantic": "待核",
+   "pair": "cn.bf.49",
+   "pair_iou": 0.76,
+   "geometry": "v9-cutline"
+  },
+  {
+   "id": "cn.bb.45",
+   "file": "cn.bb.45.png",
+   "plate": "B_back",
+   "face": "back",
+   "category": "card",
+   "size": [
+    44,
+    74
+   ],
+   "src_box": [
+    133,
+    479,
+    177,
+    555
+   ],
+   "semantic": "待核",
+   "pair": "cn.bf.45",
+   "pair_iou": 0.75,
+   "geometry": "v9-cutline"
+  },
+  {
+   "id": "cn.bb.46",
+   "file": "cn.bb.46.png",
+   "plate": "B_back",
+   "face": "back",
+   "category": "card",
+   "size": [
+    44,
+    74
+   ],
+   "src_box": [
+    244,
+    479,
+    289,
+    555
+   ],
+   "semantic": "待核",
+   "pair": "cn.bf.43",
+   "pair_iou": 0.84,
+   "geometry": "v9-cutline"
+  },
+  {
+   "id": "cn.bb.47",
+   "file": "cn.bb.47.png",
+   "plate": "B_back",
+   "face": "back",
+   "category": "card",
+   "size": [
+    44,
+    74
+   ],
+   "src_box": [
+    300,
+    479,
+    344,
+    555
+   ],
+   "semantic": "待核",
+   "pair": "cn.bf.42",
+   "pair_iou": 0.85,
+   "geometry": "v9-cutline"
+  },
+  {
+   "id": "cn.bb.48",
+   "file": "cn.bb.48.png",
+   "plate": "B_back",
+   "face": "back",
+   "category": "card",
+   "size": [
+    44,
+    74
+   ],
+   "src_box": [
+    356,
+    479,
+    399,
+    555
+   ],
+   "semantic": "待核",
+   "pair": "cn.bf.44",
+   "pair_iou": 0.77,
+   "geometry": "v9-cutline"
+  },
+  {
+   "id": "cn.bb.49",
+   "file": "cn.bb.49.png",
+   "plate": "B_back",
+   "face": "back",
+   "category": "bigcard",
+   "size": [
+    56,
+    74
+   ],
+   "src_box": [
+    411,
+    479,
+    459,
+    555
+   ],
+   "semantic": "待核",
+   "pair": "cn.bf.47",
+   "pair_iou": 0.72,
+   "geometry": "v9-cutline"
+  }
+ ],
+ "pairing": {
+  "method": "水平镜像（板宽 463，背面 = 463-x）后按 bbox IoU 贪心一对一匹配",
+  "axis": "horizontal",
+  "mirror_x": "W - x",
+  "threshold_iou": 0.35,
+  "paired": 194,
+  "unpaired_note": "A 正 cn.af.04（1649 断头台标记）与 B 正 cn.bf.41 的镜像位置印的是 W 出版标记，已排除非算子故无配对；B 背 cn.bb.30 的镜像位置被 B 正字标占用。"
+ },
+ "naming": "cn.<板面>.<序号>：af=板A正 ab=板A背 bf=板B正 bb=板B背；序号板内自上而下、自左而右（v7 重排）",
+ "note": "边界=切痕内缘（切痕线与外侧纸边全丢弃）；rect 类 alpha 全 255（弃用凸包/填洞/MaxFilter）；hex/circle 模板 4x 超采样；REDCROSS 拱缺口+红字救援沿用 v8",
+ "v9_qa_summary": {
+  "ring_dirty": 37,
+  "seam_touched": 23,
+  "size_outlier": 25,
+  "pair_regress": 6
+ },
+ "v9_fallback_stats": {
+  "scan": 595,
+  "mirror": 131,
+  "median": 40,
+  "v7inset": 22,
+  "override": 0,
+  "v8": 0,
+  "coarse": 0
+ }
+}

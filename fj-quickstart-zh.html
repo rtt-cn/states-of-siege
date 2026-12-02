@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第一次吉哈德 · 简易流程（10 分钟上手）</title>
+<style>
+:root{--paper:#fffdf8;--ink:#1b1b1b;--muted:#5c564c;--line:#9a9384;--soft:#f3efe2}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0 auto;padding:28px 20px 72px;max-width:920px;background:var(--paper);color:var(--ink);
+  font:16px/1.78 "Songti SC","Source Han Serif SC","Noto Serif CJK SC","STSong","SimSun",serif}
+h1,h2,h3{font-family:"PingFang SC","Microsoft YaHei","Source Han Sans SC","Noto Sans CJK SC",sans-serif;line-height:1.35}
+h1{font-size:25px;margin:0 0 18px;padding-bottom:8px;border-bottom:2px solid var(--ink)}
+h2{font-size:19px;margin:34px 0 12px;padding-bottom:5px;border-bottom:1px solid var(--line)}
+p{margin:9px 0}
+strong{font-weight:700}
+code{font-family:Consolas,"Courier New",monospace;font-size:.92em;background:var(--soft);padding:0 3px}
+hr{border:0;border-top:1px solid var(--line);margin:26px 0}
+blockquote{margin:12px 0;padding:7px 13px;border-left:3px solid #b9a887;background:#f8f5ea;color:#333}
+blockquote p{margin:5px 0}
+ul,ol{margin:9px 0;padding-left:26px}
+li{margin:4px 0}
+.tbl{overflow-x:auto;margin:13px 0;border:1px solid var(--line);background:#fff}
+table{border-collapse:collapse;min-width:100%;font-size:14.5px;line-height:1.55}
+th,td{border:1px solid #a9a294;padding:5px 8px;vertical-align:top}
+th{background:var(--soft);font-weight:700}
+#toc{columns:2;column-gap:28px;border:1px solid var(--line);background:#faf7ee;padding:10px 16px 12px;margin:20px 0 8px}
+#toc h2{column-span:all;font-size:16px;margin:2px 0 8px;border:0;padding:0}
+#toc ol{margin:0;padding-left:20px}
+#toc a{color:#1b3a5c;text-decoration:none}
+a{color:#1b3a5c}
+a.top{position:fixed;right:14px;bottom:14px;display:inline-block;padding:7px 11px;border:1px solid var(--line);
+  background:#fffdf8;color:#333;text-decoration:none;font-size:13px;font-family:sans-serif}
+.foot{margin-top:42px;padding-top:10px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+@media screen and (max-width:820px){body{padding:18px 12px 64px;font-size:15.5px}#toc{columns:1}table{font-size:13.5px}}
+@media print{@page{size:A4;margin:16mm 14mm}body{max-width:none;padding:0;font-size:10.5pt;background:#fff}a.top{display:none}h1,h2{break-after:avoid}}
+</style>
+</head>
+<body>
+<h1>第一次吉哈德 · 简易流程（10 分钟上手）</h1>
+<blockquote><p>这份是「照着点就能玩」的速查。规则细节以 <code>rules-fj-zh.html</code>（中文规则）和 <code>aide-fj-zh.html</code>（辅助卡 / 玩家帮助卡）为准。</p></blockquote>
+<nav id="toc"><h2>目录</h2><ol>
+<li><a href="#h2-1">一、先搞懂三件事</a></li>
+<li><a href="#h2-2">二、第一次进游戏，先看这几个位置</a></li>
+<li><a href="#h2-3">三、一个回合照着做（四阶段）</a></li>
+<li><a href="#h2-4">四、行动阶段：AP 怎么花</a></li>
+<li><a href="#h2-5">五、什么时候算赢／输</a></li>
+<li><a href="#h2-6">六、第一局建议</a></li>
+<li><a href="#h2-7">七、常见疑问</a></li>
+</ol></nav>
+
+<h2 id="h2-1">一、先搞懂三件事</h2>
+<ol>
+<li><strong>抽并打出一张事件卡＝一个回合</strong>。每回合固定按 A 事件 → B 阿拉伯 → C 行动 → D 回合结束 四阶段走 [4.0]。</li>
+<li><strong>你指挥十四个帝国／王国抵御阿拉伯扩张</strong>：基础局四条路径、进阶局六条路径；阿拉伯军队沿路径往你的首都方向推进。</li>
+<li><strong>打到第 50 号卡才结算</strong>：那时按结果点（OP）判定胜负等级 [5.2]；中途也可能猝死失败 [5.1]。</li>
+</ol>
+
+<h2 id="h2-2">二、第一次进游戏，先看这几个位置</h2>
+<div class="tbl"><table><thead><tr><th>界面位置</th><th>是什么</th></tr></thead><tbody>
+<tr><td>版图上的路径、土地格与军队算子</td><td>四条（基础）／六条（进阶）推进路径；点算子可看当前状态与可用动作</td></tr>
+<tr><td>顶栏第二行「下一阶段」</td><td>推进四阶段流程；旁边的「撤销」回退上一步</td></tr>
+<tr><td>左上「≡ 功能」按钮</td><td>视图开关、版图行动（按位置分组）、路径状态表、局面、游戏牌表</td></tr>
+<tr><td>齿轮菜单</td><td>算子图例、本作说明、中文规则、辅助卡、本页简易流程</td></tr>
+<tr><td>左侧栏与日志</td><td>局面信息与每一步的结算记录</td></tr>
+</tbody></table></div>
+
+<h2 id="h2-3">三、一个回合照着做（四阶段）</h2>
+<ol>
+<li><strong>A 事件阶段 [6.0]</strong>：翻卡，按卡面事件结算（挺进、宗教、统治者、神佑等）。</li>
+<li><strong>B 阿拉伯阶段 [7.0]</strong>：按行动玫瑰图判定阿拉伯方的命中，施加伤害与撤退 [7.1]–[7.6]。</li>
+<li><strong>C 行动阶段 [8.0]</strong>：这是你主要操作的阶段，按战略顺序花 AP（见下一节）。</li>
+<li><strong>D 回合结束阶段 [14.0]</strong>：按帮助卡收尾、检查状态，然后翻下一张卡。</li>
+</ol>
+<blockquote><p>详细步骤顺序见辅助卡（玩家帮助卡）的 [4.1]；本页只给节奏，不替代逐条判定。</p></blockquote>
+
+<h2 id="h2-4">四、行动阶段：AP 怎么花</h2>
+<ul>
+<li><strong>战略顺序 [8.1]</strong>：必须先在西战区（或西战区分裂时的希腊路径）花 AP 并完成那里的所有行动，再逆时针往其他战区走。</li>
+<li><strong>统一 / 分裂战区 [8.2]</strong>：同战区两条路径属同一帝国时，AP 可自由分配；若有「蛮族」军队（无统治者）导致战区分裂，每条蛮族路径至少要花 1 AP，否则这个 AP 作废。</li>
+<li><strong>攻击 [8.3]</strong>：选一支军队攻击阿拉伯人，AP 成本看通道地形——普通或山地 1 AP、河流 2 AP、海峡 1／2／3 AP（由塞浦路斯轨道上的制海权决定）。</li>
+<li><strong>整备 [8.4]</strong>：1 AP 把虚弱军队恢复一级（溃散 → 虚弱，或虚弱 → 强大）；想一次从溃散回到强大就花 2 AP。带「受诅」标记的算子不能整备。整备完的军队当回合即可攻击。</li>
+<li>其余行动（希腊海军、宗教、小国轨道、贸易等）见规则书 [8.5] 以后；版图上的「版图行动」面板会把当前可选动作按位置分组列出。</li>
+</ul>
+
+<h2 id="h2-5">五、什么时候算赢／输</h2>
+<ul>
+<li><strong>猝死失败 [5.1]</strong>：玩家军队被迫从罗马撤退，游戏立即结束、惨败。</li>
+<li><strong>正常结束 [5.2]</strong>：打出第 50 号卡（倭马亚哈里发国被阿拔斯人推翻）时结算结果点 OP：含伊斯兰标记土地的棕圈数字 + 阿拉伯控制的土地数 + 小国轨道加减 − 玩家军队／城堡／首都的扣减。OP 从「低于 −15」到「56+」共七档胜负等级。</li>
+<li>进阶局还会按当前克尔白数字加减 OP，详见规则书 [5.2] E。</li>
+</ul>
+
+<h2 id="h2-6">六、第一局建议</h2>
+<ol>
+<li>先打<strong>基础局（四路径）</strong>，进阶的六路径、贸易、关键城市等内容等熟悉节奏后再开。</li>
+<li>每回合先读卡，再按「西战区 → 逆时针」的顺序想一遍 AP 分配，别在错误的顺序上浪费行动。</li>
+<li>多用「路径状态表」和「算子图例」核对局面；不确定就撤销重试，单人局没有时间压力。</li>
+</ol>
+
+<h2 id="h2-7">七、常见疑问</h2>
+<p><strong>Q：为什么某个动作点不了？</strong>A：先看是否在 C 行动阶段、是否轮到该战区的战略顺序、AP 是否够，以及该动作是否被「蛮族路径至少 1 AP」的约束占住。</p>
+<p><strong>Q：攻击到底要几个 AP？</strong>A：看两点之间的通道类型，山和普通通道都是 1，河流 2，海峡由塞浦路斯轨道决定。</p>
+<p><strong>Q：OP 怎么算？</strong>A：第 50 号卡打出时按规则书 [5.2] 的 A–E 五项逐条相加减；界面里的局面与路径状态表可帮你数格子。</p>
+<hr>
+<p>完整规则见 <code>rules-fj-zh.html</code>；速查与行动顺序见 <code>aide-fj-zh.html</code>。</p>
+<a class="top" href="#toc">↑ 目录</a>
+<p class="foot">规则以原版规则书为准。</p>
+</body>
+</html>

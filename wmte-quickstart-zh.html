@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>我们必须禀报天皇 · 简易流程（10 分钟上手）</title>
+<!-- 由 简易流程-中文.md 生成；重新生成：python build_wmte_docs.py --only quick -->
+<style>
+:root{--paper:#fffdf8;--ink:#1b1b1b;--muted:#5c564c;--line:#9a9384;--soft:#f3efe2}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0 auto;padding:28px 20px 72px;max-width:920px;background:var(--paper);color:var(--ink);
+  font:16px/1.78 "Songti SC","Source Han Serif SC","Noto Serif CJK SC","Source Han Serif CN","STSong","SimSun",serif}
+h1,h2,h3{font-family:"PingFang SC","Microsoft YaHei","Source Han Sans SC","Noto Sans CJK SC",sans-serif;line-height:1.35}
+h1{font-size:25px;margin:0 0 18px;padding-bottom:8px;border-bottom:2px solid var(--ink)}
+h2{font-size:19px;margin:34px 0 12px;padding-bottom:5px;border-bottom:1px solid var(--line)}
+h3{font-size:16.5px;margin:22px 0 8px}
+p{margin:9px 0}
+strong{font-weight:700}
+em{font-style:normal;color:#7a4a00}
+code{font-family:"Cascadia Mono",Consolas,"Courier New",monospace;font-size:.92em;background:var(--soft);
+  padding:0 3px;border-radius:2px;word-break:break-all}
+hr{border:0;border-top:1px solid var(--line);margin:26px 0}
+blockquote{margin:12px 0;padding:7px 13px;border-left:3px solid #b9a887;background:#f8f5ea;color:#333}
+blockquote p{margin:5px 0}
+blockquote ul,blockquote ol{margin:5px 0 5px 20px}
+ul,ol{margin:9px 0;padding-left:26px}
+li{margin:4px 0}
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:13px 0;border:1px solid var(--line);background:#fff}
+table{border-collapse:collapse;min-width:100%;font-size:14.5px;line-height:1.55}
+th,td{border:1px solid #a9a294;padding:5px 8px;vertical-align:top;word-break:break-word}
+.tbl table td:first-child{min-width:78px}
+th{background:var(--soft);font-weight:700;white-space:nowrap}
+tbody tr:nth-child(even){background:#fbf9f2}
+#toc{columns:2;column-gap:28px;border:1px solid var(--line);background:#faf7ee;padding:10px 16px 12px;margin:20px 0 8px}
+#toc h2{column-span:all;font-size:16px;margin:2px 0 8px;border:0;padding:0}
+#toc ol{margin:0;padding-left:20px}
+#toc li{break-inside:avoid;margin:2px 0}
+#toc .toc-l1{font-weight:700;margin-top:7px;list-style:none;margin-left:-18px}
+#toc .toc-l2{padding-left:6px}
+#toc .toc-l3{padding-left:22px;font-size:.94em}
+#toc a{color:#1b3a5c;text-decoration:none}
+#toc a:hover{text-decoration:underline}
+a.top{position:fixed;right:14px;bottom:14px;z-index:9;display:inline-block;padding:7px 11px;
+  border:1px solid var(--line);background:#fffdf8;color:#333;text-decoration:none;font-size:13px;
+  font-family:"PingFang SC","Microsoft YaHei",sans-serif;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+a.top:hover{background:var(--soft)}
+.foot{margin-top:42px;padding-top:10px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+@media screen and (max-width:820px){
+  body{padding:18px 12px 64px;font-size:15.5px}
+  #toc{columns:1}
+  .tbl table{min-width:640px}
+  .tbl.wide table{min-width:760px}
+  table{font-size:13.5px}
+  a.top{right:8px;bottom:8px}
+}
+@media print{
+  @page{size:A4;margin:16mm 14mm}
+  body{max-width:none;padding:0;font-size:10.5pt;line-height:1.62;background:#fff}
+  #toc{columns:2;background:#fff}
+  a.top{display:none}
+  .tbl{overflow:visible;border:0}
+  table{font-size:9pt;min-width:0!important;width:100%}
+  .tbl.wide table{font-size:8.3pt}
+  th,td{padding:3px 4px}
+  h1,h2,h3{break-after:avoid}
+  tr,blockquote,#toc li{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<h1>我们必须禀报天皇 · 简易流程（10 分钟上手）</h1>
+<blockquote><p>这份是「照着点就能玩」的速查，规则细节以 <code>wmte-rules-zh.html</code>（规则书）和 <code>wmte-aide-zh.html</code>（辅助卡）为准。</p></blockquote>
+<nav id="toc"><h2>目录</h2><ol class="toc-list"><li class="toc-l2"><a href="#h2-1">一、先搞懂三件事</a></li><li class="toc-l2"><a href="#h2-2">二、第一次进游戏，先看这几个位置</a></li><li class="toc-l2"><a href="#h2-3">三、一个回合照着做（八步）</a></li><li class="toc-l3"><a href="#h3-4">第 1 步：看卡</a></li><li class="toc-l3"><a href="#h3-5">第 2 步：军事阶段——移动盟军</a></li><li class="toc-l3"><a href="#h3-6">第 3 步：资源阶段</a></li><li class="toc-l3"><a href="#h3-7">第 4 步：指令阶段——花行动点</a></li><li class="toc-l3"><a href="#h3-8">第 5 步：管理阶段</a></li><li class="toc-l3"><a href="#h3-9">第 6 步：下一张卡</a></li><li class="toc-l2"><a href="#h2-10">四、卡面怎么读（从上到下）</a></li><li class="toc-l2"><a href="#h2-11">五、什么时候算赢/输</a></li><li class="toc-l2"><a href="#h2-12">六、第一局建议（避免一上来就崩）</a></li><li class="toc-l2"><a href="#h2-13">七、常见疑问</a></li><li class="toc-l2"><a href="#h2-14">八、上手后的进阶顺序</a></li></ol></nav>
+<h2 id="h2-1">一、先搞懂三件事</h2>
+<ol><li><strong>一个回合 = 一张事件卡</strong>。翻一张卡，按卡面从上到下执行，然后进入下一张。</li><li><strong>盟军从外围往日本走</strong>。轨道编号越小越靠近日本，第 0 格是日本本岛。盟军单位站在第 0 格 = 你输了。</li><li><strong>你的资源有三个</strong>：陆-海军、威望、石油。三个同时归零 = 立即崩溃。任意一个到 0 会限制你攻击（陆-海军或石油为 0 时每回合只能打一次）。</li></ol>
+<h2 id="h2-2">二、第一次进游戏，先看这几个位置</h2>
+<div class="tbl"><table><thead><tr><th>界面位置</th><th>是什么</th></tr></thead><tbody><tr><td>版图上五个圆形算子</td><td>五条盟军战线，角标是「BV」和当前格号</td></tr><tr><td>版图中间方框「日本」</td><td>第 0 格，所有战线的终点</td></tr><tr><td>顶部按钮条</td><td>攻击、击出、筑垒、资源、挺进、撤退、撤军、结束阶段等</td></tr><tr><td>右下角卡面条</td><td>本回合的事件卡，点开可看完整卡面</td></tr><tr><td>左侧栏</td><td>战线列表、资源、回合信息、日志</td></tr></tbody></table></div>
+<h2 id="h2-3">三、一个回合照着做（八步）</h2>
+<h3 id="h3-4">第 1 步：看卡</h3>
+<p>点「下一阶段」翻出本回合事件卡。先读三个东西：</p>
+<ul><li><strong>资源行</strong>（例：国威 +1，石油 −1）——资源阶段会自动结算。</li><li><strong>命令</strong>（例：3 行动点）——这是你本回合能花的行动数。</li><li><strong>DRM 行</strong>（例：−1DRM 对 ABDA；+1DRM 对英国）——这是本回合打卡片时的修正。</li></ul>
+<p>如果卡面还有<strong>挺进单位</strong>（例：麦大帅 撤退），那是军事阶段要移动的战线。</p>
+<h3 id="h3-5">第 2 步：军事阶段——移动盟军</h3>
+<p>按卡面「挺进单位」那一行，用顶部「➜ 挺进」或「➜ 撤退」点对应的战线。</p>
+<ul><li>挺进 = 朝日本走 = 格号 −1。</li><li>撤退 = 远离日本 = 格号 +1。</li><li>卡面写「所有战线」就每条都动一次；写「任意一个」就只选一条。</li></ul>
+<p>如果目标格有防御工事，系统会自动掷骰判定，日志里会写「被阻挡 / 通过」。</p>
+<h3 id="h3-6">第 3 步：资源阶段</h3>
+<p>点「下一阶段」，卡面资源行自动结算。如果日志出现「[提示] 资源行未识别」，用「▤ 手动结算」按卡面自己加减。</p>
+<h3 id="h3-7">第 4 步：指令阶段——花行动点</h3>
+<p>这是你真正做决策的地方。行动点有限，优先级建议：</p>
+<ol><li><strong>有战线进入第 0 格 → 先万岁突击</strong>（系统会强制你先做）。</li><li><strong>有战线快要到最高格（红框）→ 考虑击出</strong>（2 行动 + 1 石油，成功 +1 威望，累计 3 个直接赢）。</li><li><strong>有战线威胁大 → 攻击</strong>（1 行动，掷骰 + DRM &gt; BV 就把它推远一格）。</li><li><strong>资源见底 → 资源行动</strong>（1 行动，掷骰 &gt; 当前格号就 +1）。</li><li><strong>有可用工事 + 日本控制的岛屿区 → 筑垒</strong>（1 行动，挡一次挺进）。</li></ol>
+<p>每花一个行动点，按钮条上的行动数会减少；用完就只能结束阶段。</p>
+<h3 id="h3-8">第 5 步：管理阶段</h3>
+<p>点「下一阶段」进入管理阶段，系统自动做三件事：</p>
+<ol><li>战败判定（盟军在本岛 / 陆-海军与威望同时 0）。</li><li>收回 DRM、回收同区工事、把旋转的战线转回来。</li><li>ABDA 在 Java 就翻面让石油流动；石油在格 6 就发 +1DRM。</li></ol>
+<h3 id="h3-9">第 6 步：下一张卡</h3>
+<p>再点「下一阶段」进入下一回合，回到第 1 步。</p>
+<h2 id="h2-10">四、卡面怎么读（从上到下）</h2>
+<ol><li><strong>标题 + 时代编号</strong>：黄 = 早期 #1–19，蓝 = 中期 #20–40，灰 = 晚期 #41–60。</li><li><strong>挺进单位</strong>（不是每张都有）：列出哪条战线挺进或撤退。</li><li><strong>资源</strong>：国威 / 石油 / 日军的增减，资源阶段结算。</li><li><strong>命令</strong>：本回合行动点。</li><li><strong>DRM 行</strong>：本回合攻击对应战线的修正，可能有 2–3 条。</li></ol>
+<h2 id="h2-11">五、什么时候算赢/输</h2>
+<ul><li><strong>赢</strong>：60 张卡打完还没输 = 生存性胜利；击出 3 个盟军前线 = 军事胜利（立即）。</li><li><strong>输</strong>：三资源同时 0（立即）；管理阶段盟军占据日本本岛；管理阶段陆-海军与威望同时 0。</li></ul>
+<h2 id="h2-12">六、第一局建议（避免一上来就崩）</h2>
+<ul><li><strong>别急着击出</strong>。击出要 2 行动 + 1 石油，早期行动点只有 2–4，先把逼近本岛的战线打回去更划算。</li><li><strong>优先处理离日本最近的战线</strong>。英国与 ABDA 起始就在第 1 格（英国在香港、ABDA 在荷属婆罗洲），一旦被卡面要求挺进就直接压到日本本岛。</li><li><strong>石油别乱花</strong>。击出、部分事件都要石油，石油还是资源行动的目标。</li><li><strong>DRM 看清楚再打</strong>。打卡片给的负 DRM 可能让你的攻击从「5 成功」变成「6 才成功」。</li><li><strong>旋转的战线本回合不能再打</strong>，所以一次成功的攻击等于这条线本回合安全了。</li><li><strong>行动点不保留</strong>，每回合尽量花完。</li></ul>
+<h2 id="h2-13">七、常见疑问</h2>
+<p><strong>Q：为什么我攻击成功后，敌人反而离日本更远了？</strong>A：这是对的。攻击成功 = 盟军战线「后退」= 远离日本 = 格号 +1。挺进才是靠近日本。</p>
+<p><strong>Q：为什么点不了攻击？</strong>A：检查四种情况：本回合已击退过（旋转）、已经在第 0 格（要用万岁突击）、已经在最高格（要用击出）、陆-海军或石油为 0 且本回合已打过一次。</p>
+<p><strong>Q：为什么资源行动点不动？</strong>A：石油在 ABDA 到 Java 之前不能获取；资源已到 6 也点不动；行动点用完了也点不动。日志会写原因。</p>
+<p><strong>Q：卡面效果和系统执行不一致怎么办？</strong>A：以卡面为准，用「▤ 手动结算」和「± DRM」手动补；系统对未识别项只会写「[提示]」，不会自己编。</p>
+<p><strong>Q：能不能反悔？</strong>A：可以，点「撤销」退回上一步（单人局随时可撤）。</p>
+<h2 id="h2-14">八、上手后的进阶顺序</h2>
+<ol><li>先只打标准局，熟悉五阶段节奏。</li><li>学会用防御工事挡住关键挺进（岛屿区筑垒）。</li><li>学会算 DRM：卡面 + 设防区域 + 神风支援 + 石油生产。</li><li>再开扩展（苏联战线、撤军、欧洲战事）。</li></ol>
+<hr>
+<p>规则书全文见 <code>wmte-rules-zh.html</code>；速查表与数值见 <code>wmte-aide-zh.html</code>。</p>
+<a class="top" href="#toc">↑ 目录</a>
+<p class="foot">规则以原版规则书为准。</p>
+</body>
+</html>

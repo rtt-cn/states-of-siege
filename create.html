@@ -1,0 +1,536 @@
+<!-- 剧本简介 + 资料链接：随「剧本」下拉联动，只显示当前所选剧本的一块（见下方 infoSync）。
+     文案取自 about.html 对应剧本简介；链接 id 与 about 页同前缀，供第二个 script 改写绝对路径。 -->
+<div class="scen-info" data-scen="soviet-dawn" style="margin:6px 0 2px">
+<p class="sub" style="margin:0 0 2px"><b>苏维埃的黎明</b>（Soviet Dawn · 1918–1921）：纯单人剧本，只有 1 个座位，白军由规则自动推进，无需选人数；守苏维埃俄国，六条战线被围攻，每回合抽事件卡 → 白军推进 → 用行动点反攻 / 政治行动；政治等级 0 失败、默认 9 胜利（下方「政治胜利条件」可切 10 胜）。</p>
+<p class="sub" style="margin:8px 0 0">资料：<a id="createQuickSd" href="quickstart-zh.html" target="_blank"><b>简易流程</b></a>　·　<a id="createRulesSd" href="rules-zh.pdf" target="_blank"><b>中文规则书（PDF）</b></a>（新窗口打开）</p>
+</div>
+<div class="scen-info" data-scen="first-jihad" style="display:none;margin:6px 0 2px">
+<p class="sub" style="margin:0 0 2px"><b>第一次吉哈德</b>（The First Jihad · 632–750）：指挥十四个帝国 / 王国抵御阿拉伯扩张；基础 38 张 / 进阶 44 张事件卡，四路径（基础）/ 六路径（进阶）推进，打出第 50 号卡判定胜负。选本剧后请在下方「规则模式」选基础或进阶。</p>
+<p class="sub" style="margin:8px 0 0">资料：<a id="createQuickFj" href="fj-quickstart-zh.html" target="_blank"><b>简易流程</b></a>　·　<a id="createRulesFj" href="rules-fj-zh.html" target="_blank"><b>中文规则</b></a>　·　<a id="createAideFj" href="aide-fj-zh.html" target="_blank"><b>辅助卡</b></a>（新窗口打开）</p>
+</div>
+<div class="scen-info" data-scen="ottoman-sunset" style="display:none;margin:6px 0 2px">
+<p class="sub" style="margin:0 0 2px"><b>奥斯曼的日落</b>（Ottoman Sunset · 1914–1918）：执土耳其，六战线抵御协约国；头条 → 事件 → 移动 → 行动 → 皇帝会战 → 国家意志六阶段，撑过全部卡按胜利点定级。可选规则 13 条可在下方勾选（全不勾 = 核心规则局）。本剧卡名与效果正文保留英文原文。</p>
+<p class="sub" style="margin:8px 0 0">资料：<a id="createQuickOs" href="os-quickstart-zh.html" target="_blank"><b>简易流程</b></a>　·　<a id="createRulesOs" href="os-rules-zh.html" target="_blank"><b>中文规则</b></a>　·　<a id="createAideOs" href="os-aide-zh.html" target="_blank"><b>辅助卡</b></a>（新窗口打开）</p>
+</div>
+<div class="scen-info" data-scen="wmte" style="display:none;margin:6px 0 2px">
+<p class="sub" style="margin:0 0 2px"><b>我们必须禀报天皇</b>（We Must Tell the Emperor · 1941–1945 太平洋战争）：领导日本，五条盟军战线向本土推进；60 张事件卡，头条 → 军事 → 资源 → 指令 → 管理五阶段。可选规则含扩展包 / 史实 / 欧洲战事 / 被遗忘的战场，可在下方勾选。</p>
+<p class="sub" style="margin:8px 0 0">资料：<a id="createQuickWmte" href="wmte-quickstart-zh.html" target="_blank"><b>简易流程</b></a>　·　<a id="createRulesWmte" href="wmte-rules-zh.html" target="_blank"><b>中文规则</b></a>　·　<a id="createAideWmte" href="wmte-aide-zh.html" target="_blank"><b>辅助卡</b></a>（新窗口打开）</p>
+</div>
+<div class="scen-info" data-scen="he" style="display:none;margin:6px 0 2px">
+<p class="sub" style="margin:0 0 2px"><b>哈布斯堡的月蚀</b>（Hapsburg Eclipse · 1914–1918 奥匈）：执掌奥匈帝国，五条协约国战线向维也纳推进，另有三条民族忠诚轨道与国家意志；50 张事件卡分 Morning / Mid-Day / Dusk 三时段。另有七条可选规则可在下方勾选（全不勾 = 核心规则局）。</p>
+<p class="sub" style="margin:8px 0 0">资料：<a id="createQuickHe" href="he-quickstart-zh.html" target="_blank"><b>简易流程</b></a>　·　<a id="createRulesHe" href="he-rules-zh.html" target="_blank"><b>中文规则</b></a>　·　<a id="createAideHe" href="he-aide-zh.html" target="_blank"><b>辅助卡</b></a>（新窗口打开）</p>
+</div>
+<div class="scen-info" data-scen="cruel-necessity" style="display:none;margin:6px 0 2px">
+<p class="sub" style="margin:0 0 2px"><b>残酷的必要性</b>（Cruel Necessity · 1640–1653 英国内战）：领导清教徒议会派，四支王党军队从 5 区逼近伦敦，六条政治轨道持续下滑；48 张事件卡、四阶段回合，核心是「成就卡」——满足条件花热忱购买后立即生效并计入胜利点。</p>
+<p class="sub" style="margin:8px 0 0">资料：<a id="createQuickCn" href="cn-quickstart-zh.html" target="_blank"><b>简易流程</b></a>　·　<a id="createRulesCn" href="cn-rules-zh.html" target="_blank"><b>中文规则</b></a>　·　<a id="createAideCn" href="cn-aide-zh.html" target="_blank"><b>辅助卡</b></a>（新窗口打开）</p>
+</div>
+<div class="scen-info" data-scen="he-os-combined" style="display:none;margin:6px 0 2px">
+<p class="sub" style="margin:0 0 2px"><b>哈布斯堡的月蚀 · 双人合战</b>（Hapsburg Eclipse + Ottoman Sunset · 1914–1918）：把奥匈与奥斯曼两张版图合成一局，<b>联机两席位</b>（奥匈 / 奥斯曼）。回合序为奥匈 ×2 → 奥斯曼，此后交替；双方共用一条柏林–巴格达铁路互相援助，带铁十字标记的事件卡按对方版图战线位置结算，双方都抽到皇帝会战卡才触发且奇偶分战。三条合战专属可选规则（[14.10]）可在下方勾选，默认全关。</p>
+<p class="sub" style="margin:8px 0 0">资料：<a id="createRulesHeos" href="heos-rules-zh.html" target="_blank"><b>中文规则（双人合战 [14.0]–[14.10]）</b></a>　·　<a id="createRulesHeosHe" href="he-rules-zh.html" target="_blank"><b>哈布斯堡的月蚀 · 中文规则</b></a>　·　<a id="createRulesHeosOs" href="os-rules-zh.html" target="_blank"><b>奥斯曼的日落 · 中文规则</b></a>（新窗口打开）</p>
+</div>
+<!-- 0.12.78：HE×OS 双人合战可选规则 [14.10] 复选组（仅 he-os-combined 显示与提交）。
+     文案取规则书 [14.10.1]–[14.10.3] 明文，不新增数值。 -->
+<label class="opt" id="grp-heos-opt" style="display:none;margin:10px 0;padding:8px 10px;border:1px solid #ccc">
+	<b>可选规则</b>（仅「哈布斯堡的月蚀 · 双人合战」使用；全不勾 = 不加 [14.10] 可选规则）
+	<span id="heos-opt-list" style="display:flex;flex-direction:column;gap:2px;font-weight:400">
+		<label><input type="checkbox" data-heos-opt="till_death"> 14.10.1 Till Death Do Us Part（Handicap，两国力竭与共：一方败北即双方同败）</label>
+		<label><input type="checkbox" data-heos-opt="turkish_naval"> 14.10.2 Turkish Naval Effort（Advantage，土耳其方可弃海军战区 Resources，每弃 1 枚英军 Fortitude −1）</label>
+		<label><input type="checkbox" data-heos-opt="resources_theft"> 14.10.3 Resources Theft（Handicap，回合末可掷骰从对方版图偷 1 枚 Resources，掷 5–6 成功）</label>
+	</span>
+	<input type="hidden" name="opt" id="heos-opt-value" value="" disabled>
+</label>
+<p class="sub" id="heos-opt-hint" style="margin:2px 0 0;display:none">
+三条均为规则书 [14.10] 合战专属可选规则，需双方开局前商定；勾选项会写进对局日志与侧栏合战面板。
+</p>
+<label class="opt" id="grp-sd-pol10" style="display:block;margin:10px 0;padding:8px 10px;border:1px solid #ccc">
+	<b>政治胜利条件</b>（仅「苏维埃的黎明」使用；默认关闭可选规则）
+	<select id="sd-pol10-value" name="pol10" data-sd-field="pol10" style="display:block;margin-top:5px">
+		<option value="on">政治等级 10 获胜（可选规则）</option>
+		<option value="off" selected>政治等级 9 获胜（标准规则，默认）</option>
+	</select>
+</label>
+<p class="sub" id="sd-pol10-hint" style="margin:2px 0 0">
+勾选「政治等级 10 获胜」只把政治胜利阈值改为 10，不改变其他规则（如政治等级 ≥7 协约国畏缩）。版图政治轨印有 0–10，10 格标「革命胜利!」。
+</p>
+
+<label class="opt" id="grp-os-opt" style="display:none;margin:10px 0;padding:8px 10px;border:1px solid #ccc">
+	<b>可选规则</b>（仅「奥斯曼的日落」使用；全不勾 = 核心规则局）
+	<style>
+		#os-opt-list .otag{display:inline-block;margin-left:5px;padding:0 6px;border-radius:9px;font-size:11px;font-style:normal;font-weight:600;line-height:16px;vertical-align:middle;white-space:nowrap}
+		#os-opt-list .otag-h{background:#fde2e2;color:#b3261e}
+		#os-opt-list .otag-a{background:#e3f4e1;color:#1e7e34}
+		#os-opt-list .otag-n{background:#eef0f2;color:#5b6573}
+	</style>
+	<span id="os-opt-list" style="display:flex;flex-direction:column;gap:5px;font-weight:400">
+		<!-- H04：中文说明逐字取自 os-data.js OPTIONAL[].text（数据层已有，创建页此前未显示）；改说明请先改数据层再同步此处。 -->
+		<div>
+			<label><input type="checkbox" data-os-opt="12.1"> 12.1 Flanking the Gaza-Beersheba Line <i class="otag otag-h">Handicap</i></label>
+			<div style="font-size:11px;color:#555;line-height:1.4;margin:0 0 0 20px">Allies control Tafilah（Arab 3 格，且非本移动阶段刚攻占）时，西奈单位自动通过要塞 Attrition 检定 [7.4]；若因此获胜终局 +1 VP。同盟国失去 Tafilah 即失效。</div>
+		</div>
+		<div>
+			<label><input type="checkbox" data-os-opt="12.2"> 12.2 The Historical Game <i class="otag otag-n">Neutral</i></label>
+			<div style="font-size:11px;color:#555;line-height:1.4;margin:0 0 0 20px">全部事件卡按编号顺序 #1→#48 打出（历史顺序；红圈洗入不再重洗，直接顺延）。</div>
+		</div>
+		<div>
+			<label><input type="checkbox" data-os-opt="12.3"> 12.3 Military Intelligence <i class="otag otag-a">Advantage·DC</i></label>
+			<div style="font-size:11px;color:#555;line-height:1.4;margin:0 0 0 20px">情报局在 Turkey 框时，对 1 格战线的攻势 DRM 由基础 +2 降为 +1（标记翻面示意）。</div>
+		</div>
+		<div>
+			<label><input type="checkbox" data-os-opt="12.4"> 12.4 Arab Feints <i class="otag otag-h">Handicap·DC</i></label>
+			<div style="font-size:11px;color:#555;line-height:1.4;margin:0 0 0 20px">阿拉伯军在第 3 格或更低时，须先对阿拉伯军发动一次攻势（无论成败）才能对西奈发动攻势。（简化：德军总参预备行动与普通行动同池，豁免未区分，见对局说明。）</div>
+		</div>
+		<div>
+			<label><input type="checkbox" data-os-opt="12.5"> 12.5 Lenin <i class="otag otag-n">Neutral</i></label>
+			<div style="font-size:11px;color:#555;line-height:1.4;margin:0 0 0 20px">俄国革命脱离抽牌：#35/#43 的事件文本忽略（行动照常）。高加索翻临时政府面：Mid-Day 已洗入 + 花 2 次德军总参（至少 1 次来自东线）+ 东线 ≥2 场胜 → 新动作「列宁调兵·降级」；之后任一回合 Dusk 已洗入 + 花 1 次东线总参 + 东线 ≥3 或 Kaiserschlacht ≥2 场胜（不可混计）→ 新动作「列宁调兵·撤离」。</div>
+		</div>
+		<div>
+			<label><input type="checkbox" data-os-opt="12.6"> 12.6 Additional German Assistance <i class="otag otag-a">Advantage</i></label>
+			<div style="font-size:11px;color:#555;line-height:1.4;margin:0 0 0 20px">Mid-Day / Dusk 洗入后新牌堆首卡翻开时，免费得 1 个 Resources 标记并立即按 [8.4] 放入某剧场（当回合即可生效）。</div>
+		</div>
+		<div>
+			<label><input type="checkbox" data-os-opt="12.7"> 12.7 Persian Intervention <i class="otag otag-a">Advantage</i></label>
+			<div style="font-size:11px;color:#555;line-height:1.4;margin:0 0 0 20px">可花 2 行动向 Persia Coup 框投 1 个 Resources（该框上限 1、不影响政变判定）；在场时高加索/美索不达米亚每次推进前掷波斯干预表：≤1 推进且该标记消耗 / 2-3 正常推进 / ≥4 不推进。修正：波斯政变胜 +1、俄临时政府 +1（仅高加索）、Dusk 已洗入 −1、加里波利已撤离 −1（仅美索）。掷出 ≤1 后不再掷，直到再投新标记。</div>
+		</div>
+		<div>
+			<label><input type="checkbox" data-os-opt="12.8"> 12.8 Mustafa Kemal <i class="otag otag-a">Advantage</i></label>
+			<div style="font-size:11px;color:#555;line-height:1.4;margin:0 0 0 20px">每局至多 3 次：指定一条战线，其下一次攻势 +1 DRM（须仍花行动发动）。加里波利撤离前仅限加里波利战线；撤离后仅限西奈/阿拉伯。</div>
+		</div>
+		<div>
+			<label><input type="checkbox" data-os-opt="12.9"> 12.9 Capital Resilience <i class="otag otag-a">Advantage</i></label>
+			<div style="font-size:11px;color:#555;line-height:1.4;margin:0 0 0 20px">陆军攻入君堡不再立即败：该单位退回其 1 格，Victories 框任一标记移入 Defeats 框（国家意志 2 点摆动）；Victories 框为空则仍然立即败。</div>
+		</div>
+		<div>
+			<label><input type="checkbox" data-os-opt="12.10"> 12.10 Forcing the Narrows Redux <i class="otag otag-h">Handicap</i></label>
+			<div style="font-size:11px;color:#555;line-height:1.4;margin:0 0 0 20px">允许第二次强闯：首次尝试中开过火的放置防御被消灭（两次尝试之间可重建）；Seddulbahir 可在加里波利撤离后花 1 行动重建；Dusk 前 #8 遇 U 艇在场 → 转入 Dusk 堆延后；首次失败且 Dusk 未洗入 → 本卡转入 Dusk 堆并立即结束该回合；重打时 Fortitude 起点 3（U 艇在场）否则 4。</div>
+		</div>
+		<div>
+			<label><input type="checkbox" data-os-opt="12.11"> 12.11 British Submarines <i class="otag otag-h">Handicap</i></label>
+			<div style="font-size:11px;color:#555;line-height:1.4;margin:0 0 0 20px">#9 翻开后英潜艇进驻 Kaiserschlacht 盒；此后每回合 Kaiser 阶段掷骰：≥2 无事、1 则任选移除 1 个已放置的Resources（含 Persia 框）。直到 #14/#24/Kaiserschlacht 卡出现，或花 2 行动布设防潜网后移除。</div>
+		</div>
+		<div>
+			<label><input type="checkbox" data-os-opt="12.12"> 12.12 Basra Landing <i class="otag otag-a">Advantage</i></label>
+			<div style="font-size:11px;color:#555;line-height:1.4;margin:0 0 0 20px">美索不达米亚单位开局不入盘；首次被卡面要求推进时放进 Basra（第 5 格）。</div>
+		</div>
+		<div>
+			<label><input type="checkbox" data-os-opt="12.13"> 12.13 Cannibalizing Narrows Artillery <i class="otag otag-a">Advantage</i></label>
+			<div style="font-size:11px;color:#555;line-height:1.4;margin:0 0 0 20px">行动阶段可永久移除 1 个已放置的炮台（限放置位，印刷炮台与雷区不可）→ 该次攻势 +1 DRM。</div>
+		</div>
+	</span>
+	<input type="hidden" name="opt" id="os-opt-value" value="" disabled>
+</label>
+<p class="sub" id="os-opt-hint" style="margin:2px 0 0;display:none">
+勾选越多难度越低/越高取决于类型（Advantage 有利 / Handicap 不利 / Neutral 视进程）；
+规则原文见对局页「ⓘ 说明」的可选规则段。
+</p>
+
+<label class="opt" id="grp-wmte-opt" style="display:none;margin:10px 0;padding:8px 10px;border:1px solid #ccc">
+	<b>可选规则</b>（仅「我们必须禀报天皇」使用；全不勾 = 核心规则局）
+	<span id="wmte-opt-list" style="display:flex;flex-direction:column;gap:2px;font-weight:400">
+		<label><input type="checkbox" data-wmte-opt="expansion"> 扩展包（Doolittle to Downfall）：入侵准备[9.4]、苏联单位、撤出驻华师团、锦标赛VP</label>
+		<label><input type="checkbox" data-wmte-opt="historical"> 12.1 史实游戏（卡牌按印刷号升序游玩）</label>
+		<label><input type="checkbox" data-wmte-opt="european_war"> 12.2 欧洲战事（不利玩家）：#41 打出 + 晚期开始 英/美军翻至 [4] 面</label>
+		<label><input type="checkbox" data-wmte-opt="knockout_simple"> 12.3 简化击出（玩家优势）：不算击出数值，自然点数 5 或 6 即成功</label>
+		<label><input type="checkbox" data-wmte-opt="kamikaze_unlimited"> 12.4 神风特攻（玩家优势）：盟军占据日本本岛时取消「每回合 1 枚」，可单次叠用多枚（2 枚 = +2）</label>
+		<label><input type="checkbox" data-wmte-opt="forgotten_theater"> 12.5 被遗忘的战场（历史向 · 完整版）：缅甸/马来亚可筑垒 + 强制同时采用 12.2 + 截断滇缅公路（中国 [4]→[3]）</label>
+	</span>
+	<input type="hidden" name="opt" id="wmte-opt-value" value="" disabled>
+</label>
+<p class="sub" id="wmte-opt-hint" style="margin:2px 0 0;display:none">
+勾选即启用对应可选规则（扩展包总开关控制 [9.4] 等扩展机制）；规则原文见对局页「ⓘ 说明」的可选规则段。
+</p>
+
+<!-- H42：规则模式下移到所有可选规则之后（用户反馈它挡住其他选项）；JS 按 id / data 属性查找，与顺序无关。 -->
+<label class="opt" id="grp-fj-mode" style="display:block;margin:10px 0;padding:8px 10px;border:1px solid #ccc">
+	<b>规则模式</b>（仅「第一次吉哈德」需要；苏维埃的黎明请忽略此项）
+	<select name="mode" data-fj-field="mode" style="display:block;margin-top:5px">
+		<option value="basic" selected>基础游戏：四路径 / 38 张事件卡</option>
+		<option value="advanced">进阶游戏（进阶规则已实装，可选）</option>
+	</select>
+</label>
+<p class="sub" id="fj-mode-hint" style="margin:2px 0 0">
+进阶游戏在基础之上加：克尔白与叙利亚人、圣战、巴格特与大帝、伊斯兰之家表、犹太人与难民、
+拜占庭宗教、贸易与休战；非洲 / 高加索两条新路径每回合各自动 +1 AP。
+进阶规则 [15.0]-[22.0] 已实装，选择「进阶游戏」即可启用。
+</p>
+<!-- H42 二次反馈：HE 可选规则块移到页面最底（「第一次吉哈德资料」之后），
+     不再夹在 OS 与 FJ 资料之间挡住其他选项；JS 按 id / data 属性查找，与顺序无关。 -->
+<label class="opt" id="grp-he-opt" style="display:none;margin:10px 0;padding:8px 10px;border:1px solid #ccc">
+	<b>可选规则</b>（仅「哈布斯堡的月蚀」使用；全不勾 = 核心规则局）
+	<span id="he-opt-list" style="display:flex;flex-direction:column;gap:2px;font-weight:400">
+		<label><input type="checkbox" data-he-opt="13.1"> 13.1 The Historical Game（Neutral，#1→#50 顺序出牌、不洗混）</label>
+		<label><input type="checkbox" data-he-opt="13.2"> 13.2 Coalition Victory / Defeat（Neutral，皇帝会战六战全同盒即联盟胜负）</label>
+		<label><input type="checkbox" data-he-opt="13.3"> 13.3 War Weariness（Handicap，忠诚检定与提升 -1 DRM）</label>
+		<label><input type="checkbox" data-he-opt="13.4"> 13.4 Treaty of Spa（Handicap，#42/#43 后禁用 German Aid）</label>
+		<label><input type="checkbox" data-he-opt="13.5"> 13.5 Emergency Aid（Advantage，NW 将崩溃时耗 1 Resources 换 Victory）</label>
+		<label><input type="checkbox" data-he-opt="13.6"> 13.6 Przemyśl Must Hold（Handicap，要塞陷落则两枚要地作 Defeats 且不可重建）</label>
+		<label><input type="checkbox" data-he-opt="13.7"> 13.7 Fair Weather Friends（Neutral，NW &lt; -3 忠诚骰 -1 / NW &gt; 3 忠诚骰 +1）</label>
+	</span>
+	<input type="hidden" name="opt" id="he-opt-value" value="" disabled>
+</label>
+<p class="sub" id="he-opt-hint" style="margin:2px 0 0;display:none">
+类型 Handicap / Advantage / Neutral 沿用规则书标注。全不勾 = 核心规则局；勾选项会写进对局日志与「ⓘ 说明」。
+</p>
+<!-- 0.12.46：CN 可选规则 [13.0] 复选组（仅「残酷的必要性」显示与提交）。
+     2026-11-21 用户反馈「奇怪横线与布局」：外层改 div（消除 label 套 label），每项独立 div+label，
+     并用作用域 !important 压住平台表单样式；说明行取 D.OPTIONAL[].text 的简短版。 -->
+<!-- 2026-11-22 C 段：CN 战役下拉（对齐 FJ 规则模式）——只暴露主入口，短剧本靠 mode 映射 -->
+<label class="opt" id="grp-cn-campaign" style="display:block;margin:10px 0;padding:8px 10px;border:1px solid #ccc">
+	<b>战役</b>（仅「残酷的必要性」；默认完整战役）
+	<select data-cn-field="mode" disabled style="display:block;margin-top:5px">
+		<option value="campaign" selected>完整战役：铜·银·金三段 48 卡</option>
+		<option value="first">第一次内战：铜色 21 卡</option>
+		<option value="second">第二次内战：银色 15 卡</option>
+		<option value="third">第三次内战：金色 12 卡</option>
+	</select>
+</label>
+<p class="sub" id="cn-campaign-hint" style="margin:2px 0 0">三场短剧本各打自己那段牌堆、约 1 小时；完整战役按铜→银→金自动切段。</p>
+<div class="opt" id="grp-cn-opt" style="display:none;margin:10px 0;padding:8px 10px;border:1px solid #ccc">
+	<b>可选规则</b>（仅「残酷的必要性」使用；全不勾 = 核心规则局）
+	<style>
+		#cn-opt-list{display:flex;flex-direction:column;gap:6px;font-weight:400;margin-top:4px}
+		#cn-opt-list .cn-opt-row{display:block}
+		#cn-opt-list label{display:block;border:0!important;background:none!important;padding:0!important;
+			margin:0!important;font-weight:400;line-height:1.45;text-decoration:none!important}
+		#cn-opt-list .cn-opt-desc{font-size:11px;color:#555;line-height:1.4;margin:1px 0 0 20px}
+		#cn-opt-list .otag{display:inline-block;margin-left:5px;padding:0 6px;border-radius:9px;font-size:11px;
+			font-style:normal;font-weight:600;line-height:16px;vertical-align:middle;white-space:nowrap}
+		#cn-opt-list .otag-h{background:#fde2e2;color:#b3261e}
+		#cn-opt-list .otag-n{background:#eef0f2;color:#5b6573}
+	</style>
+	<div id="cn-opt-list">
+		<div class="cn-opt-row">
+			<label><input type="checkbox" data-cn-opt="13.1"> 13.1 探索限制 <i class="otag otag-h">Handicap</i></label>
+			<div class="cn-opt-desc">征讨英军掷 1、凯尔特军掷 1–2 时额外损失 1 热忱；该骰仍照常判定征讨结果。</div>
+		</div>
+		<div class="cn-opt-row">
+			<label><input type="checkbox" data-cn-opt="13.2"> 13.2 天主教同盟干预 <i class="otag otag-h">Handicap</i></label>
+			<div class="cn-opt-desc">天主教与爱尔兰同落 F 且爱尔兰军未溃时掷 1d6：1–4 爱尔兰军 CV +1，5–6 +2。</div>
+		</div>
+		<div class="cn-opt-row">
+			<label><input type="checkbox" data-cn-opt="13.3"> 13.3 快速战斗法 <i class="otag otag-n">Neutral</i></label>
+			<div class="cn-opt-desc">战术战斗改用 2d6 求和加修正，照原书 2d6 速算表判定。</div>
+		</div>
+		<div class="cn-opt-row">
+			<label><input type="checkbox" data-cn-opt="13.4"> 13.4 热忱浪潮 <i class="otag otag-h">Handicap</i></label>
+			<div class="cn-opt-desc">热忱 +1 DRM 标记须等热忱事件才归队；离场期间不可再注入热忱。</div>
+		</div>
+	</div>
+	<input type="hidden" name="opt" id="cn-opt-value" value="" disabled>
+</div>
+<p class="sub" id="cn-opt-hint" style="margin:2px 0 0;display:none">
+四条均为规则书 [13.0] 官方可选规则，可单独或组合启用。勾选项会写进对局日志与对局页「可选规则」说明。
+</p>
+
+<script>
+// 按所选剧本显隐「规则模式」下拉（渐进增强，不改平台文件）。
+// 默认是**显示**（且带 name）：万一平台不执行本脚本或找不到剧本下拉，玩家仍能创建进阶局；
+// 只有成功探测到剧本下拉、且选的是「苏维埃的黎明」时，才收起并摘 name ——
+// 隐藏 ≠ 不提交：display:none 的 <select> 仍会进表单（凡尔赛 1.1.5 教训），故必须同时摘 name + disabled。
+(function () {
+	try {
+		var FJ = { "first-jihad": 1, "first-jihad-advanced": 1 };
+		/* 0.11.3：[9.1.3] 政治等级 10 获胜（2026-11-16 起默认关，只显式选 on 才启用）。
+		 * 与 FJ mode 同一套「显示 ≠ 提交」纪律；模拟 DOM / 缺元素时整段跳过，不影响既有逻辑。 */
+		var SD_ID = "soviet-dawn";
+		var sdGrp = document.getElementById("grp-sd-pol10");
+		var sdHint = document.getElementById("sd-pol10-hint");
+		var sdSel = document.getElementById("sd-pol10-value") ||
+			(document.querySelector ? document.querySelector('[data-sd-field="pol10"]') : null);
+		function sdSync() {
+			if (!sdGrp || !sdSel) return;
+			var on = !sc || sc.value === SD_ID || sc.value === "" || sc.value === "solo";
+			sdGrp.style.display = on ? "" : "none";
+			if (sdHint) sdHint.style.display = on ? "" : "none";
+			if (on) {
+				if (!sdSel.hasAttribute("name")) sdSel.setAttribute("name", "pol10");
+				sdSel.disabled = false;
+			} else {
+				sdSel.value = "off";                // 复位默认值（标准 9 胜），防切回时串场
+				sdSel.removeAttribute("name");
+				sdSel.disabled = true;
+			}
+		}
+		var grp = document.getElementById("grp-fj-mode");
+		var hint = document.getElementById("fj-mode-hint");
+		var sel = document.querySelector('[data-fj-field="mode"]');
+		if (!grp || !sel) return;
+		function setOn(on) {
+			grp.style.display = on ? "" : "none";
+			if (hint) hint.style.display = on ? "" : "none";
+			if (on) {
+				if (!sel.hasAttribute("name")) sel.setAttribute("name", "mode");
+				sel.disabled = false;
+			} else {
+				sel.removeAttribute("name");
+				sel.disabled = true;
+			}
+		}
+		/* 0.9.0：可选规则 [12.0] 复选组（仅「奥斯曼的日落」显示与提交）。
+		 * 多选值合并进一个 hidden input（name=opt, 逗号分隔），与 FJ mode 同一套
+		 * 「显示 ≠ 提交」纪律：隐藏时摘 name + disabled + 清空勾选，防止串场。 */
+		var OS_ID = "ottoman-sunset";
+		var osGrp = document.getElementById("grp-os-opt");
+		var osHint = document.getElementById("os-opt-hint");
+		var osVal = document.getElementById("os-opt-value");
+		var osBoxes = document.querySelectorAll ? document.querySelectorAll('input[data-os-opt]') : [];
+		function osSync() {
+			var on = !!(sc && sc.value === OS_ID);
+			if (osGrp) osGrp.style.display = on ? "" : "none";
+			if (osHint) osHint.style.display = on ? "" : "none";
+			if (on) {
+				var picked = [];
+				for (var i = 0; i < osBoxes.length; i++) {
+					if (osBoxes[i].checked) picked.push(osBoxes[i].getAttribute("data-os-opt"));
+				}
+				if (osVal) { osVal.value = picked.join(","); osVal.disabled = false; osVal.setAttribute("name", "opt"); }
+			} else {
+				for (var j = 0; j < osBoxes.length; j++) osBoxes[j].checked = false;
+				if (osVal) { osVal.value = ""; osVal.removeAttribute("name"); osVal.disabled = true; }
+			}
+		}
+		if (osGrp) {
+			for (var k = 0; k < osBoxes.length; k++) osBoxes[k].addEventListener("change", osSync);
+		}
+		/* 0.12.1：HE 可选规则 [13.0] 复选组（仅「哈布斯堡的月蚀」显示与提交）。
+		 * 与 OS 组同一套「显示 ≠ 提交」纪律；两组共用 name=opt，但同一时刻只有一组带 name。 */
+		var HE_ID = "he";
+		var heGrp = document.getElementById("grp-he-opt");
+		var heHint = document.getElementById("he-opt-hint");
+		var heVal = document.getElementById("he-opt-value");
+		var heBoxes = document.querySelectorAll ? document.querySelectorAll("input[data-he-opt]") : [];
+		function heSync() {
+			var on = !!(sc && sc.value === HE_ID);
+			if (heGrp) heGrp.style.display = on ? "" : "none";
+			if (heHint) heHint.style.display = on ? "" : "none";
+			if (on) {
+				var picked = [];
+				for (var i = 0; i < heBoxes.length; i++) {
+					if (heBoxes[i].checked) picked.push(heBoxes[i].getAttribute("data-he-opt"));
+				}
+				if (heVal) { heVal.value = picked.join(","); heVal.disabled = false; heVal.setAttribute("name", "opt"); }
+			} else {
+				for (var j = 0; j < heBoxes.length; j++) heBoxes[j].checked = false;
+				if (heVal) { heVal.value = ""; heVal.removeAttribute("name"); heVal.disabled = true; }
+			}
+		}
+	if (heGrp) {
+		for (var m = 0; m < heBoxes.length; m++) heBoxes[m].addEventListener("change", heSync);
+	}
+	/* 0.12.78：HE×OS 双人合战可选规则 [14.10] 复选组（仅 he-os-combined 显示与提交）。
+	 * 与 OS/HE/CN 组同一套「显示 ≠ 提交」纪律：共用 name=opt，同一时刻只有一组带 name。
+	 * 合战局的 opt 值（till_death / turkish_naval / resources_theft）由 HE/OS 各自的
+	 * setup 过滤掉（都不在自己的可选规则表里），只被 heos-rules.js 的 parseOpts 读取。 */
+	var HEOS_ID = "he-os-combined";
+	var heosGrp = document.getElementById("grp-heos-opt");
+	var heosHint = document.getElementById("heos-opt-hint");
+	var heosVal = document.getElementById("heos-opt-value");
+	var heosBoxes = document.querySelectorAll ? document.querySelectorAll("input[data-heos-opt]") : [];
+	function heosSync() {
+		var on = !!(sc && sc.value === HEOS_ID);
+		if (heosGrp) heosGrp.style.display = on ? "" : "none";
+		if (heosHint) heosHint.style.display = on ? "" : "none";
+		if (on) {
+			var picked = [];
+			for (var i = 0; i < heosBoxes.length; i++) {
+				if (heosBoxes[i].checked) picked.push(heosBoxes[i].getAttribute("data-heos-opt"));
+			}
+			if (heosVal) { heosVal.value = picked.join(","); heosVal.disabled = false; heosVal.setAttribute("name", "opt"); }
+		} else {
+			for (var j = 0; j < heosBoxes.length; j++) heosBoxes[j].checked = false;
+			if (heosVal) { heosVal.value = ""; heosVal.removeAttribute("name"); heosVal.disabled = true; }
+		}
+	}
+	if (heosGrp) {
+		for (var mh = 0; mh < heosBoxes.length; mh++) heosBoxes[mh].addEventListener("change", heosSync);
+	}
+	/* 0.12.41：CN 可选规则 [13.0] 复选组（仅「残酷的必要性」显示与提交）。 */
+	var CN_ID = "cruel-necessity";
+	var cnGrp = document.getElementById("grp-cn-opt");
+	var cnHint = document.getElementById("cn-opt-hint");
+	var cnVal = document.getElementById("cn-opt-value");
+	var cnBoxes = document.querySelectorAll ? document.querySelectorAll("input[data-cn-opt]") : [];
+	function cnSync() {
+		var on = !!(sc && sc.value === CN_ID);
+		if (cnGrp) cnGrp.style.display = on ? "" : "none";
+		if (cnHint) cnHint.style.display = on ? "" : "none";
+		if (on) {
+			var picked = [];
+			for (var i = 0; i < cnBoxes.length; i++) {
+				if (cnBoxes[i].checked) picked.push(cnBoxes[i].getAttribute("data-cn-opt"));
+			}
+			if (cnVal) { cnVal.value = picked.join(","); cnVal.disabled = false; cnVal.setAttribute("name", "opt"); }
+		} else {
+			for (var j = 0; j < cnBoxes.length; j++) cnBoxes[j].checked = false;
+			if (cnVal) { cnVal.value = ""; cnVal.removeAttribute("name"); cnVal.disabled = true; }
+		}
+	}
+	if (cnGrp) {
+		for (var n = 0; n < cnBoxes.length; n++) cnBoxes[n].addEventListener("change", cnSync);
+	}
+	/* 2026-11-22 C 段：CN 战役下拉——与 FJ mode 同一套「显示 ≠ 提交」纪律。
+	 * 选 CN 时显示 + 带 name=mode；其他剧本摘 name + disabled + 复位 campaign。 */
+	var cnCampGrp = document.getElementById("grp-cn-campaign");
+	var cnCampHint = document.getElementById("cn-campaign-hint");
+	var cnCampSel = document.querySelector ? document.querySelector('[data-cn-field="mode"]') : null;
+	function cnCampaignSync() {
+		var on = !!(sc && sc.value === CN_ID);
+		if (cnCampGrp) cnCampGrp.style.display = on ? "" : "none";
+		if (cnCampHint) cnCampHint.style.display = on ? "" : "none";
+		if (!cnCampSel) return;
+		if (on) {
+			if (!cnCampSel.hasAttribute("name")) cnCampSel.setAttribute("name", "mode");
+			cnCampSel.disabled = false;
+		} else {
+			cnCampSel.value = "campaign";
+			cnCampSel.removeAttribute("name");
+			cnCampSel.disabled = true;
+		}
+	}
+	/* WMTE 可选规则 [12.0] 复选组（仅「我们必须禀报天皇」显示与提交）。
+	 * 与 OS/HE 组同一套「显示 ≠ 提交」纪律；共用 name=opt，同一时刻仅一组带 name。 */
+	var WMTE_ID = "wmte";
+	var wmteGrp = document.getElementById("grp-wmte-opt");
+	var wmteHint = document.getElementById("wmte-opt-hint");
+	var wmteVal = document.getElementById("wmte-opt-value");
+	var wmteBoxes = document.querySelectorAll ? document.querySelectorAll("input[data-wmte-opt]") : [];
+	function wmteSync() {
+		var on = !!(sc && sc.value === WMTE_ID);
+		if (wmteGrp) wmteGrp.style.display = on ? "" : "none";
+		if (wmteHint) wmteHint.style.display = on ? "" : "none";
+		if (on) {
+			/* [12.5] 规则原文「并且同时采用可选规则 12.2」：勾 12.5 时自动勾上 12.2（规则层 setup 亦强制，此处只为界面一致） */
+			var fgWmte = false, eWmte = null;
+			for (var q = 0; q < wmteBoxes.length; q++) {
+				var kq = wmteBoxes[q].getAttribute("data-wmte-opt");
+				if (kq === "forgotten_theater" && wmteBoxes[q].checked) fgWmte = true;
+				if (kq === "european_war") eWmte = wmteBoxes[q];
+			}
+			if (fgWmte && eWmte && !eWmte.checked) eWmte.checked = true;
+			var picked = [];
+			for (var i = 0; i < wmteBoxes.length; i++) {
+				if (wmteBoxes[i].checked) picked.push(wmteBoxes[i].getAttribute("data-wmte-opt"));
+			}
+			if (wmteVal) { wmteVal.value = picked.join(","); wmteVal.disabled = false; wmteVal.setAttribute("name", "opt"); }
+		} else {
+			for (var j = 0; j < wmteBoxes.length; j++) wmteBoxes[j].checked = false;
+			if (wmteVal) { wmteVal.value = ""; wmteVal.removeAttribute("name"); wmteVal.disabled = true; }
+		}
+	}
+	if (wmteGrp) {
+		for (var n = 0; n < wmteBoxes.length; n++) wmteBoxes[n].addEventListener("change", wmteSync);
+	}
+	// 探测平台渲染的剧本下拉（name / id 可能不同，多策略兜底）
+		function findScen() {
+			var s = document.querySelector('select[name="scenario"]')
+				|| document.getElementById("scenario")
+				|| document.querySelector('select[id*="scenario" i]')
+				|| document.querySelector('select[name*="scenario" i]')
+				|| document.querySelector('select[data-role="scenario"]');
+			if (s) return s;
+			// 兜底：找选项值含本模块剧本 id 的 select
+			var all = document.querySelectorAll("select"), i, j, o;
+			for (i = 0; i < all.length; i++) {
+				o = all[i].options || [];
+				for (j = 0; j < o.length; j++) {
+					if (o[j].value === "soviet-dawn" || o[j].value === "first-jihad" ||
+						o[j].value === "first-jihad-advanced" || o[j].value === "ottoman-sunset" ||
+						o[j].value === "wmte" || o[j].value === "he" || o[j].value === "he-os-combined" ||
+						o[j].value === "cruel-necessity") return all[i];
+				}
+			}
+			return null;
+		}
+	/* F25（2026-11-13 用户裁决：模块内 DOM 改写，不改 common/）：线上平台把
+	 * scenario_list 的英文 id 当 option 显示文本；这里幂等地改成中文全称，
+	 * 只改 text，绝不动 value / name / 提交值。tick() 每 200ms 校准一次，
+	 * 平台延迟渲染或重建 option 后也会被覆盖到。映射外的一律原样保留。 */
+	var SCEN_ZH = {
+		"soviet-dawn": "苏维埃的黎明",
+		"first-jihad": "第一次吉哈德",
+		"first-jihad-advanced": "第一次吉哈德（进阶）",
+		"ottoman-sunset": "奥斯曼的日落",
+		"wmte": "我们必须禀报天皇",
+		"he": "哈布斯堡的月蚀",
+		"he-os-combined": "哈布斯堡的月蚀·双人合战",
+		"cruel-necessity": "残酷的必要性"
+	};
+	function zhScen(s) {
+		var o = (s && s.options) || [], i, cur, zh;
+		for (i = 0; i < o.length; i++) {
+			zh = SCEN_ZH[o[i].value];
+			cur = String(o[i].text || "");
+			/* 仅当当前是英文（或空）时才改；已是中文的 option 不动，避免误伤平台本地化 */
+			if (zh && cur !== zh && (cur === "" || cur === o[i].value || !/[\u4e00-\u9fff]/.test(cur)))
+				o[i].text = zh;
+		}
+	}
+	/* 剧本简介 + 资料链接按所选剧本联动：只显示 data-scen == 当前剧本的一块。
+	 * 与可选规则组共用 tick() 校准；平台延迟设置 value 也能跟上。
+	 * first-jihad-advanced（旧进阶入口 id）归到 first-jihad 简介；映射外 id 全隐藏，避免错剧文案。 */
+	function infoSync() {
+		var nodes = document.querySelectorAll ? document.querySelectorAll("[data-scen]") : [];
+		if (!nodes || !nodes.length) return;
+		var v = (sc && sc.value) || "soviet-dawn";
+		if (v === "first-jihad-advanced") v = "first-jihad";
+		for (var i = 0; i < nodes.length; i++) {
+			nodes[i].style.display = (nodes[i].getAttribute("data-scen") === v) ? "" : "none";
+		}
+	}
+	var sc = null, tries = 0, bound = false;
+	function tick() {
+		if (!sc) sc = findScen();
+		if (sc) {
+			zhScen(sc);                        // 剧本下拉中文全称（幂等）
+			setOn(!!FJ[sc.value]);            // 每次都按当前值重算（平台可能延迟设置值）
+			osSync();                          // OS 可选规则组同步显隐/提交态
+			heSync();                          // HE 可选规则组同步显隐/提交态
+			heosSync();                        // HE×OS 合战可选规则组同步显隐/提交态
+			sdSync();                          // SD 政治胜利条件组同步显隐/提交态
+			wmteSync();                        // WMTE 可选规则组同步显隐/提交态
+			cnSync();                          // CN 可选规则组同步显隐/提交态
+			cnCampaignSync();                  // CN 战役下拉同步显隐/提交态
+			infoSync();                        // 剧本简介 + 资料链接按所选剧本联动
+				if (!bound) {
+					bound = true;
+					sc.addEventListener("change", function () { setOn(!!FJ[sc.value]); osSync(); heSync(); heosSync(); sdSync(); wmteSync(); cnSync(); cnCampaignSync(); infoSync(); });
+					// 提交前再算一次：平台若用脚本改过剧本值（不触发 change）也能对上
+					var f = sc.form || (sc.closest && sc.closest("form"));
+					if (f) f.addEventListener("submit", function () { setOn(!!FJ[sc.value]); osSync(); heSync(); heosSync(); sdSync(); wmteSync(); cnSync(); cnCampaignSync(); infoSync(); });
+				}
+				if (tries++ < 40) { setTimeout(tick, 200); return; }   // 前 ~8s 持续校准
+				return;
+			}
+			if (tries++ < 60) { setTimeout(tick, 200); }               // 最多 ~12s 等待平台渲染剧本下拉
+		}
+	if (document.readyState !== "loading") tick();
+	else document.addEventListener("DOMContentLoaded", tick);
+	} catch (e) {}
+})();
+</script>
+
+<script>
+/* 规则 / 辅助卡链接：create 页与 about 页同理，平台可能以无尾斜杠路径 serve，
+ * 裸相对 href 会 404；这里按 pathname 推导模块目录兜底。不影响上面的模式下拉脚本。
+ * （0.7.14：必须放在模式脚本之后——verify_create_form.js 只真跑第一个 <script> 块，
+ *  本块若在前会把主脚本顶掉，测试 10 条假失败。） */
+(function () {
+	try {
+		var p = location.pathname, base
+		if (/\/$/.test(p)) base = p
+		else {
+			var last = p.slice(p.lastIndexOf("/") + 1)
+			base = last.indexOf(".") < 0 ? p + "/" : p.slice(0, p.lastIndexOf("/") + 1)
+		}
+		;[["createQuickSd", "quickstart-zh.html"], ["createRulesSd", "rules-zh.pdf"],
+		["createQuickFj", "fj-quickstart-zh.html"], ["createRulesFj", "rules-fj-zh.html"], ["createAideFj", "aide-fj-zh.html"],
+		["createQuickOs", "os-quickstart-zh.html"], ["createRulesOs", "os-rules-zh.html"], ["createAideOs", "os-aide-zh.html"],
+		["createQuickWmte", "wmte-quickstart-zh.html"], ["createRulesWmte", "wmte-rules-zh.html"], ["createAideWmte", "wmte-aide-zh.html"],
+		["createQuickHe", "he-quickstart-zh.html"], ["createRulesHe", "he-rules-zh.html"], ["createAideHe", "he-aide-zh.html"],
+		["createRulesHeos", "heos-rules-zh.html"], ["createRulesHeosHe", "he-rules-zh.html"], ["createRulesHeosOs", "os-rules-zh.html"],
+		["createQuickCn", "cn-quickstart-zh.html"], ["createRulesCn", "cn-rules-zh.html"], ["createAideCn", "cn-aide-zh.html"]].forEach(function (it) {
+			var n = document.getElementById(it[0])
+			if (n) n.href = base + it[1]
+		})
+	} catch (e) {}
+})()
+</script>

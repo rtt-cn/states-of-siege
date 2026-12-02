@@ -1,0 +1,115 @@
+四面楚歌 · 平台层补丁说明（可选步骤，不属模组运行文件）
+================================================================
+
+本目录内容不属于模组运行文件，部署模组时**不覆盖**到 states-of-siege/ 之外的任何位置。
+它是给平台管理员的一个「可选的平台修复补丁」，用于消除房间页/对局页偶发的红字报错。
+
+一、症状
+------------------------------------------------
+在房间页（/join/<id>）点「开局」后，标题下偶发一行红字：
+
+    TypeError: Cannot read properties of undefined (reading 'includes')
+
+刷新页面即消失，对局实际已正常开始（不影响规则与存档）。
+
+二、原因（平台公共层 common/client.js，不在模组包内）
+------------------------------------------------
+1) case "presence"：arg.includes(role.role) —— 服务端 presence 广播为空时 arg 是 undefined；
+2) action_button_with_argument_imp：view.actions[verb].includes(noun)；
+3) send_action：view.actions[verb].includes(realnoun)；
+4) socket.onclose / case "error"：模块脚本尚未加载完时直接 on_update()。
+以上 5 处任一在冷启动首帧命中即抛错；与剧本无关（任何模组都可能触发）。
+
+二之二、v0.12.26 起模组侧已内置「presence 空载荷守护」
+------------------------------------------------
+play.js 顶部对 EventTarget.prototype.onmessage 做幂等包装，只把
+["presence", null/undefined] 归一成 ["presence", []]，其余消息原样透传，
+不修改任何平台文件。因此房间页/对局页那条红字现在应当不再出现；
+五个剧本的 *-play.js 仍然零裸 .includes( 调用。
+
+⚠ 这只是客户端兜底，**服务端 root cause 未变**：若线上 client.js 仍是旧态，
+   其他未加载本模块的页面（大厅、其他游戏）依旧可能报同样的错。
+   要根治仍建议按下面方式 A 或 B 给平台打一次补丁（只需一次，之后所有页面受益）。
+
+三、应用方式 A（推荐 · 一键脚本，幂等）
+------------------------------------------------
+在平台服务器上执行：
+
+    python apply_includes_guard.py /path/to/web/common/client.js
+
+脚本按精确字符串替换（不依赖行号，容忍平台版本差异），
+已打过会自动跳过；改动前自动生成 client.js.bak-<时间戳>；
+随后按平台惯例重启服务端 / 让玩家 Ctrl+F5。
+
+干跑（只看会改哪几处、不写盘）：
+
+    python apply_includes_guard.py --dry-run /path/to/web/common/client.js
+
+四、应用方式 B（手工改 5 处）
+------------------------------------------------
+1) presence：
+   旧：role.element.classList.toggle("present", arg.includes(role.role))
+   新：role.element.classList.toggle("present", arg != null && typeof arg.includes === "function" && arg.includes(role.role))
+
+2) 行动按钮参数：
+   旧：if (view.actions && view.actions[verb] && view.actions[verb].includes(noun)) {
+   新：if (view.actions && view.actions[verb] && typeof view.actions[verb].includes === "function" && view.actions[verb].includes(noun)) {
+
+3) send_action 参数：
+   旧：if (view.actions && view.actions[verb] && view.actions[verb].includes(realnoun)) {
+   新：if (view.actions && view.actions[verb] && typeof view.actions[verb].includes === "function" && view.actions[verb].includes(realnoun)) {
+
+4) socket.onclose 与 case "error" 两处：
+   旧：view.actions = null 换行 on_update()
+   新：view.actions = null 换行 if (typeof on_update === "function") on_update()
+
+五、为什么不直接给一份改好的 client.js 覆盖过去
+------------------------------------------------
+模组包里的平台副本与线上平台的 client.js **不同源**（平台可能有其他更新、其他模组的适配）。
+整文件覆盖有把平台其他功能一起回退的风险；上面 5 处都是「只加类型判断、不改行为」的最小改动，
+即使平台版本有差异也能安全套用。若确实要整文件替换，请先 diff 确认与你线上的文件一致。
+
+六、验证与回滚
+------------------------------------------------
+验证：在 client.js 中搜索 `typeof arg.includes === "function"` 应能命中；
+      刷新房间页点「开局」，不再出现红字。
+回滚：把脚本生成的 client.js.bak-<时间戳> 覆盖回 client.js 即可。
+
+七、附带的 patch 文件
+------------------------------------------------
+common_client_includes-guard.patch 为同一改动的 diff（对本地 2026-11 平台副本生成），
+供习惯用 git apply / patch 命令的管理员使用；内容与脚本完全等价。
+
+────────────────────────────────────────────────────────
+2026-11-18 追加（来自线上对局 #5559 的实测证据）
+
+一、为什么「只有 HE 报 includes」
+  · 模块侧 6 个 *-rules.js + 6 个 *-play.js 全文 **0 处 `.includes(`**（一律用 indexOf），
+    已由 tests/he_ui_smoke.js 设断言「模块侧仍零裸 .includes( 调用」。
+    → 报错一定发生在平台公共层，不是某个剧本的 rules 少字段。
+  · 抓取线上 https://www.genie-rttcn.top/ga/common/client.js（2020 行）：
+    第 811 行 `role.element.classList.toggle("present", arg.includes(role.role))` 无任何守护；
+    第 1003 / 1082 / 1100 行行动参数分支同样没有（本地副本已打补丁）。
+  · 触发条件：服务端 presence 广播载荷为空（arg === undefined）时必抛。
+    与剧本无关 —— 其他剧本只是还没撞上（单人对局、进出房间少的局不易触发）。
+  · 已确认 6 个 rules 的导出字段无差异（OS 的 scenario_list 字段还更少却正常）。
+
+二、复现判据（判断红字来自哪一层）
+  · 页面一打开就有红字 → presence 分支（client.js:811），打本目录补丁即可。
+  · 点「开局」后才出现 → 服务端 /api/start/<id> 抛异常并把 e.message 当正文回显，
+    需要平台 server.js 才能定位（本仓库没有该文件）。
+
+三、模块侧改不到、只能平台方处理（非补丁，属模板改动）
+  1. 大厅 / 详情页「剧本」显示英文 id（he / ottoman-sunset / cruel-necessity）：
+     平台 create.pug 是 `option(value=scenario)=scenario` —— exports.scenarios 的字符串
+     同时当 value 和显示文本，数据库里存的就是这个字符串。改成中文会改 DB 键、
+     破坏 setup 分派与旧存档。建议平台侧在渲染时用 rules.scenario_list[].zh 做**显示映射**，
+     不动存储值：
+        const zh = (RULES[title].scenario_list || []).find(x => x.id === game.scenario);
+        display = zh ? zh.zh : game.scenario;
+  2. HE 的房间卡缺「剧本」那一行：卡片模板在平台服务端，本仓库无挂点。
+
+四、模块侧已做的一件相关修复（不改平台文件）
+  HE / CN / WMTE 的 setup 状态补了 active 字段。平台 SQL_UPDATE_GAME_STATE 会把
+  state.active 写进 games.active，大厅据此判 your_turn（黄卡高亮）。此前这三个剧本
+  该列为 NULL，所以只有 OS 的房间卡是黄的。
